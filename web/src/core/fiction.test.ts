@@ -354,7 +354,8 @@ describe('search', () => {
     expect(searchFiction('erid').map((entry) => entry.id)).toEqual(['erid']);
     expect(searchFiction('vulcan').map((entry) => entry.id)).toEqual(['vulcan']);
     expect(searchFiction('blip-a').map((entry) => entry.id)).toEqual(['blip-a']);
-    expect(searchFiction('star trek').map((entry) => entry.id)).toEqual(['vulcan']);
+    // The original series' Vulcan and the 2009 film's Enterprise.
+    expect(searchFiction('star trek').map((entry) => entry.id).sort()).toEqual(['enterprise-kelvin', 'vulcan']);
     // Pandora by its number among the moons, before Polyphemus VI and the rest.
     expect(searchFiction('Polyphemus V')[0]!.id).toBe('pandora');
     expect(searchFiction('dante').map((record) => record.id)).toEqual(['polyphemus-1']);

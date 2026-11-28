@@ -647,6 +647,9 @@ function lightingStar(store: EphemerisStore, definition: BodyDefinition): BodyId
 const SHIP_AXIS = new THREE.Vector3(0, 0, 1);
 /** Scratch for a ship's pose and its light, written each frame rather than allocated. */
 const scratchBow = new THREE.Vector3();
+const scratchUp = new THREE.Vector3();
+const scratchSide = new THREE.Vector3();
+const scratchBasis = new THREE.Matrix4();
 const scratchLight = new THREE.Vector3();
 
 /** A world's light on a ship near it, written here each frame rather than allocated. */
@@ -1462,7 +1465,23 @@ export function SolarSystem({
         const pose = fictionPose(handle.definition.id, jd, scratchBow);
         model.object.visible = pose !== null && pixelRadius > MESH_FADE_END_PX;
         if (pose !== null && model.object.visible) {
-          model.object.quaternion.setFromUnitVectors(SHIP_AXIS, scratchBow.normalize());
+          scratchBow.normalize();
+          if (pose.up !== undefined) {
+            // Its bow along +z and its up as near the pose's up as the bow allows: a basis, not
+            // the least turn, so it is never seen rolled upside down.
+            scratchUp.set(pose.up.x, pose.up.y, pose.up.z);
+            scratchSide.crossVectors(scratchUp, scratchBow);
+            if (scratchSide.lengthSq() > 1e-12) {
+              scratchSide.normalize();
+              scratchUp.crossVectors(scratchBow, scratchSide);
+              scratchBasis.makeBasis(scratchSide, scratchUp, scratchBow);
+              model.object.quaternion.setFromRotationMatrix(scratchBasis);
+            } else {
+              model.object.quaternion.setFromUnitVectors(SHIP_AXIS, scratchBow);
+            }
+          } else {
+            model.object.quaternion.setFromUnitVectors(SHIP_AXIS, scratchBow);
+          }
           model.setMode?.(pose.centrifuge ? 'centrifuge' : 'cruise', pose.spinPhase);
           // Lit by the nearer of the Sun and the star it is bound for.
           const ship = fictionShipOf(handle.definition.id);

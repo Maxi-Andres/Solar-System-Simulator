@@ -8,6 +8,7 @@ import {
   FICTION_ANCHOR_STARS,
   FICTION_COLOR,
   FICTION_STARS,
+  type FictionAnchorStar,
   type FictionStarRecord,
   fictionBodyId,
   fictionRecord,
@@ -19,7 +20,7 @@ import {
 import { stateToOsculatingElements } from './kepler.ts';
 import { lagrangeState, massRatio } from './lagrange.ts';
 import { registerStarDirection, towardStar } from './planetarySystems.ts';
-import { addStarBody, setStarDisc, starBodyDefinition, starBodyFacts } from './starBodies.ts';
+import { addStarBody, addStarRecordBody, setStarDisc, starBodyDefinition, starBodyFacts } from './starBodies.ts';
 import { mapSquarePositionKm } from './starWars.ts';
 import { temperatureToColorIndex } from '../scene/blackbody.ts';
 import type { StarNameIndex, Stars3dSource } from './stars3d.ts';
@@ -172,7 +173,10 @@ export async function ensureFictionStars(
   };
   for (const star of FICTION_ANCHOR_STARS) {
     const k = entryOf(star.designation);
-    if (k === null) continue;
+    if (k === null) {
+      if (star.unnamed !== undefined) await ensureUnnamedAnchorStar(store, stars3d, star, keep);
+      continue;
+    }
     const existing = starBodyByDesignation(store, star.designation);
     if (existing !== null && store.body(existing).gmBodyOnlyKm3S2 === 0 && existing !== keep) {
       store.removePropagatedBody(existing);
@@ -239,6 +243,40 @@ export function placeFictionStars(store: EphemerisStore): BodyId[] {
     added.push(id);
   }
   return added;
+}
+
+/**
+ * An anchor star the names index does not list (FictionAnchorStar.unnamed) made a body: found by its
+ * Hipparcos number in the 3D catalogue, named and sized here, pinned; and its companions likewise.
+ */
+async function ensureUnnamedAnchorStar(store: EphemerisStore, stars3d: Stars3dSource, star: FictionAnchorStar, keep: BodyId): Promise<void> {
+  const make = async (
+    hip: number,
+    entry: { display: string; designations: readonly string[]; spectralType: string },
+    massSun: number | null,
+    radiusSun: number | null,
+  ): Promise<void> => {
+    const at = await stars3d.indexOfHip(hip);
+    if (at === null) return;
+    await addStarRecordBody(
+      store,
+      stars3d,
+      at.tier,
+      at.index,
+      { display: entry.display, iau: false, designations: entry.designations, system: null, nearest: null, spectralType: entry.spectralType },
+      keep,
+      true,
+      massSun,
+      radiusSun,
+    );
+  };
+  const own = star.unnamed!;
+  if (starBodyByDesignation(store, star.designation) === null) await make(own.hip, own, star.massSun, own.radiusSun);
+  for (const companion of star.unnamedCompanions ?? []) {
+    if (starBodyByDesignation(store, companion.designations[0] ?? companion.display) === null) {
+      await make(companion.hip, companion, companion.massSun, companion.radiusSun);
+    }
+  }
 }
 
 /**

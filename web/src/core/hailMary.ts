@@ -279,8 +279,15 @@ export class Station {
   readonly #phaseRad: number;
   readonly #e1: Vec3;
   readonly #e2: Vec3;
-  /** The last instant it was posed at: what its framing is worked out for. */
-  #lastJd = J2000_JD;
+  /** Its orbit's pole: the model's up and the camera's when it is framed, so it reads upright. */
+  #up: Vec3;
+  readonly #dawnDusk: boolean;
+  /**
+   * The last instant it was posed at: what its framing is worked out for. Until its first pose, now
+   * by the computer's clock (UTC as TDB, a minute off at most): its framing is asked for before it is
+   * first drawn, and a ship over Earth sees the Sun from a side that turns with the year.
+   */
+  #lastJd = Date.now() / 86_400_000 + 2_440_587.5;
 
   constructor(
     readonly record: FictionShipRecord,
@@ -293,7 +300,9 @@ export class Station {
     gmWorld: number,
     phaseDeg: number,
     readonly store: EphemerisStore,
+    dawnDusk = false,
   ) {
+    this.#dawnDusk = dawnDusk;
     this.#radiusKm = radiusKm;
     this.#rate = gmWorld > 0 ? Math.sqrt(gmWorld / radiusKm ** 3) : 0;
     this.#phaseRad = (phaseDeg * Math.PI) / 180;
@@ -306,6 +315,19 @@ export class Station {
     const pole = about === null ? { x: 0, y: 0, z: 1 } : normalize(cross(about.position, about.velocity));
     this.#e1 = r;
     this.#e2 = cross(pole, r);
+    this.#up = pole;
+  }
+
+  /** Its up at the last instant it was posed (a dawn-dusk orbit's turns with the year). */
+  get up(): Vec3 {
+    return this.#up;
+  }
+
+  /** The unit direction from its world to the world's star at `jd`; null where it cannot be said. */
+  #towardStar(jd: number): Vec3 | null {
+    const star = this.#star();
+    const toward = star === null ? null : this.store.stateRelativeTo(star, this.world, jd);
+    return toward === null ? null : normalize(toward.position);
   }
 
   /** Its position and velocity about the world at `jd`. */
@@ -320,38 +342,69 @@ export class Station {
     const c = Math.cos(angle);
     const s = Math.sin(angle);
     const speed = this.#radiusKm * this.#rate;
+    let e1 = this.#e1;
+    let e2 = this.#e2;
+    if (this.#dawnDusk) {
+      // The plane across the line to the star, its pole the star's direction; its slow yearly turn
+      // left out of the velocity, a part in a hundred thousand.
+      const sun = this.#towardStar(jd);
+      if (sun !== null) {
+        const side = cross(sun, { x: 0, y: 0, z: 1 });
+        e1 = Math.hypot(side.x, side.y, side.z) > 1e-6 ? normalize(side) : this.#e1;
+        e2 = cross(sun, e1);
+      }
+    }
     return {
-      position: add(scale(this.#e1, this.#radiusKm * c), scale(this.#e2, this.#radiusKm * s)),
-      velocity: add(scale(this.#e1, -speed * s), scale(this.#e2, speed * c)),
+      position: add(scale(e1, this.#radiusKm * c), scale(e2, this.#radiusKm * s)),
+      velocity: add(scale(e1, -speed * s), scale(e2, speed * c)),
     };
   }
 
   /** Its first view (stationFraming). */
   framing(): { readonly km: number; readonly view: { direction: [number, number, number]; up: [number, number, number] } } {
-    const pole = cross(this.#e1, this.#e2);
+    if (this.#dawnDusk) this.#up = this.#towardStar(this.#lastJd) ?? this.#up;
+    const pole = this.#up;
     const star = this.#star();
     const toward = star === null ? null : this.store.stateRelativeTo(star, this.id, this.#lastJd);
     const sun = toward === null ? this.#e1 : normalize(toward.position);
+    const radiusKm = (valueOf(this.record.lengthM) ?? 1000) / 2000;
+    if (this.#dawnDusk) {
+      // Its up is the star's direction: seen from 35 degrees above its orbit's plane on the star's
+      // side, its lit top in view, the world's terminator below it.
+      const across = cross(sun, { x: 0, y: 0, z: 1 });
+      const level = Math.hypot(across.x, across.y, across.z) > 1e-6 ? normalize(across) : this.#e1;
+      const lift = (35 * Math.PI) / 180;
+      const d = add(scale(level, Math.cos(lift)), scale(sun, Math.sin(lift)));
+      return { km: 6 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
+    }
     const side = normalize(cross(pole, sun));
     const turn = ((this.mode === 'hold' ? 70 : 35) * Math.PI) / 180;
     const d = add(scale(sun, Math.cos(turn)), scale(side, Math.sin(turn)));
-    const radiusKm = (valueOf(this.record.lengthM) ?? 1000) / 2000;
     return { km: 6 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
   }
 
-  /** The star its world goes round in the end: up the parents to the first star. */
+  /**
+   * The star its world goes round in the end: up the parents to the first star -- the Sun for a
+   * world hung from the root, as Earth is (it has no parent in the tree, and walking from none found
+   * no star: the Enterprise was framed from its night side).
+   */
   #star(): BodyId | null {
-    for (let id = this.store.body(this.world).parent; id !== null; id = this.store.body(id).parent) {
+    for (let id: BodyId | null = this.store.body(this.world).parent ?? 'sun'; id !== null; id = this.store.body(id).parent) {
       if (this.store.body(id).kind === 'star') return id;
     }
     return null;
   }
 
-  /** Its weapon turned to its aim, or out from its world, into `out` (the model's +z is the dish's axis); it does not spin. */
+  /**
+   * Its weapon turned to its aim, into `out` (the model's +z: a dish's axis, a bow); with no aim, a
+   * ship in orbit along its motion, a station held still out from its world. It does not spin.
+   */
   pose(jd: number, out: { x: number; y: number; z: number }): { readonly centrifuge: boolean } {
     this.#lastJd = jd;
+    if (this.#dawnDusk) this.#up = this.#towardStar(jd) ?? this.#up;
     const toward = this.aim === null ? null : this.store.stateRelativeTo(this.aim, this.id, jd);
-    const d = toward === null ? this.offset(jd).position : toward.position;
+    const offset = this.offset(jd);
+    const d = toward !== null ? toward.position : this.mode === 'orbit' ? offset.velocity : offset.position;
     const n = Math.hypot(d.x, d.y, d.z) || 1;
     out.x = d.x / n;
     out.y = d.y / n;
@@ -537,10 +590,12 @@ export function placeShips(store: EphemerisStore, ships: readonly FictionShipRec
     const id = fictionBodyId(record.id);
     const { station } = record;
     if (station === undefined || store.isPropagatedBody(id)) continue;
-    const world = fictionBodyId(station.about);
+    const world = station.real === true ? station.about : fictionBodyId(station.about);
     const aim = station.aim === undefined ? null : fictionBodyId(station.aim);
     const radius = valueOf(station.radiusKm);
-    if (radius === null || !store.isPropagatedBody(world) || (aim !== null && !store.isPropagatedBody(aim))) continue;
+    // A real body (Earth) is there from the start, with a table; a fictional one once placed.
+    const there = (id: BodyId): boolean => store.isPropagatedBody(id) || store.bodies.some((body) => body.id === id);
+    if (radius === null || !there(world) || (aim !== null && !there(aim))) continue;
     const placed = new Station(
       record,
       id,
@@ -551,6 +606,7 @@ export function placeShips(store: EphemerisStore, ships: readonly FictionShipRec
       store.body(world).gmBodyOnlyKm3S2,
       station.phaseDeg === undefined ? 0 : (valueOf(station.phaseDeg) ?? 0),
       store,
+      station.dawnDusk === true,
     );
     stations.set(id, placed);
     store.addPropagatedBody({ ...shipBodyDefinition(record), parent: world }, null, (jd) => placed.offset(jd), {

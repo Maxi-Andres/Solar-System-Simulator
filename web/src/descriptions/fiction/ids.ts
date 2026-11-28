@@ -25,7 +25,10 @@ export type FictionAboutKey =
   | 'death-star'
   | 'death-star-ii'
   | 'yavin'
-  | 'endor';
+  | 'endor'
+  | 'lv-426'
+  | 'nostromo'
+  | 'enterprise-kelvin';
 
 /** The records with a page of their own, by the same name. */
 const OWN_PAGES: ReadonlySet<string> = new Set([
@@ -38,6 +41,9 @@ const OWN_PAGES: ReadonlySet<string> = new Set([
   'vulcan',
   'death-star',
   'death-star-ii',
+  'lv-426',
+  'nostromo',
+  'enterprise-kelvin',
 ]);
 
 /** Star Wars' systems, one page each for the star and its worlds. */
@@ -49,6 +55,7 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   'endor-ii': 'endor',
   endor: 'endor',
   'forest-moon-of-endor': 'endor',
+  calpamos: 'lv-426',
 };
 
 /** What each page is called on the way into it ("Read about …"). */
@@ -66,6 +73,9 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   'death-star-ii': 'Death Star II',
   yavin: 'Yavin system',
   endor: 'Endor system',
+  'lv-426': 'LV-426',
+  nostromo: 'Nostromo',
+  'enterprise-kelvin': 'USS Enterprise',
 };
 
 /**

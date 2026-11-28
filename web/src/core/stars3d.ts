@@ -324,6 +324,28 @@ export class Stars3dSource {
     return new Float32Array(buffer);
   }
 
+  /**
+   * Where the star of a Hipparcos number is, its tier and index; null where none carries it. Reads
+   * each tier's HIP column alone (four bytes a star, from its details file) until one has it: for a
+   * star no names index lists -- ζ² Reticuli, which Alien's LV-426 goes round (core/alien.ts).
+   */
+  async indexOfHip(hip: number): Promise<{ readonly tier: number; readonly index: number } | null> {
+    const info = await this.info();
+    if (info === null) return null;
+    for (let tierIndex = 0; tierIndex < info.tiers.length; tierIndex += 1) {
+      const tier = info.tiers[tierIndex]!;
+      const n = tier.count;
+      const column = await this.#fetchers.binary(`${this.#base}data/stars3d/${tier.details}`, {
+        range: { offset: n * 8, length: n * 4 },
+      });
+      if (column === null) continue;
+      const hips = new Uint32Array(column);
+      const index = hips.indexOf(hip);
+      if (index >= 0) return { tier: tierIndex, index };
+    }
+    return null;
+  }
+
   /** A star's identifiers and parallax, from its tier's details file: four small reads. */
   async details(tierIndex: number, index: number): Promise<StarDetails | null> {
     const info = await this.info();

@@ -43,7 +43,7 @@ setFictionMakers({
     const station = stationOf(id);
     if (station !== null) {
       station.pose(jd, out);
-      return CRUISE;
+      return { centrifuge: false, spinPhase: 0, up: station.up };
     }
     // A parked ship (the Blip-A) along its motion, not spinning.
     const parked = parkedOf(id);

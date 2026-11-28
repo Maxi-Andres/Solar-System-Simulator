@@ -91,11 +91,13 @@ export const fictionSection: AboutSection = {
       </Items>
       <Prose>
         The worlds are drawn here, procedurally, from what each story describes: no studio’s model, texture or
-        artwork is used. Three ships are models given to the project: the Hail Mary, a fan-made model of the
+        artwork is used. Five ships are models given to the project: the Hail Mary, a fan-made model of the
         film’s ship; the Death Star, SebastianSosnowski’s “Death Star - Star Wars” (Sketchfab, CC BY-NC-ND 4.0),
-        used unchanged; and the second Death Star, N8’s “Death Star II” (Sketchfab, CC BY 4.0), adapted — its
-        darkest materials lightened, its textures re-encoded. Each is lit by its own star, as the real planets of
-        other stars are.
+        used unchanged; the second Death Star, N8’s “Death Star II” (Sketchfab, CC BY 4.0), adapted — its
+        darkest materials lightened, its textures re-encoded; the Nostromo, doclusifer2’s “Crucero Remolcador
+        Nostromo” (Sketchfab, CC BY 4.0); and the Enterprise, LoganRolphh’s “Star trek online | U.S.S. Enterprise
+        (Kelvin)” (Sketchfab, CC BY 4.0) — both re-encoded and compressed, nothing removed. Each is lit by its own
+        star, as the real planets of other stars are.
       </Prose>
 
       <Sub section="fiction" id="works">

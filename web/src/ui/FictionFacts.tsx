@@ -294,34 +294,38 @@ function StationRows({
   ship: FictionShipRecord;
   station: NonNullable<FictionShipRecord['station']>;
 }) {
-  const world = fictionRecord(station.about);
+  // The world: a fictional record's, or a real body's (the Enterprise over Earth).
+  const worldId = station.real === true ? station.about : fictionBodyId(station.about);
+  const world = { id: worldId, name: store.body(worldId).name };
   const aim = station.aim === undefined ? null : fictionRecord(station.aim);
-  const worldRadius = world === null ? null : valueOf(world.radiusKm);
+  const worldRadius = store.body(worldId).radiusEquatorialKm;
   const radius = valueOf(station.radiusKm);
   return (
     <>
       <Row label="Now">{station.mode === 'orbit' ? `orbiting ${world?.name ?? ''}` : `held over ${world?.name ?? ''}`}</Row>
       {station.mode === 'orbit' ? (
-        <ValueRow label="Orbit radius" value={station.radiusKm} format={(km) => `${Math.round(km).toLocaleString('en-US')} km`} />
+        <ValueRow
+          label="Altitude"
+          value={station.radiusKm}
+          format={(km) => `${Math.round(km - worldRadius).toLocaleString('en-US')} km`}
+        />
       ) : (
         <ValueRow
           label="Altitude"
           value={station.radiusKm}
-          format={(km) => `${Math.round(km - (worldRadius ?? 0)).toLocaleString('en-US')} km`}
+          format={(km) => `${Math.round(km - worldRadius).toLocaleString('en-US')} km`}
         />
       )}
-      {station.mode === 'orbit' && radius !== null && world !== null && (
+      {station.mode === 'orbit' && radius !== null && (
         <Row label="Period" note={{ text: 'from Kepler’s third law', kind: 'computed' }}>
-          {formatPeriod(
-            (2 * Math.PI * Math.sqrt(radius ** 3 / Math.max(store.body(fictionBodyId(world.id)).gmBodyOnlyKm3S2, 1e-9))) / 86_400,
-          )}
+          {formatPeriod((2 * Math.PI * Math.sqrt(radius ** 3 / Math.max(store.body(worldId).gmBodyOnlyKm3S2, 1e-9))) / 86_400)}
         </Row>
       )}
       <Row
-        label="Superlaser toward"
+        label={ship.look.design === 'death-star' || ship.look.design === 'death-star-ii' ? 'Superlaser toward' : 'Bow toward'}
         note={{ text: 'the drawing’s choice', kind: 'invented', detail: `The canon does not say where ${ship.name} faces here.` }}
       >
-        {aim === null ? `out from ${world?.name ?? 'its world'}` : aim.name}
+        {aim !== null ? aim.name : station.mode === 'orbit' ? 'along its orbit' : `out from ${world.name}`}
       </Row>
     </>
   );

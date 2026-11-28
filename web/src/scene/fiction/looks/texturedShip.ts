@@ -6,13 +6,20 @@ import type { FictionObject } from '../fictionLooks.ts';
 import type { Planetshine } from './shipMaterial.ts';
 
 /**
- * The Death Stars (Star Wars; core/starWars.ts), drawn from two models given to the project by
- * their authors, friends of Maxi's (models-source/death-star*\/SOURCE.md):
+ * The fictional ships drawn from models given to the project, each with its own textures (the Hail
+ * Mary, drawn by our own ship shader, aside: looks/hailMary.ts).
+ *
+ * The Death Stars (Star Wars; core/starWars.ts), from two models given by their authors, friends of
+ * Maxi's (models-source/death-star*\/SOURCE.md):
  * - the first, SebastianSosnowski's "Death Star - Star Wars" (Sketchfab, CC BY-NC-ND 4.0), used as
  *   it is -- its geometry and materials unchanged, its 4096-pixel textures re-encoded as 2048-pixel
  *   WebP (a format change, models-source/death-star/build.mjs), 3.0 MB;
  * - the second, N8's "Death Star II" (Sketchfab, CC BY 4.0), half-built as in the film, its
  *   textures the same way at quality 70, 8.8 MB, and its darkest materials lifted (baseFloor).
+ *
+ * Alien's Nostromo (doclusifer2's "Crucero Remolcador Nostromo", CC BY 4.0) and Star Trek's
+ * Enterprise in its Kelvin-timeline form (LoganRolphh's "Star trek online | U.S.S. Enterprise
+ * (Kelvin)", CC BY 4.0): models-source/nostromo, models-source/enterprise-kelvin.
  *
  * **Drawn with their own textures, lit by their own star.** The scene's one light is a point at the
  * Sun with no falloff (SolarSystem.tsx), right for the Solar System and wrong 480 million light
@@ -22,20 +29,23 @@ import type { Planetshine } from './shipMaterial.ts';
  * frame (the station's star, SolarSystem.tsx), with the lighting mode's ambient and its world's
  * light on its night side, as the Hail Mary's shader is (shipMaterial.ts).
  *
- * **Its axes.** Normalised to a diameter of 1 about its centre, turned so the superlaser dish
- * looks along +z: the scene points +z at what it aims at (core/hailMary.ts Station.pose).
+ * **Its axes.** Normalised to a size of 1 about its centre -- a station's diameter, a ship's length --
+ * turned so what leads looks along +z: a Death Star's superlaser dish, which the scene points at what
+ * it aims at (core/hailMary.ts Station.pose); a ship's bow, which it points along its motion.
  */
 
-export type DeathStarDesign = 'death-star' | 'death-star-ii';
+export type TexturedDesign = 'death-star' | 'death-star-ii' | 'nostromo' | 'enterprise-kelvin';
 
 interface ModelFrame {
   readonly file: string;
-  /** The sphere's centre in the file's units. */
+  /** Its centre in the file's units. */
   readonly centre: THREE.Vector3;
-  /** Its diameter in the file's units. */
-  readonly diameter: number;
-  /** The dish's axis in the file's frame, from the centre: turned onto +z. */
-  readonly dish: THREE.Vector3;
+  /** Its size in the file's units: a station's diameter, a ship's length -- drawn as 1. */
+  readonly size: number;
+  /** What leads, in the file's frame: a dish's axis, a bow's direction. Turned onto +z. */
+  readonly forward: THREE.Vector3;
+  /** Which way is up in the file's frame, kept up about +z; absent, any roll. */
+  readonly up?: THREE.Vector3;
   /** How bright the city lights are, against the star's light on the day side. */
   readonly emissiveGain: number;
   /**
@@ -47,14 +57,14 @@ interface ModelFrame {
   readonly baseFloor: number;
 }
 
-const FRAMES: Readonly<Record<DeathStarDesign, ModelFrame>> = {
+const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
   // A sphere of radius 50 at the origin, its pole along +y; the dish (the mesh "misa", Polish for
   // "bowl") centred at (0.09, 16.93, 42.86): 21.5 degrees north, facing +z. Measured from the file.
   'death-star': {
     file: 'fiction/death-star.glb',
     centre: new THREE.Vector3(0, 0, 0),
-    diameter: 100,
-    dish: new THREE.Vector3(0, 16.93, 42.86).normalize(),
+    size: 100,
+    forward: new THREE.Vector3(0, 16.93, 42.86).normalize(),
     emissiveGain: 0.6,
     // Used as it is (CC BY-NC-ND): every factor is already 1.
     baseFloor: 0,
@@ -66,11 +76,34 @@ const FRAMES: Readonly<Record<DeathStarDesign, ModelFrame>> = {
   'death-star-ii': {
     file: 'fiction/death-star-ii.glb',
     centre: new THREE.Vector3(-14.9, -1.5, -17.2),
-    diameter: 746,
-    dish: new THREE.Vector3(Math.sin(Math.PI / 3), Math.cos(Math.PI / 3), 0),
+    size: 746,
+    forward: new THREE.Vector3(Math.sin(Math.PI / 3), Math.cos(Math.PI / 3), 0),
     emissiveGain: 0.6,
     // CC BY: adapted, and said so. The finished hull stays the lightest, the skeleton darker.
     baseFloor: 0.3,
+  },
+  // Bounds (-329.8, 414.6, -647.1) to (327.6, 716.4, 161.1): 808 long along z. Which end is the
+  // bow is read from the file in the app (forward). Measured from the file.
+  nostromo: {
+    file: 'fiction/nostromo.glb',
+    centre: new THREE.Vector3(-1.08, 565.5, -243.0),
+    size: 808.2,
+    forward: new THREE.Vector3(0, 0, -1),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
+  },
+  // Bounds (-8.34, -6.18, -21.08) to (8.34, 1.82, 14.61): 35.7 long along z, the saucer toward +z,
+  // the nacelles' glow their own (KHR_materials_emissive_strength 5). The hull's emissive map -- its
+  // windows and lamps -- at the others' gain: at 6 they stood out as white blocks on the night side.
+  'enterprise-kelvin': {
+    file: 'fiction/enterprise-kelvin.glb',
+    centre: new THREE.Vector3(0, -2.18, -3.24),
+    size: 35.69,
+    forward: new THREE.Vector3(0, 0, 1),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
   },
 };
 
@@ -109,6 +142,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uFillColor;
   uniform float uFillIrradiance;
   uniform float uEmissiveGain;
+  uniform float uBlend;
   varying vec2 vUv;
   varying vec3 vViewPosition;
   varying vec3 vNormal;
@@ -180,7 +214,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (uHas.w > 0.5) emissive *= texture2D(uEmissiveMap, vUv).rgb;
     radiance += emissive * uEmissiveGain * uIrradiance * 0.05;
 
-    gl_FragColor = vec4(radiance, 1.0);
+    gl_FragColor = vec4(radiance, uBlend > 0.5 ? base.a : 1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -193,6 +227,9 @@ function stationMaterial(source: THREE.MeshStandardMaterial, emissiveGain: numbe
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
     side: source.side,
+    // Glass and the like (alpha BLEND), drawn over what is behind it.
+    transparent: source.transparent,
+    depthWrite: !source.transparent,
     uniforms: {
       uMap: { value: source.map },
       uNormalMap: { value: source.normalMap },
@@ -218,6 +255,7 @@ function stationMaterial(source: THREE.MeshStandardMaterial, emissiveGain: numbe
       uFillColor: { value: new THREE.Color(1, 1, 1) },
       uFillIrradiance: { value: 0 },
       uEmissiveGain: { value: emissiveGain },
+      uBlend: { value: source.transparent ? 1 : 0 },
     },
   });
 }
@@ -225,8 +263,8 @@ function stationMaterial(source: THREE.MeshStandardMaterial, emissiveGain: numbe
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const WHITE = new THREE.Color(1, 1, 1);
 
-/** A Death Star: its model, fetched on the first update, a unit across with its dish along +z. */
-export function createDeathStar(design: DeathStarDesign): FictionObject {
+/** A ship or station from its model, fetched on the first update, a unit in size, what leads along +z. */
+export function createTexturedShip(design: TexturedDesign): FictionObject {
   const frame = FRAMES[design];
   const root = new THREE.Group();
   root.name = design;
@@ -242,11 +280,17 @@ export function createDeathStar(design: DeathStarDesign): FictionObject {
       .then((gltf) => {
         if (disposed) return;
         const model = gltf.scene;
-        // The file's centre to the origin, a unit across, the dish onto +z.
-        const turn = new THREE.Quaternion().setFromUnitVectors(frame.dish, Z_AXIS);
+        // The file's centre to the origin, a unit in size, what leads onto +z -- and, where the file
+        // has an up, that up kept up (+y) about it.
+        const turn = new THREE.Quaternion().setFromUnitVectors(frame.forward, Z_AXIS);
+        if (frame.up !== undefined) {
+          const up = frame.up.clone().applyQuaternion(turn);
+          const roll = Math.atan2(up.x, up.y);
+          turn.premultiply(new THREE.Quaternion().setFromAxisAngle(Z_AXIS, roll));
+        }
         const holder = new THREE.Group();
         holder.quaternion.copy(turn);
-        holder.scale.setScalar(1 / frame.diameter);
+        holder.scale.setScalar(1 / frame.size);
         model.position.copy(frame.centre).negate();
         holder.add(model);
         model.traverse((object) => {

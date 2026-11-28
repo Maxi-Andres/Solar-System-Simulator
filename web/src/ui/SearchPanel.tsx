@@ -1004,7 +1004,7 @@ function describeResult(
         record.kind === 'line'
           ? record.aliases[0]?.replace(/^Petrova line \((.*)\)$/, '$1') ?? 'Line'
           : record.kind === 'ship'
-            ? record.station !== undefined
+            ? record.look.design === 'death-star' || record.look.design === 'death-star-ii'
               ? 'Battle station'
               : 'Starship'
             : record.kind === 'star'

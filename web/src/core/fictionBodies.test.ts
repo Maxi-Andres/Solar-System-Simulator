@@ -35,7 +35,10 @@ vi.mock('./starBodies.ts', async (original) => ({
 
 /** The worlds about Alpha Centauri A, which the stand-in A places; Erid and Vulcan wait for 40 Eri A. */
 const AT_ALPHA_CEN = FICTION.filter((record) => realAnchorOf(record)?.kind === 'alphaCen');
-const AT_40_ERI = FICTION.filter((record) => realAnchorOf(record)?.kind === 'star');
+const AT_40_ERI = FICTION.filter((record) => {
+  const anchor = realAnchorOf(record);
+  return anchor?.kind === 'star' && anchor.designation === FORTY_ERI_A;
+});
 
 function add40EriA(s: EphemerisStore): void {
   const star: BodyDefinition = { ...getBody('sun'), id: STAR_40, name: '40 Eri A (Keid)', gmKm3S2: 0.78 * GM_SUN, gmBodyOnlyKm3S2: 0.78 * GM_SUN };

@@ -94,6 +94,12 @@ function filmStill(name: string, title: string, caption: string, sourceUrl: stri
 /** Star Trek's official site, startrek.com. */
 const STARTREK_COM = { studio: STAR_TREK_STUDIO, name: 'startrek.com' } as const;
 
+/** Star Wars' official site, its Databank. */
+const STARWARS_DATABANK = { studio: '© Lucasfilm Ltd.', name: 'starwars.com, Databank' } as const;
+
+/** The 2009 film's images on startrek.com, credited as the site credits them. */
+const STARTREK_COM_KELVIN = { studio: '© Paramount Pictures and CBS Studios', name: 'startrek.com', width: 640, height: 265 } as const;
+
 const AVATAR_POLYPHEMUS_STILL = filmStill(
   'polyphemus-and-moons',
   'Polyphemus and its moons, as Avatar shows them',
@@ -392,7 +398,15 @@ const GALAXY_PARAGRAPH =
 
 const DEATH_STAR: FictionAbout = {
   kind: 'Battle station',
-  photos: [],
+  photos: [
+    officialStill(
+      'death-star',
+      STARWARS_DATABANK,
+      'The Death Star, as Star Wars shows it',
+      'The battle station half in shadow, its superlaser dish in the northern hemisphere and the equatorial trench across it.',
+      'https://www.starwars.com/databank/death-star',
+    ),
+  ],
   story: [
     'The Death Star is the Galactic Empire’s moon-sized battle station in Star Wars (1977), built to destroy a planet with one shot of its superlaser. The Rebels learn its weakness from its stolen plans and destroy it at the Battle of Yavin, as it comes round the gas giant Yavin to fire on their base on the planet’s fourth moon.',
   ],
@@ -431,7 +445,15 @@ const DEATH_STAR_II: FictionAbout = {
 
 const YAVIN: FictionAbout = {
   kind: 'Star system',
-  photos: [],
+  photos: [
+    officialStill(
+      'yavin-4-temple',
+      STARWARS_DATABANK,
+      'Yavin 4, its temple under the gas giant Yavin',
+      'The Rebels’ temple on Yavin 4 at dusk, the giant Yavin’s rim across the sky above it.',
+      'https://www.starwars.com/databank/yavin-4',
+    ),
+  ],
   story: [
     'Yavin is the system of the Rebels’ base in Star Wars (1977): a gas giant, Yavin, and its fourth moon, a jungle world where the Rebellion hides in an ancient temple. The first Death Star comes round the giant to destroy the moon and is destroyed there.',
   ],
@@ -449,7 +471,15 @@ const YAVIN: FictionAbout = {
 
 const ENDOR: FictionAbout = {
   kind: 'Star system',
-  photos: [],
+  photos: [
+    officialStill(
+      'endor-forest',
+      STARWARS_DATABANK,
+      'The forest moon of Endor, as Return of the Jedi shows it',
+      'The moon’s giant forest, an Imperial walker and stormtroopers among the trees.',
+      'https://www.starwars.com/databank/endor',
+    ),
+  ],
   story: [
     'Endor is the system of the last battle of Return of the Jedi (1983): the second Death Star is built over the forest moon of the gas giant Endor, where the Ewoks live and the station’s shield generator stands.',
   ],
@@ -462,6 +492,66 @@ const ENDOR: FictionAbout = {
   ],
   reality: [
     'About half of Sun-like stars have a companion, and planets about one star of a wide pair are common. A moon 4,900 km across holding a warm, breathable air is the hard part: Titan, a little larger, keeps an air thicker than Earth’s only because it is cold.',
+  ],
+};
+
+const LV_426: FictionAbout = {
+  kind: 'Planetoid and its giant',
+  photos: [],
+  story: [
+    'LV-426 is the small, storm-swept world in Alien (1979) where the crew of the towing ship Nostromo is woken to answer a signal, and finds a derelict alien ship and its cargo of eggs. In Aliens (1986) it has been settled, and lost.',
+  ],
+  canon: [
+    'The film puts it “just short of Zeta II Reticuli”, and gives it as “a planetoid, 1,200 kilometres” across, turning in “about two hours”, with an air “almost primordial” — nitrogen, carbon dioxide, methane — over cold lava rock.',
+    'The licensed books add the rest, shown unverified as the Xenopedia wiki cites them: it is a moon of a ringed gas giant, Calpamos (Alien: River of Pain, 2014), one of three; and its gravity is 0.86 g (Aliens: Colonial Marines Technical Manual, 1995).',
+  ],
+  invented: [
+    'Calpamos’ size and mass, Saturn’s; its orbit, 5.2 AU from ζ² Reticuli, as far as Jupiter from the Sun, so that LV-426 is as cold as the film says; LV-426’s orbit, 900,000 km out, past the rings; the planes, by a seed. LV-426’s mass is that of rock at the film’s size, which gives some 0.05 g at the ground: the books’ 0.86 g would need a density of about 50 g/cm³, nine times Earth’s, and is shown but not used. The looks are this app’s own drawing.',
+  ],
+  reality: [
+    'ζ² Reticuli is real: a Sun-like G1 dwarf 39 light years away, 0.91 times the Sun’s mass and 0.98 its radius, with ζ¹ Reticuli, a slightly smaller twin, some 3,700 AU from it (Harada et al. 2024). No planet is known about either; a ring of dust once reported about ζ² Reticuli is now thought to be background galaxies (Faramaz et al. 2018). The app draws both stars where Gaia measured them.',
+  ],
+};
+
+const NOSTROMO: FictionAbout = {
+  kind: 'Starship',
+  photos: [],
+  story: [
+    'The Nostromo is the towing ship of Alien (1979), seven crew in hypersleep on the long haul home with an ore refinery in tow, woken early by a signal from LV-426 — and the place where the film’s creature hunts them.',
+  ],
+  canon: [
+    'The film’s opening text and its dialogue: a commercial towing vehicle, registration 180924609, crew seven, towing a refinery processing 20 million tons of mineral ore, ten months from Earth. Over LV-426 it settles into an equatorial orbit, leaves the refinery there and lands. Its length was 800 ft, 244 m, in the production’s own design (The Book of Alien, 1979); the licensed Weyland-Yutani Report (2014) makes it 334 m. Both shown, the first drawn.',
+  ],
+  invented: [
+    'Its orbit: 300 km above LV-426’s equator, its bow along its motion; the film gives no height. The refinery, two miles long in the design, is not drawn. Its model is doclusifer2’s “Crucero Remolcador Nostromo” (Sketchfab, CC BY 4.0), a fan’s model of the film’s ship, given its textures for the web and compressed, nothing removed; lit by ζ² Reticuli.',
+  ],
+  reality: [
+    'ζ² Reticuli is real and 39 light years from the Sun. Ten months from there to Earth is some fifty times the speed of light: the film’s ships go faster than light, as no known physics allows.',
+  ],
+};
+
+const ENTERPRISE_KELVIN: FictionAbout = {
+  kind: 'Starship',
+  photos: [
+    officialStill(
+      'enterprise-riverside',
+      STARTREK_COM_KELVIN,
+      'The Enterprise under construction at Riverside, as Star Trek (2009) shows it',
+      'Kirk looks up at the Enterprise in its frame at the Riverside shipyard, Iowa, years before its launch.',
+      'https://www.startrek.com/news/star-trek-and-the-motion-picture-new-fans',
+    ),
+  ],
+  story: [
+    'The USS Enterprise of Star Trek (2009) is the original ship rebuilt for a new timeline — the “Kelvin timeline”, split from the original series’ when a ship from the future destroys the USS Kelvin. Launched in 2258 under Captain Pike, it is soon Kirk’s.',
+  ],
+  canon: [
+    'The film: registry NCC-1701, its maiden voyage in 2258, built at the Riverside shipyard in Iowa. Its length is never said on screen; the official supplementary material — Star Trek: The Art of the Film (2009) and the Blu-ray’s featurette — gives 725 m, after earlier figures from 366 m to 1,200 m during production; its crew about 1,100, by the official touring exhibit. Shown unverified, as Memory Alpha cites them.',
+  ],
+  invented: [
+    'Where it is: in Earth orbit, 1,000 km up, where the film launches it and gathers the fleet before it leaves for Vulcan. Not at the Vulcan drawn by 40 Eridani A, which is the original series’ — in this ship’s timeline Vulcan is destroyed that same year. Its model is LoganRolphh’s “Star trek online | U.S.S. Enterprise (Kelvin)” (Sketchfab, CC BY 4.0), the ship as a game draws it, given its textures for the web and compressed, nothing removed; lit by the Sun.',
+  ],
+  reality: [
+    'Nothing near its size has flown: the ISS, the largest thing ever put in orbit, is 109 m across, and this is 725 m. A ship this size in a 1,000 km orbit would go round Earth every 105 minutes.',
   ],
 };
 
@@ -480,4 +570,7 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   'death-star-ii': DEATH_STAR_II,
   yavin: YAVIN,
   endor: ENDOR,
+  'lv-426': LV_426,
+  nostromo: NOSTROMO,
+  'enterprise-kelvin': ENTERPRISE_KELVIN,
 };

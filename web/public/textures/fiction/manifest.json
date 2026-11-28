@@ -11,6 +11,16 @@
         }
       ]
     },
+    "calpamos": {
+      "id": "calpamos",
+      "key": "4623cc2463f7b9f8",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "endor": {
       "id": "endor",
       "key": "86c8c29dd6ca2341",
@@ -41,6 +51,16 @@
         },
         {
           "alpha": "none"
+        }
+      ]
+    },
+    "lv-426": {
+      "id": "lv-426",
+      "key": "c9ae7df0e9501b3c",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
         }
       ]
     },

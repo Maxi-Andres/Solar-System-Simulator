@@ -3,6 +3,8 @@ import type { BodyId } from '@sss/tools/types';
 import type { FictionLook, WorldPalette } from './fictionLook.ts';
 import { normalizeName } from './normalizeName.ts';
 import { idSeed, seededRandom } from './seeded.ts';
+import { ALIEN_SHIPS, ALIEN_WORLDS, ZETA_RETICULI_ANCHOR } from './alien.ts';
+import { STAR_TREK_KELVIN_SHIPS } from './starTrekKelvin.ts';
 import { STAR_WARS_STARS, STAR_WARS_STATIONS, STAR_WARS_WORLDS } from './starWars.ts';
 
 /**
@@ -655,6 +657,27 @@ export interface FictionAnchorStar {
   readonly massReference: string;
   /** Designations of its companions, made bodies with it. */
   readonly companions: readonly string[];
+  /**
+   * For a star the names index does not list (ζ² Reticuli): found by its Hipparcos number in the
+   * 3D catalogue (stars3d.ts indexOfHip), and named here -- its name, its other designations (the
+   * anchor's `designation` among them), its spectral type, its radius.
+   */
+  readonly unnamed?: {
+    readonly hip: number;
+    readonly display: string;
+    readonly designations: readonly string[];
+    readonly spectralType: string;
+    readonly radiusSun: number | null;
+  };
+  /** Companions found the same way, by Hipparcos number, with their names. */
+  readonly unnamedCompanions?: readonly {
+    readonly hip: number;
+    readonly display: string;
+    readonly designations: readonly string[];
+    readonly spectralType: string;
+    readonly massSun: number | null;
+    readonly radiusSun: number | null;
+  }[];
 }
 
 /** 40 Eridani A (Keid, HIP 19849), a K0.5 dwarf 5.0 pc away, and its white and red dwarf companions. */
@@ -668,6 +691,7 @@ export const FICTION_ANCHOR_STARS: readonly FictionAnchorStar[] = [
     massReference: 'Ma et al. 2018, MNRAS 480, 2411',
     companions: ['40 Eri B', '40 Eri C'],
   },
+  ZETA_RETICULI_ANCHOR,
 ];
 
 const AU = 149_597_870.7;
@@ -810,7 +834,7 @@ const VULCAN: FictionRecord = {
 };
 
 /** The records: each value the canon's with its source, or invented with why. */
-export const FICTION: readonly FictionRecord[] = [...AVATAR_WORLDS, ERID, VULCAN, ...STAR_WARS_WORLDS];
+export const FICTION: readonly FictionRecord[] = [...AVATAR_WORLDS, ERID, VULCAN, ...STAR_WARS_WORLDS, ...ALIEN_WORLDS];
 
 /** The fiction's own stars (FictionStarRecord): Star Wars', whose galaxy is not ours. */
 export const FICTION_STARS: readonly FictionStarRecord[] = STAR_WARS_STARS;
@@ -856,13 +880,20 @@ export interface FictionParking {
  * generator's field rather than by an orbit.
  */
 export interface FictionStation {
-  /** The world, by its record's id. */
+  /** The world, by its record's id -- or, with `real`, a real body's id (the Enterprise over Earth). */
   readonly about: string;
+  readonly real?: true;
   readonly mode: 'orbit' | 'hold';
   /** From the world's centre, km. */
   readonly radiusKm: FictionValue;
   /** Where along the circle at J2000, degrees from the aim's direction, for an orbit; for a hold, nothing. */
   readonly phaseDeg?: FictionValue;
+  /**
+   * A dawn-dusk orbit: its plane kept across the line to its world's star, turning once a year, so it
+   * rides the terminator in sunlight and never passes into the night -- the orbit Earth-observing
+   * satellites use to the same end (sun-synchronous). Its up is then toward the star.
+   */
+  readonly dawnDusk?: true;
   /**
    * The world its main weapon is turned to, by its record's id; absent, turned straight out from
    * the world it is held over. The drawing's choice either way, said in the panel.
@@ -888,7 +919,7 @@ export type FictionShipRecord =
 /** The world a ship goes round in the end: its voyage's destination, or the one its companion's voyage ends at. */
 export function shipWorld(ship: FictionShipRecord): BodyId | null {
   if (ship.voyage !== undefined) return ship.voyage.to;
-  if (ship.station !== undefined) return fictionBodyId(ship.station.about);
+  if (ship.station !== undefined) return ship.station.real === true ? ship.station.about : fictionBodyId(ship.station.about);
   const beside = FICTION_SHIPS.find((other) => other.id === ship.parked.beside);
   return beside?.voyage?.to ?? null;
 }
@@ -966,7 +997,13 @@ const BLIP_A: FictionShipRecord = {
 };
 
 /** The ships, voyaging ones first: a parked one is placed by its companion's orbit. */
-export const FICTION_SHIPS: readonly FictionShipRecord[] = [HAIL_MARY, BLIP_A, ...STAR_WARS_STATIONS];
+export const FICTION_SHIPS: readonly FictionShipRecord[] = [
+  HAIL_MARY,
+  BLIP_A,
+  ...STAR_WARS_STATIONS,
+  ...ALIEN_SHIPS,
+  ...STAR_TREK_KELVIN_SHIPS,
+];
 
 /**
  * A line of something fictional from a star to one of its planets: the Petrova lines, Astrophage

@@ -36,6 +36,12 @@ export interface FictionMakers {
 export interface ShipPose {
   readonly centrifuge: boolean;
   readonly spinPhase: number;
+  /**
+   * Which way the model's up (+y) points, world space, about its bow; absent, any roll (the least
+   * turn from +z). A station's or orbiting ship's is its orbit's pole, the camera's up when it is
+   * framed (core/hailMary.ts Station), so it is not seen upside down.
+   */
+  readonly up?: { readonly x: number; readonly y: number; readonly z: number };
 }
 
 let makers: FictionMakers | null = null;
