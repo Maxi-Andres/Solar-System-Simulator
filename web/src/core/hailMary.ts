@@ -369,12 +369,12 @@ export class Station {
     const sun = toward === null ? this.#e1 : normalize(toward.position);
     const radiusKm = (valueOf(this.record.lengthM) ?? 1000) / 2000;
     if (this.#dawnDusk) {
-      // Its up is the star's direction: seen from 35 degrees above its orbit's plane on the star's
-      // side, its lit top in view, the world's terminator below it.
-      const across = cross(sun, { x: 0, y: 0, z: 1 });
-      const level = Math.hypot(across.x, across.y, across.z) > 1e-6 ? normalize(across) : this.#e1;
-      const lift = (35 * Math.PI) / 180;
-      const d = add(scale(level, Math.cos(lift)), scale(sun, Math.sin(lift)));
+      // Its up is the star's direction: seen from a front three-quarter -- ahead of its bow, above it
+      // on the star's side and off to one side -- its lit top and its bow (the Enterprise's Bussard
+      // domes) in view.
+      const bow = normalize(this.offset(this.#lastJd).velocity);
+      const side = normalize(cross(sun, bow));
+      const d = normalize(add(add(scale(bow, 0.65), scale(sun, 0.45)), scale(side, 0.6)));
       return { km: 6 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
     }
     const side = normalize(cross(pole, sun));

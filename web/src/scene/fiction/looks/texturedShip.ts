@@ -49,12 +49,26 @@ interface ModelFrame {
   /** How bright the city lights are, against the star's light on the day side. */
   readonly emissiveGain: number;
   /**
+   * The gain for a glow: a material the file marks brighter than its emissive colour (glTF
+   * KHR_materials_emissive_strength above 1) or a see-through emissive one -- the Enterprise's
+   * Bussard domes and the blue cage over them; absent, emissiveGain. Kept apart so a glow can be
+   * bright, as a viewer's bloom shows it, while the hull's small lamps stay small.
+   */
+  readonly glowGain?: number;
+  /**
+   * Within one map, a saturated colour's gain apart from white's: the Enterprise's hull map holds both
+   * the deflector's blue glow and its white lamps. 0 or absent, one gain for all of a map.
+   */
+  readonly colourGlowGain?: number;
+  /**
    * The least a material's base colour factor is drawn at, as a share: a factor f is drawn as
    * floor + (1 - floor) f. The second model's author darkened most of its parts to 0 to 0.17 over
    * one grey texture -- fine under a viewer's all-round light, black under one star. 0 keeps the
    * file's own.
    */
   readonly baseFloor: number;
+  /** Nodes of the file left out by name (prefix): parts that draw wrong here and nowhere else matter. */
+  readonly hide?: readonly string[];
 }
 
 const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
@@ -93,9 +107,9 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
     emissiveGain: 0.6,
     baseFloor: 0,
   },
-  // Bounds (-8.34, -6.18, -21.08) to (8.34, 1.82, 14.61): 35.7 long along z, the saucer toward +z,
-  // the nacelles' glow their own (KHR_materials_emissive_strength 5). The hull's emissive map -- its
-  // windows and lamps -- at the others' gain: at 6 they stood out as white blocks on the night side.
+  // Bounds (-8.34, -6.18, -21.08) to (8.34, 1.82, 14.61): 35.7 long along z, the saucer toward +z.
+  // The nacelles' Bussard domes glow blue at glowGain (their own strength 5, under a half-black
+  // shell); the hull's lamps at the others' gain -- at 4 they stood out as white squares.
   'enterprise-kelvin': {
     file: 'fiction/enterprise-kelvin.glb',
     centre: new THREE.Vector3(0, -2.18, -3.24),
@@ -103,18 +117,28 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
     forward: new THREE.Vector3(0, 0, 1),
     up: new THREE.Vector3(0, 1, 0),
     emissiveGain: 0.6,
+    glowGain: 24,
+    // The deflector's blue, in the hull's own map with the white lamps.
+    colourGlowGain: 24,
     baseFloor: 0,
+    // The saucer's overlay of flat arrows and panels (224 triangles over the hull, the white corner of
+    // its light texture): white blocks here, not seen on Sketchfab's view of the same file -- left out,
+    // an adaptation the model's CC BY allows (Maxi, 2026-11-28: "y sigue teniendo esto").
+    hide: ['Mset.016'],
   },
 };
 
 const VERTEX_SHADER = /* glsl */ `
   #include <common>
   #include <logdepthbuf_pars_vertex>
+  // The texture coordinates' own transform (KHR_texture_transform): a quantised model's are stored
+  // scaled to integers and brought back by it -- left out, every map is read in the wrong place.
+  uniform mat3 uUvTransform;
   varying vec2 vUv;
   varying vec3 vViewPosition;
   varying vec3 vNormal;
   void main() {
-    vUv = uv;
+    vUv = (uUvTransform * vec3(uv, 1.0)).xy;
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     vViewPosition = mvPosition.xyz;
     vNormal = normalize(normalMatrix * normal);
@@ -142,6 +166,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uFillColor;
   uniform float uFillIrradiance;
   uniform float uEmissiveGain;
+  uniform float uColourGlowGain;
   uniform float uBlend;
   varying vec2 vUv;
   varying vec3 vViewPosition;
@@ -209,10 +234,20 @@ const FRAGMENT_SHADER = /* glsl */ `
     // The lighting mode's ambient: none under Natural.
     radiance += (diffuse + metal * f0 / PI) * uAmbient;
 
-    // The city lights, in their own colour: seen on the night side, lost in the day.
+    // Its own lights, in their own colour: seen on the night side, lost in the day. At a fixed level
+    // -- the Natural star's 5 times 0.05 -- not the lighting mode's star: under Flood that is 0.39,
+    // and a lamp is not dimmer because the scene is floodlit.
     vec3 emissive = uEmissive;
     if (uHas.w > 0.5) emissive *= texture2D(uEmissiveMap, vUv).rgb;
-    radiance += emissive * uEmissiveGain * uIrradiance * 0.05;
+    float gain = uEmissiveGain;
+    if (uColourGlowGain > 0.0) {
+      // A coloured glow (the Enterprise's deflector, blue) apart from the white lamps beside it in
+      // the same map: by its saturation, the lamps kept small, the glow bright.
+      float top = max(max(emissive.r, emissive.g), emissive.b);
+      float chroma = top - min(min(emissive.r, emissive.g), emissive.b);
+      gain = mix(uEmissiveGain, uColourGlowGain, smoothstep(0.15, 0.45, chroma / max(top, 1e-4)));
+    }
+    radiance += emissive * gain * 0.25;
 
     gl_FragColor = vec4(radiance, uBlend > 0.5 ? base.a : 1.0);
     #include <tonemapping_fragment>
@@ -221,8 +256,17 @@ const FRAGMENT_SHADER = /* glsl */ `
 `;
 
 /** One of the model's materials, as ours: its maps, lit by `update`. */
-function stationMaterial(source: THREE.MeshStandardMaterial, emissiveGain: number, baseFloor: number): THREE.ShaderMaterial {
+function stationMaterial(
+  source: THREE.MeshStandardMaterial,
+  emissiveGain: number,
+  baseFloor: number,
+  colourGlowGain = 0,
+): THREE.ShaderMaterial {
   const lift = (f: number): number => baseFloor + (1 - baseFloor) * f;
+  // One transform for all of a material's maps: the quantiser gives each of them the same.
+  const first = source.map ?? source.normalMap ?? source.emissiveMap ?? source.roughnessMap ?? source.metalnessMap;
+  first?.updateMatrix();
+  const uvTransform = first === null ? new THREE.Matrix3() : first.matrix.clone();
   return new THREE.ShaderMaterial({
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
@@ -255,7 +299,9 @@ function stationMaterial(source: THREE.MeshStandardMaterial, emissiveGain: numbe
       uFillColor: { value: new THREE.Color(1, 1, 1) },
       uFillIrradiance: { value: 0 },
       uEmissiveGain: { value: emissiveGain },
+      uColourGlowGain: { value: colourGlowGain },
       uBlend: { value: source.transparent ? 1 : 0 },
+      uUvTransform: { value: uvTransform },
     },
   });
 }
@@ -293,11 +339,18 @@ export function createTexturedShip(design: TexturedDesign): FictionObject {
         holder.scale.setScalar(1 / frame.size);
         model.position.copy(frame.centre).negate();
         holder.add(model);
+        for (const prefix of frame.hide ?? []) {
+          model.traverse((object) => {
+            if (object.name.startsWith(prefix)) object.visible = false;
+          });
+        }
         model.traverse((object) => {
           const mesh = object as THREE.Mesh;
           if (!mesh.isMesh) return;
           const source = mesh.material as THREE.MeshStandardMaterial;
-          const material = stationMaterial(source, frame.emissiveGain, frame.baseFloor);
+          const glows = source.emissiveIntensity > 1 || (source.transparent && source.emissiveMap !== null);
+          const gain = glows ? (frame.glowGain ?? frame.emissiveGain) : frame.emissiveGain;
+          const material = stationMaterial(source, gain, frame.baseFloor, glows ? 0 : (frame.colourGlowGain ?? 0));
           materials.push(material);
           geometries.push(mesh.geometry);
           mesh.material = material;
