@@ -12,9 +12,9 @@ export interface FictionPhoto extends DescriptionPhoto {
   readonly origin: 'film';
   /**
    * For a film's image, what its note says it is: an official site's ("Official image", when
-   * absent), a frame of the film, or the franchise's -- a licensed game's.
+   * absent), a frame of the film or the series, or the franchise's -- a licensed game's.
    */
-  readonly filmNote?: 'Image from the film' | 'Image from the franchise';
+  readonly filmNote?: 'Image from the film' | 'Image from the series' | 'Image from the franchise';
 }
 
 /** Avatar's studio, Project Hail Mary's and Star Trek's, as their images are credited. */
@@ -82,6 +82,46 @@ function officialStill(
     origin: 'film',
   };
 }
+
+/**
+ * A frame of the film, or a studio's publicity still, as a page with a name to it published it --
+ * the cinematographers' journal, the visual-effects house, a magazine -- where the work's own site
+ * has none (Maxi, 2026-12-02: a real frame from wherever, never a fan's edit). A 640-pixel
+ * thumbnail and a large copy 800 pixels wide at most, never enlarged; credited to the studio.
+ */
+function publishedStill(
+  name: string,
+  where: {
+    readonly studio: string;
+    readonly site: string;
+    readonly width: number;
+    readonly height: number;
+    readonly licence?: string;
+    readonly note?: NonNullable<FictionPhoto['filmNote']>;
+  },
+  title: string,
+  caption: string,
+  sourceUrl: string,
+): FictionPhoto {
+  return {
+    file: `photos/fiction/film/${name}.webp`,
+    largeFile: `photos/fiction/film/${name}-large.webp`,
+    width: where.width,
+    height: where.height,
+    title,
+    caption: `${caption} As ${where.site} published it, shown small for illustration; it belongs to the studio.`,
+    colour: 'true',
+    credit: where.studio,
+    licence: where.licence ?? 'All rights reserved; shown small for illustration in a non-commercial project',
+    date: where.site,
+    sourceUrl,
+    origin: 'film',
+    filmNote: where.note ?? 'Image from the film',
+  };
+}
+
+/** The pre-1986 MGM library's holder, as 2001's and 2010's copyrights read. */
+const TURNER = '© Turner Entertainment Co.';
 
 /** Avatar's official site, its encyclopedia. */
 const PANDORAPEDIA = { studio: AVATAR_STUDIO, name: 'avatar.com, Pandorapedia' } as const;
@@ -557,7 +597,15 @@ const ENTERPRISE_KELVIN: FictionAbout = {
 
 const TMA_1: FictionAbout = {
   kind: 'Artefact',
-  photos: [],
+  photos: [
+    publishedStill(
+      'tma-1-excavation',
+      { studio: TURNER, site: 'American Cinematographer', width: 640, height: 290 },
+      'TMA-1 in its excavation at Tycho, as 2001 shows it',
+      'Floyd’s party walking down into the floodlit pit toward the monolith, in the film’s lunar night.',
+      'https://theasc.com/articles/filming-2001-a-space-odyssey',
+    ),
+  ],
   story: [
     'TMA-1 — Tycho Magnetic Anomaly One — is the black slab dug up on the Moon in 2001: A Space Odyssey (1968). Struck by the first sunlight in four million years, it sends one piercing signal toward Jupiter, and Discovery is sent after it.',
   ],
@@ -574,7 +622,15 @@ const TMA_1: FictionAbout = {
 
 const BIG_BROTHER: FictionAbout = {
   kind: 'Artefact',
-  photos: [],
+  photos: [
+    publishedStill(
+      'big-brother-jupiter',
+      { studio: TURNER, site: 'Centauri Dreams', width: 550, height: 226 },
+      'Big Brother over Jupiter, as 2010 shows it',
+      'The monolith between Jupiter and Io, something bursting from its face, with the Leonov and Discovery before it — from the 1984 film.',
+      'https://www.centauri-dreams.org/2020/07/31/the-peoples-space-odyssey-2010-the-year-we-make-contact/',
+    ),
+  ],
   story: [
     'In 2010: Odyssey Two (1982) Clarke moves the second monolith where the 1968 film had shown it, to Jupiter: “Big Brother”, a slab the same shape as TMA-1 but two kilometres long, waiting between Jupiter and its moon Io, where Discovery was left adrift. Peter Hyams filmed the novel in 1984.',
   ],
@@ -608,7 +664,33 @@ const RAMA: FictionAbout = {
 
 const INTERSTELLAR_WORMHOLE: FictionAbout = {
   kind: 'Wormhole',
-  photos: [],
+  photos: [
+    publishedStill(
+      'wormhole-endurance',
+      {
+        studio: '© Paramount Pictures and Warner Bros. Entertainment Inc.',
+        site: 'Smithsonian Magazine',
+        width: 640,
+        height: 415,
+      },
+      'The wormhole, as Interstellar shows it',
+      'The wormhole whole, a sphere showing the sky of another galaxy, with the Endurance a small ring before it — a frame from the film’s trailer.',
+      'https://www.smithsonianmag.com/science-nature/would-astronauts-survive-interstellar-trip-through-wormhole-180953269/',
+    ),
+    publishedStill(
+      'wormhole-edge',
+      {
+        studio: '© Warner Bros. Entertainment Inc.',
+        site: 'James, von Tunzelmann, Franklin & Thorne (Am. J. Phys. 83, 486, 2015), fig. 12',
+        width: 550,
+        height: 565,
+        licence: 'CC BY-NC-ND 3.0, from O. James et al., “Visualizing Interstellar’s Wormhole”, Am. J. Phys. 83, 486 (2015), doi:10.1119/1.4916949',
+      },
+      'The wormhole’s edge, close up',
+      'The edge of the wormhole, the other galaxy smeared around it and the stars beside it streaked — cropped from the film by the visual-effects team who made it.',
+      'https://arxiv.org/abs/1502.03809',
+    ),
+  ],
   story: [
     'In Interstellar (2014) a wormhole appears near Saturn, placed there — the film suggests — by someone in the future. Cooper’s crew takes the Endurance through it to the planets of the black hole Gargantua, in another galaxy, looking for a home for a dying Earth.',
   ],
@@ -625,7 +707,15 @@ const INTERSTELLAR_WORMHOLE: FictionAbout = {
 
 const TRISOLARIS: FictionAbout = {
   kind: 'Planet',
-  photos: [],
+  photos: [
+    publishedStill(
+      'trisolaris-scorched',
+      { studio: '© Netflix', site: 'VFX Voice', width: 640, height: 272, note: 'Image from the series' },
+      'The San-Ti world burnt, as 3 Body Problem shows it',
+      'Sophon on the San-Ti world in a chaotic era, its ground molten after the three suns rose — from Netflix’s 3 Body Problem (2024), episode 3.',
+      'https://vfxvoice.com/seizing-the-opportunity-to-visualize-the-3-body-problem/',
+    ),
+  ],
   story: [
     'In Liu Cixin’s The Three-Body Problem (2006; in English 2014) Trisolaris is the home of a civilization whose world wanders among three suns — burnt when one comes close, frozen when all three are far, its people dehydrating themselves to wait out the chaos. When a signal from Earth reaches them, they send a fleet. Netflix’s 3 Body Problem (2024) calls them the San-Ti.',
   ],
@@ -642,7 +732,22 @@ const TRISOLARIS: FictionAbout = {
 
 const ARRAKIS: FictionAbout = {
   kind: 'Planet and its moons',
-  photos: [],
+  photos: [
+    publishedStill(
+      'arrakis-worm',
+      { studio: '© Legendary and Warner Bros. Entertainment Inc.', site: 'DNEG, the film’s visual-effects house', width: 640, height: 268 },
+      'A sandworm in Arrakis’ deep desert, as Dune shows it',
+      'A sandworm rising out of the open desert at dusk before Paul and Jessica — from Denis Villeneuve’s Dune (2021).',
+      'https://www.dneg.com/show/dune',
+    ),
+    publishedStill(
+      'arrakis-dunes',
+      { studio: '© Warner Bros. Entertainment Inc.', site: 'VFX Voice', width: 640, height: 338 },
+      'The dunes of Arrakis, as Dune: Part Two shows them',
+      'Sand seas to the horizon, Paul and Chani small on a crest — from Dune: Part Two (2024).',
+      'https://vfxvoice.com/?p=13144059',
+    ),
+  ],
   story: [
     'Arrakis — Dune — is Frank Herbert’s desert planet (1965): no open water, its sand seas ridden by the giant sandworms whose spice makes interstellar travel possible. The Atreides are given it and betrayed on it; Paul becomes Muad’Dib, named for the desert mouse whose shape the Fremen see on the second moon.',
   ],

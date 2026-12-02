@@ -2,10 +2,11 @@ import type { BodyDefinition, BodyId } from '@sss/tools/types';
 
 import { colorIndexToTemperature, starColor, surfaceLuminanceRelativeToSun } from '../scene/blackbody.ts';
 import { measuredMassSun, measuredRadiusKm } from './alphaCentauri.ts';
-import { brightStarOf } from './brightStars.ts';
+import { brightStarOf, discRadiusKm, spinPoleRaDec, type StarSpin } from './brightStars.ts';
 import { matchOrbitingStar, orbitingStarSize, orbitingStarState } from './orbitingStars.ts';
 import type { EphemerisStore } from './ephemerisStore.ts';
 import { STAR3D, STAR3D_FLOATS, starState, type StarNameIndex, type Stars3dSource } from './stars3d.ts';
+import type { Vec3 } from './vec3.ts';
 
 /**
  * A catalogue star made into a body the camera can go to, as a comet or a belt asteroid is
@@ -177,6 +178,26 @@ const pinned = new Set<BodyId>();
  * `radiusSun`, its measured radius, makes it a disc (planetarySystems.ts); Alpha
  * Centauri's three have theirs from alphaCentauri.ts.
  */
+/** A fast rotator: its polar radius short of its equator's, its axis where it was imaged pointing. */
+function spunStar(round: BodyDefinition, spin: StarSpin, at: Vec3): BodyDefinition {
+  const pole = spinPoleRaDec(at, spin);
+  return {
+    ...round,
+    radiusPolarKm: round.radiusEquatorialKm * spin.polarOverEquatorial,
+    rotationPeriodHours: spin.periodHours,
+    rotation: {
+      poleRaDeg: pole.raDeg,
+      poleDecDeg: pole.decDeg,
+      poleRaRateDegPerCentury: 0,
+      poleDecRateDegPerCentury: 0,
+      primeMeridianDeg: 0,
+      rotationRateDegPerDay: (360 * 24) / spin.periodHours,
+      primeMeridianAccelDegPerDay2: 0,
+      periodicTerms: [],
+    },
+  };
+}
+
 export async function addStarBody(
   store: EphemerisStore,
   source: Stars3dSource,
@@ -390,25 +411,29 @@ export async function addStarRecordBody(
     const at = { x: record[STAR3D.x]!, y: record[STAR3D.y]!, z: record[STAR3D.z]! };
     const component = matchOrbitingStar(at);
     const size = component === null ? null : orbitingStarSize(component);
-    // A famous star whose measured size is its own, round, at the catalogue's distance (brightStars.ts).
-    const disc = brightStarOf(entry.designations)?.disc ?? null;
+    // A famous star whose measured size is its own, at the catalogue's distance (brightStars.ts),
+    // flattened and turned where it spins fast enough to be.
+    const bright = brightStarOf(entry.designations);
+    const disc = bright?.disc ?? null;
     const radiusKm =
       (size === null ? null : size.radiusSun * SOLAR_RADIUS_KM) ??
       measuredRadiusKm(at) ??
       (radiusSun === null ? null : radiusSun * SOLAR_RADIUS_KM) ??
-      (disc === null ? null : disc.radiusSun * SOLAR_RADIUS_KM);
+      (disc === null ? null : discRadiusKm(disc, Math.hypot(at.x, at.y, at.z)));
     if (radiusKm !== null) {
       discExposures.set(id, surfaceLuminanceRelativeToSun(colorIndexToTemperature(record[STAR3D.bv]!)));
       discColorIndices.set(id, record[STAR3D.bv]!);
     }
+    const round = starBodyDefinition(
+      id,
+      starShownName(entry.display, entry.designations),
+      record[STAR3D.bv]!,
+      radiusKm,
+      size?.massSun ?? measuredMassSun(at) ?? massSun ?? disc?.massSun ?? null,
+    );
+    const spin = radiusKm === null ? undefined : bright?.spin;
     store.addPropagatedBody(
-      starBodyDefinition(
-        id,
-        starShownName(entry.display, entry.designations),
-        record[STAR3D.bv]!,
-        radiusKm,
-        size?.massSun ?? measuredMassSun(at) ?? massSun ?? disc?.massSun ?? null,
-      ),
+      spin === undefined ? round : spunStar(round, spin, at),
       null,
       component === null ? (jd) => starState(record, 0, jd) : (jd) => orbitingStarState(component, jd),
       { exact: true },

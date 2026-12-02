@@ -61,7 +61,7 @@ describe('fiction’s abouts', () => {
           expect(file, key).toMatch(/^photos\/fiction\/film\//);
           expect(existsSync(join(publicDir, file)), file).toBe(true);
         }
-        expect(photo.credit, photo.file).toMatch(/^© (.*Studios|Lucasfilm Ltd\.)$/);
+        expect(photo.credit, photo.file).toMatch(/^© (.*Studios|Lucasfilm Ltd\.|Turner Entertainment Co\.|Netflix|.*Warner Bros\. Entertainment Inc\.)$/);
         // A page it is from, or the author's own supply, said so.
         if (photo.sourceUrl !== SUPPLIED_BY_AUTHOR) expect(photo.sourceUrl, photo.file).toMatch(/^https:\/\//);
         // Shown small, for illustration: 800 pixels wide at most, the thumbnail 640.
