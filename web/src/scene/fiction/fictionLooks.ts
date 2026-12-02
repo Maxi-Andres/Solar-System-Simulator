@@ -7,7 +7,10 @@ import { AMMONIA_HAZE, AMMONIA_HAZE_AIR } from './looks/ammoniaHaze.ts';
 import { ARID, ARID_AIR } from './looks/arid.ts';
 import { createBlipA } from './looks/blipA.ts';
 import { createTexturedShip } from './looks/texturedShip.ts';
+import { createMonolith, createRama, createWormhole } from './looks/simpleShapes.ts';
 import { DENSE_HAZE, DENSE_HAZE_AIR } from './looks/denseHaze.ts';
+import { DESERT, DESERT_AIR } from './looks/desert.ts';
+import { SCORCHED, SCORCHED_AIR } from './looks/scorched.ts';
 import { createHailMary, type Planetshine, type ShipMode } from './looks/hailMary.ts';
 import { atmosphereHalo } from './looks/atmosphereShell.ts';
 import { BANDED_GIANT, BANDED_GIANT_HAZE } from './looks/bandedGiant.ts';
@@ -44,6 +47,8 @@ const PALETTE_LOOKS: Partial<Record<WorldPalette, PaletteLook>> = {
   'dense-haze': { surface: DENSE_HAZE, haze: DENSE_HAZE_AIR, tintWeight: 0.6 },
   'ammonia-haze': { surface: AMMONIA_HAZE, haze: AMMONIA_HAZE_AIR, tintWeight: 0.5 },
   arid: { surface: ARID, haze: ARID_AIR, tintWeight: 0.5 },
+  desert: { surface: DESERT, haze: DESERT_AIR, tintWeight: 0.5 },
+  scorched: { surface: SCORCHED, haze: SCORCHED_AIR, tintWeight: 0.5 },
 };
 
 /** A stand-in colour for the palettes without a look yet. */
@@ -152,19 +157,7 @@ export function createFictionObject(look: Exclude<FictionLook, { kind: 'world' }
     if (look.design !== 'hail-mary' && look.design !== 'blip-a') return createTexturedShip(look.design);
     return look.design === 'blip-a' ? createBlipA() : createHailMary();
   }
-  const geometry =
-    look.kind === 'monolith'
-      ? new THREE.BoxGeometry(1 / 9, 1, 4 / 9)
-      : look.kind === 'cylinder'
-        ? new THREE.CylinderGeometry(0.5 / look.lengthOverDiameter, 0.5 / look.lengthOverDiameter, 1, 48)
-        : new THREE.SphereGeometry(1, 48, 32);
-  const material = new THREE.MeshBasicMaterial({ color: look.kind === 'monolith' ? '#050505' : '#777777' });
-  const mesh = new THREE.Mesh(geometry, material);
-  return {
-    object: mesh,
-    dispose() {
-      geometry.dispose();
-      material.dispose();
-    },
-  };
+  if (look.kind === 'monolith') return createMonolith();
+  if (look.kind === 'cylinder') return createRama(look.lengthOverDiameter);
+  return createWormhole();
 }

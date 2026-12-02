@@ -11,6 +11,36 @@
         }
       ]
     },
+    "arrakis": {
+      "id": "arrakis",
+      "key": "7ea818fcf9458688",
+      "faceSize": 512,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "arrakis-first-moon": {
+      "id": "arrakis-first-moon",
+      "key": "20ac5e87c46e9d6b",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "arrakis-second-moon": {
+      "id": "arrakis-second-moon",
+      "key": "36459f79e32aa985",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
     "calpamos": {
       "id": "calpamos",
       "key": "4623cc2463f7b9f8",
@@ -231,6 +261,16 @@
       "id": "polyphemus-9",
       "key": "ac7ef7eb478e28ff",
       "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "trisolaris": {
+      "id": "trisolaris",
+      "key": "4667ab27e5b745b3",
+      "faceSize": 512,
       "layers": [
         {
           "alpha": "word"

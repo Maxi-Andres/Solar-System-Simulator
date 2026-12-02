@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import * as THREE from 'three';
 
+import { SPHERE_SEGMENTS } from '../core/drawnSphere.ts';
 import type { EphemerisStore } from '../core/ephemerisStore.ts';
 import type { LightingMode } from '../state/store.ts';
 import type { SimClock } from '../core/time.ts';
@@ -234,9 +235,6 @@ function orbitPrecisionKm(definition: BodyDefinition): number {
 
 /** Marker diameter on screen, in CSS pixels. Matches the NASA Eyes look. */
 const MARKER_PIXELS = 11;
-
-/** Sphere tessellation. Generous, because a focused planet fills the screen. */
-const SPHERE_SEGMENTS = 64;
 
 /**
  * The small moons' sphere: unit radius, scaled per moon. Coarse, because the largest of

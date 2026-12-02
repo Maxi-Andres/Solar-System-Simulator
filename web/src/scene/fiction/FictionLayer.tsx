@@ -18,6 +18,7 @@ import {
   type FictionLineRecord,
 } from '../../core/fiction.ts';
 import { placeFiction, placeFictionStars } from '../../core/fictionBodies.ts';
+import { placedOf, placePlacements } from '../../core/fictionPlacement.ts';
 import { parkedOf, placeShips, stationOf, voyageOf } from '../../core/hailMary.ts';
 import { renderDemand } from '../../core/renderDemand.ts';
 import type { SimClock } from '../../core/time.ts';
@@ -40,6 +41,12 @@ setFictionMakers({
   planetshineStrength,
   pose: (id, jd, out) => {
     // A station (the Death Stars), its weapon turned to its aim.
+    // A placed thing (the monoliths, Rama, the wormhole): upright on its ground, along its motion.
+    const placed = placedOf(id);
+    if (placed !== null) {
+      placed.pose(jd, out);
+      return { centrifuge: false, spinPhase: 0, up: placed.up };
+    }
     const station = stationOf(id);
     if (station !== null) {
       station.pose(jd, out);
@@ -105,7 +112,8 @@ export function FictionLayer({
       if (placing) return;
       placing = true;
       try {
-        if (placeFictionStars(store).length + placeFiction(store).length + placeShips(store).length > 0) renderDemand.request();
+        const added = placeFictionStars(store).length + placeFiction(store).length + placeShips(store).length + placePlacements(store).length;
+        if (added > 0) renderDemand.request();
       } finally {
         placing = false;
       }

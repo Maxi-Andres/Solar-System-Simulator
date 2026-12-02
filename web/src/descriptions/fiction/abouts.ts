@@ -555,6 +555,108 @@ const ENTERPRISE_KELVIN: FictionAbout = {
   ],
 };
 
+const TMA_1: FictionAbout = {
+  kind: 'Artefact',
+  photos: [],
+  story: [
+    'TMA-1 — Tycho Magnetic Anomaly One — is the black slab dug up on the Moon in 2001: A Space Odyssey (1968). Struck by the first sunlight in four million years, it sends one piercing signal toward Jupiter, and Discovery is sent after it.',
+  ],
+  canon: [
+    'The film’s dialogue: found “near the crater Tycho”, “buried 40 feet below the lunar surface”, “deliberately buried” some four million years ago, its one signal “aimed at Jupiter”. Clarke’s novel, written alongside the film, makes it 11 ft high and 1¼ by 5 ft across, in the ratio “1 to 4 to 9”, the squares of the first three integers (though 1¼ : 5 : 11 is really 1 : 4 : 8.8), three million years buried and some 15 m down, its signal aimed at Japetus, a moon of Saturn. The novel’s figures are quoted at second hand and shown unverified.',
+  ],
+  invented: [
+    'The spot: on Tycho’s floor, 5 km north of its central peak — the film says only near the crater. Its broad face to the north. It stands on the ground, not at the bottom of the film’s excavation, which the Moon’s surface here does not have. Its shape is drawn here, a black box in the novel’s proportions, the novel’s 11 ft high.',
+  ],
+  reality: [
+    'Tycho is real: 85 km across, about 108 million years old, its rays the brightest on the full Moon. The Moon has no global magnetic field, only weak patches frozen into its crust, so a strong buried anomaly would stand out as the film’s does.',
+  ],
+};
+
+const BIG_BROTHER: FictionAbout = {
+  kind: 'Artefact',
+  photos: [],
+  story: [
+    'In 2010: Odyssey Two (1982) Clarke moves the second monolith where the 1968 film had shown it, to Jupiter: “Big Brother”, a slab the same shape as TMA-1 but two kilometres long, waiting between Jupiter and its moon Io, where Discovery was left adrift. Peter Hyams filmed the novel in 1984.',
+  ],
+  canon: [
+    'The novel puts it at the Lagrange point L1 between Jupiter and Io, and gives it as two kilometres long; both are taken from secondary sources and shown unverified. In the novel of 2001 the second monolith stood instead on Japetus, at the centre of the white oval on its face.',
+  ],
+  invented: [
+    'Its pose: its broad face turned to Io, its height across the plane of Io’s orbit. L1 itself is worked out here: inside Io’s orbit by the Hill radius, (μ/3)^⅓ of Io’s distance — some 10,500 km — moving with Io. Its shape is drawn here, in TMA-1’s proportions, 2 km high.',
+  ],
+  reality: [
+    'L1 is a real place, but an unstable one: anything left there drifts away within days unless it keeps station. Jupiter–Io L1 lies deep in Jupiter’s radiation belts, in the torus of ions Io’s volcanoes feed — about the harshest place in the Solar System to park.',
+  ],
+};
+
+const RAMA: FictionAbout = {
+  kind: 'Starship',
+  photos: [],
+  story: [
+    'Rendezvous with Rama (1973): in 2131 a body taken for an asteroid, designated 31/439, turns out to be a hollow cylinder 50 km long, spinning every four minutes, passing through the Solar System on its way between the stars. The crew of the Endeavour has a few weeks inside it before it swings past the Sun and leaves.',
+  ],
+  canon: [
+    'From the novel, quoted at second hand and shown unverified: a cylinder 50 km long and 20 km across; at least ten trillion tons; a spin of once in four minutes; found while still outside Jupiter’s orbit, moving at more than 100,000 km/h on a hyperbola that takes it round the Sun within twenty million kilometres and out again — then, near the Sun, under its own drive, away toward the Large Magellanic Cloud.',
+  ],
+  invented: [
+    'Its orbit, from the novel’s figures: a perihelion of 20 million km (0.134 AU) and 100,000 km/h at Jupiter’s distance give an eccentricity of 1.065 — 20.8 km/s left over far from the Sun, 117 km/s at closest approach. Its way out is aimed at the Large Magellanic Cloud, in the plane least inclined to the ecliptic that does so: 85°, since the cloud lies near the south ecliptic pole. Its perihelion on 1 July 2131, the novel giving no day. Its own drive is not drawn: it stays on the hyperbola. Its shape is drawn here, a grey cylinder in the novel’s proportions; the ends’ rings and the hull’s panels are this app’s.',
+  ],
+  reality: [
+    'Things do come through from between the stars: ʻOumuamua in 2017, comet Borisov in 2019 and 3I/ATLAS in 2025, each on a hyperbola about the Sun, as Rama’s. All three were far smaller — a few hundred metres to a few kilometres — and none was anyone’s ship.',
+  ],
+};
+
+const INTERSTELLAR_WORMHOLE: FictionAbout = {
+  kind: 'Wormhole',
+  photos: [],
+  story: [
+    'In Interstellar (2014) a wormhole appears near Saturn, placed there — the film suggests — by someone in the future. Cooper’s crew takes the Endurance through it to the planets of the black hole Gargantua, in another galaxy, looking for a home for a dying Earth.',
+  ],
+  canon: [
+    'Its geometry is the production’s own, published by Kip Thorne — the film’s scientific adviser and executive producer — with the visual-effects team that drew it (James, von Tunzelmann, Franklin & Thorne, “Visualizing Interstellar’s Wormhole”, American Journal of Physics, 2015): a throat of radius 1 km, chosen by Nolan; a very short wormhole, its throat 10 m long; its lensing spread over 50 m; its gravity Earth’s or less. Seen from outside it is a sphere through which the far galaxy shows, bent into an Einstein ring at its edge. The film says it is near Saturn and appeared 48 years earlier.',
+  ],
+  invented: [
+    'Where it is about Saturn: on a circle 800,000 km out, between Rhea’s and Titan’s orbits. Its look is this app’s: a sphere 2 km across, showing an invented galaxy’s sky, bent straight through at the middle and ever more toward the edge. That bending is a likeness of the paper’s, not its equations.',
+  ],
+  reality: [
+    'Wormholes are allowed by general relativity, but keeping one open takes matter of negative energy density, which no known physics provides in any useful amount, and none has ever been seen. Thorne worked on the question in earnest in the 1980s; Interstellar grew out of it.',
+  ],
+};
+
+const TRISOLARIS: FictionAbout = {
+  kind: 'Planet',
+  photos: [],
+  story: [
+    'In Liu Cixin’s The Three-Body Problem (2006; in English 2014) Trisolaris is the home of a civilization whose world wanders among three suns — burnt when one comes close, frozen when all three are far, its people dehydrating themselves to wait out the chaos. When a signal from Earth reaches them, they send a fleet. Netflix’s 3 Body Problem (2024) calls them the San-Ti.',
+  ],
+  canon: [
+    'The novel places it at Alpha Centauri, the nearest stars, about four light years away; it gives stable and chaotic eras, and a fleet that will take some 450 years to reach Earth (the series says 400). No size, mass or orbit is given. Taken from summaries, shown unverified.',
+  ],
+  invented: [
+    'Its size and mass, Earth’s; its orbit, about α Centauri B where B gives Earth’s sunlight, 0.71 AU, in the plane of A and B’s own orbit. The real system is not the novel’s, so the chaos is not drawn — the world goes round B steadily. B and not A, since A’s habitable zone is where this app draws Avatar’s Polyphemus. Its surface is this app’s drawing: dark rock, old salt seas, ground cracked by heat and cold.',
+  ],
+  reality: [
+    'α Centauri is real: A and B, two Sun-like stars 11 to 35 AU apart on an 80-year orbit, and Proxima, a red dwarf some 13,000 AU away. A planet close about A or B keeps a steady orbit; no world there has three suns of comparable pull. One planet is confirmed in the system, Proxima b, about Proxima.',
+  ],
+};
+
+const ARRAKIS: FictionAbout = {
+  kind: 'Planet and its moons',
+  photos: [],
+  story: [
+    'Arrakis — Dune — is Frank Herbert’s desert planet (1965): no open water, its sand seas ridden by the giant sandworms whose spice makes interstellar travel possible. The Atreides are given it and betrayed on it; Paul becomes Muad’Dib, named for the desert mouse whose shape the Fremen see on the second moon.',
+  ],
+  canon: [
+    'The novel’s glossary: “the planet known as Dune; third planet of Canopus”; two moons, the first larger, with a human fist on its face, the second smaller, with the kangaroo mouse. No open water anywhere. Herbert gives no figure for its size, its day, its year, its gravity or its moons’ orbits.',
+  ],
+  invented: [
+    'Its size and mass, Earth’s. Its orbit: 95 AU from Canopus, where that star gives a little more than Earth’s sunlight — Canopus is some 10,700 times as bright as the Sun — so its year would be about three centuries. The moons’ sizes, 1,200 and 700 km in radius, and orbits. The planes, by a seed. The Dune Encyclopedia (1984) gives other figures, but the franchise has since set it aside, so they are not used. Its surface is this app’s drawing: ergs from pole to pole, belts of rock, small white caps at the poles.',
+  ],
+  reality: [
+    'Canopus is real, the second brightest star in the night sky: a bright giant about 310 light years away, some 71 times the Sun’s radius and nearly ten times its mass (Domiciano de Souza et al. 2021). It is only about 30 million years old, too young for a world to have grown life of its own; no planet is known about it.',
+  ],
+};
+
 /** Each page by its key (ids.ts). */
 export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   pandora: PANDORA,
@@ -573,4 +675,10 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   'lv-426': LV_426,
   nostromo: NOSTROMO,
   'enterprise-kelvin': ENTERPRISE_KELVIN,
+  'tma-1': TMA_1,
+  'big-brother': BIG_BROTHER,
+  rama: RAMA,
+  'interstellar-wormhole': INTERSTELLAR_WORMHOLE,
+  trisolaris: TRISOLARIS,
+  arrakis: ARRAKIS,
 };

@@ -89,6 +89,7 @@ import {
   fictionReadingId,
   fictionRecord,
   fictionTargetId,
+  isDeathStarLook,
   isFictionBody,
   searchFiction,
   type FictionEntry,
@@ -1004,9 +1005,13 @@ function describeResult(
         record.kind === 'line'
           ? record.aliases[0]?.replace(/^Petrova line \((.*)\)$/, '$1') ?? 'Line'
           : record.kind === 'ship'
-            ? record.look.design === 'death-star' || record.look.design === 'death-star-ii'
+            ? isDeathStarLook(record.look)
               ? 'Battle station'
-              : 'Starship'
+              : record.look.kind === 'monolith'
+                ? 'Artefact'
+                : record.look.kind === 'wormhole'
+                  ? 'Wormhole'
+                  : 'Starship'
             : record.kind === 'star'
               ? 'Star'
               : record.kind === 'trojan'

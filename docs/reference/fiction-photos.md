@@ -25,5 +25,11 @@ Kept up to date with each fiction step: what each page has, and what it still la
 | LV-426 | 0 | missing | 20th Century Studios' Alien page has the crew inside the derelict, not LV-426 itself: not proposed. Wanted: LV-426 from orbit or its surface in the storm |
 | Nostromo | 0 | missing | no official exterior still found (20th Century Studios' pages show interiors and crew). Wanted: the Nostromo towing the refinery |
 | USS Enterprise (Kelvin) | 1 | ✓ | startrek.com: the Enterprise under construction at Riverside (© Paramount Pictures and CBS Studios). Still wanted: the ship in space |
+| TMA-1 | 0 | missing | Warner Bros.' 2001 page gave no image URLs. Wanted: the monolith in the excavation at Tycho, from the film |
+| Big Brother | 0 | missing | Wanted: the monolith between Jupiter and Io, from 2010: The Year We Make Contact (1984) |
+| Rama | 0 | missing | none official: no film was made, and the books' covers are illustrators' own pictures, not used |
+| The wormhole (Interstellar) | 0 | missing | candidate: James et al. 2015 (Am. J. Phys.), figs. 11–12, the film's own wormhole — "TM & © Warner Bros.", CC BY-NC-ND 3.0; needs Maxi's yes and the credit rule widened |
+| Trisolaris | 0 | missing | Netflix Tudum has cast and scene stills only; no image of the planet or its three suns found |
+| Arrakis | 0 | missing | dunemovie.com now shows Part Three's character art; Legendary's Dune gallery is uncaptioned. Wanted: Arrakis from space, from the 2021 film |
 
 Downloads need Maxi's yes, file by file (name, source, size) before anything is fetched.

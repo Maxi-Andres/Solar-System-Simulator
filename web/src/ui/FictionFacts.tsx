@@ -9,6 +9,7 @@ import {
   fictionRecord,
   fictionShipOf,
   fictionStarOf,
+  isDeathStarLook,
   valueNote,
   valueOf,
   workLine,
@@ -202,7 +203,7 @@ function ShipPanel({
     <Panel title={ship.name} onClose={onClose} width="17.5rem">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
         <span style={{ color: FICTION_COLOR, fontSize: '0.8rem' }}>△</span>
-        <span style={{ fontSize: '0.62rem', letterSpacing: '0.1em', color: '#5a5a5a', textTransform: 'uppercase' }}>{ship.station !== undefined ? 'station' : 'ship'}</span>
+        <span style={{ fontSize: '0.62rem', letterSpacing: '0.1em', color: '#5a5a5a', textTransform: 'uppercase' }}>{shipKind(ship)}</span>
         <FictionTag record={ship} />
       </div>
       <div style={{ marginTop: '0.55rem', fontSize: '0.72rem', color: '#c4c4c4' }}>{workLine(ship.work)}</div>
@@ -263,8 +264,9 @@ function ShipPanel({
           </>
         )}
         {ship.station !== undefined && <StationRows store={store} ship={ship} station={ship.station} />}
+        {ship.placement !== undefined && <PlacementRows store={store} focus={focus} placement={ship.placement} jd={jd} />}
         <ValueRow
-          label={ship.station !== undefined ? 'Diameter' : 'Length'}
+          label={sizeLabel(ship)}
           value={ship.lengthM}
           format={(m) => (m >= 10_000 ? `${(m / 1000).toLocaleString('en-US')} km` : `${m} m`)}
         />
@@ -281,6 +283,81 @@ function ShipPanel({
       <div style={{ height: 1, background: '#242424', margin: '0.7rem 0' }} />
       <RealityCheck record={ship} />
     </Panel>
+  );
+}
+
+/** What the panel calls a "ship": a station, an artefact, a wormhole, a ship. */
+function shipKind(ship: FictionShipRecord): string {
+  if (ship.look.kind === 'monolith') return 'artefact';
+  if (ship.look.kind === 'wormhole') return 'wormhole';
+  return ship.station !== undefined && ship.look.kind === 'ship' && isDeathStarLook(ship.look) ? 'station' : 'ship';
+}
+
+/** What its size is: a monolith's height, a sphere's diameter, a ship's length. */
+function sizeLabel(ship: FictionShipRecord): string {
+  if (ship.look.kind === 'monolith') return 'Height';
+  if (ship.look.kind === 'wormhole' || isDeathStarLook(ship.look)) return 'Diameter';
+  return 'Length';
+}
+
+/** The degrees of a latitude or longitude, with its hemisphere. */
+function degrees(value: number, positive: string, negative: string): string {
+  return `${Math.abs(value).toFixed(1)}° ${value >= 0 ? positive : negative}`;
+}
+
+/** Where a placed thing is (core/fictionPlacement.ts): on the ground, at a Lagrange point, on a conic. */
+function PlacementRows({
+  store,
+  focus,
+  placement,
+  jd,
+}: {
+  store: EphemerisStore;
+  focus: BodyId;
+  placement: NonNullable<FictionShipRecord['placement']>;
+  jd: number;
+}) {
+  if (placement.kind === 'surface') {
+    return (
+      <>
+        <Row label="Now">{`on ${store.body(placement.body).name}`}</Row>
+        <ValueRow label="Latitude" value={placement.latitudeDeg} format={(v) => degrees(v, 'N', 'S')} />
+        <ValueRow label="Longitude" value={placement.longitudeDeg} format={(v) => degrees(v, 'E', 'W')} />
+        <ValueRow label="Face toward" value={placement.headingDeg} format={(v) => `${Math.round(v)}° from north`} />
+      </>
+    );
+  }
+  if (placement.kind === 'lagrange') {
+    const planet = store.body(placement.planet).name;
+    const moon = store.body(placement.moon).name;
+    const fromMoon = store.distanceBetween(focus, placement.moon, jd);
+    const fromPlanet = store.distanceBetween(focus, placement.planet, jd);
+    return (
+      <>
+        <Row label="Now">{`at ${planet}–${moon} L${placement.point}`}</Row>
+        <Row label={`From ${moon}`} note={{ text: 'the Hill radius, (μ/3)^⅓ of the moon’s distance', kind: 'computed' }}>
+          {fromMoon === null ? '--' : formatDistance(fromMoon)}
+        </Row>
+        <Row label={`From ${planet}`}>{fromPlanet === null ? '--' : formatDistance(fromPlanet)}</Row>
+      </>
+    );
+  }
+  const state = store.stateRelativeTo(focus, 'sun', jd);
+  const speed = state === null ? null : Math.hypot(state.velocity.x, state.velocity.y, state.velocity.z);
+  const perihelion = valueOf(placement.perihelionJd);
+  return (
+    <>
+      <Row label="Now">{perihelion === null ? 'passing the Sun' : jd < perihelion ? 'falling toward the Sun' : 'leaving the Sun'}</Row>
+      {speed !== null && (
+        <Row label="Speed" note={{ text: 'computed · its hyperbola about the Sun', kind: 'computed' }}>
+          {`${speed.toFixed(1)} km/s`}
+        </Row>
+      )}
+      <ValueRow label="Perihelion" value={placement.perihelionAu} format={(au) => `${au} AU`} />
+      <ValueRow label="Perihelion date" value={placement.perihelionJd} format={dateOf} />
+      <ValueRow label="Eccentricity" value={placement.eccentricity} format={(e) => e.toFixed(3)} />
+      <ValueRow label="Inclination" value={placement.inclinationDeg} format={(i) => `${i}°`} />
+    </>
   );
 }
 
@@ -321,12 +398,15 @@ function StationRows({
           {formatPeriod((2 * Math.PI * Math.sqrt(radius ** 3 / Math.max(store.body(worldId).gmBodyOnlyKm3S2, 1e-9))) / 86_400)}
         </Row>
       )}
-      <Row
-        label={ship.look.design === 'death-star' || ship.look.design === 'death-star-ii' ? 'Superlaser toward' : 'Bow toward'}
-        note={{ text: 'the drawing’s choice', kind: 'invented', detail: `The canon does not say where ${ship.name} faces here.` }}
-      >
-        {aim !== null ? aim.name : station.mode === 'orbit' ? 'along its orbit' : `out from ${world.name}`}
-      </Row>
+      {/* A sphere has no bow. */}
+      {ship.look.kind !== 'wormhole' && (
+        <Row
+          label={isDeathStarLook(ship.look) ? 'Superlaser toward' : 'Bow toward'}
+          note={{ text: 'the drawing’s choice', kind: 'invented', detail: `The canon does not say where ${ship.name} faces here.` }}
+        >
+          {aim !== null ? aim.name : station.mode === 'orbit' ? 'along its orbit' : `out from ${world.name}`}
+        </Row>
+      )}
     </>
   );
 }

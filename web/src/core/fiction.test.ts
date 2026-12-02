@@ -362,7 +362,12 @@ describe('search', () => {
     expect(searchFiction('poly-l5')[0]!.id).toBe('poly-l5');
     // By its Na'vi name too.
     expect(searchFiction('naranawm').map((record) => record.id)).toEqual(['polyphemus']);
-    expect(searchFiction('jupiter')).toEqual([]);
+    // Clarke's: the monolith by its place, Rama by its designation.
+    expect(searchFiction('jupiter monolith').map((entry) => entry.id)).toEqual(['big-brother']);
+    expect(searchFiction('31/439').map((entry) => entry.id)).toEqual(['rama']);
+    expect(searchFiction('clarke').map((entry) => entry.id).sort()).toEqual(['big-brother', 'rama', 'tma-1']);
+    expect(searchFiction('arrakis')[0]!.id).toBe('arrakis');
+    expect(searchFiction('mercury')).toEqual([]);
     expect(searchFiction('  ')).toEqual([]);
   });
 });

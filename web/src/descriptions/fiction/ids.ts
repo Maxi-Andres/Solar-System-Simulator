@@ -28,7 +28,13 @@ export type FictionAboutKey =
   | 'endor'
   | 'lv-426'
   | 'nostromo'
-  | 'enterprise-kelvin';
+  | 'enterprise-kelvin'
+  | 'tma-1'
+  | 'big-brother'
+  | 'rama'
+  | 'interstellar-wormhole'
+  | 'trisolaris'
+  | 'arrakis';
 
 /** The records with a page of their own, by the same name. */
 const OWN_PAGES: ReadonlySet<string> = new Set([
@@ -44,6 +50,12 @@ const OWN_PAGES: ReadonlySet<string> = new Set([
   'lv-426',
   'nostromo',
   'enterprise-kelvin',
+  'tma-1',
+  'big-brother',
+  'rama',
+  'interstellar-wormhole',
+  'trisolaris',
+  'arrakis',
 ]);
 
 /** Star Wars' systems, one page each for the star and its worlds. */
@@ -56,6 +68,8 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   endor: 'endor',
   'forest-moon-of-endor': 'endor',
   calpamos: 'lv-426',
+  'arrakis-first-moon': 'arrakis',
+  'arrakis-second-moon': 'arrakis',
 };
 
 /** What each page is called on the way into it ("Read about …"). */
@@ -76,6 +90,12 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   'lv-426': 'LV-426',
   nostromo: 'Nostromo',
   'enterprise-kelvin': 'USS Enterprise',
+  'tma-1': 'TMA-1',
+  'big-brother': 'Big Brother',
+  rama: 'Rama',
+  'interstellar-wormhole': 'the wormhole',
+  trisolaris: 'Trisolaris',
+  arrakis: 'Arrakis',
 };
 
 /**

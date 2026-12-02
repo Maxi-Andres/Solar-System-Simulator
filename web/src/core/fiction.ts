@@ -4,7 +4,11 @@ import type { FictionLook, WorldPalette } from './fictionLook.ts';
 import { normalizeName } from './normalizeName.ts';
 import { idSeed, seededRandom } from './seeded.ts';
 import { ALIEN_SHIPS, ALIEN_WORLDS, ZETA_RETICULI_ANCHOR } from './alien.ts';
+import { CLARKE_SHIPS } from './clarke.ts';
+import { CANOPUS_ANCHOR, DUNE_WORLDS } from './dune.ts';
+import { INTERSTELLAR_SHIPS } from './interstellar.ts';
 import { STAR_TREK_KELVIN_SHIPS } from './starTrekKelvin.ts';
+import { THREE_BODY_WORLDS } from './threeBody.ts';
 import { STAR_WARS_STARS, STAR_WARS_STATIONS, STAR_WARS_WORLDS } from './starWars.ts';
 
 /**
@@ -692,6 +696,7 @@ export const FICTION_ANCHOR_STARS: readonly FictionAnchorStar[] = [
     companions: ['40 Eri B', '40 Eri C'],
   },
   ZETA_RETICULI_ANCHOR,
+  CANOPUS_ANCHOR,
 ];
 
 const AU = 149_597_870.7;
@@ -834,7 +839,15 @@ const VULCAN: FictionRecord = {
 };
 
 /** The records: each value the canon's with its source, or invented with why. */
-export const FICTION: readonly FictionRecord[] = [...AVATAR_WORLDS, ERID, VULCAN, ...STAR_WARS_WORLDS, ...ALIEN_WORLDS];
+export const FICTION: readonly FictionRecord[] = [
+  ...AVATAR_WORLDS,
+  ERID,
+  VULCAN,
+  ...STAR_WARS_WORLDS,
+  ...ALIEN_WORLDS,
+  ...THREE_BODY_WORLDS,
+  ...DUNE_WORLDS,
+];
 
 /** The fiction's own stars (FictionStarRecord): Star Wars', whose galaxy is not ours. */
 export const FICTION_STARS: readonly FictionStarRecord[] = STAR_WARS_STARS;
@@ -901,9 +914,43 @@ export interface FictionStation {
   readonly aim?: string;
 }
 
+/**
+ * Where a fictional thing is when it is not on an orbit of its own about a fictional world
+ * (fictionPlacement.ts): on the ground of a real body, at a Lagrange point of a real moon, or on a
+ * conic about the Sun.
+ */
+export type FictionPlacement =
+  | {
+      readonly kind: 'surface';
+      readonly body: BodyId;
+      readonly latitudeDeg: FictionValue;
+      readonly longitudeDeg: FictionValue;
+      /** Which way its broad face looks, degrees clockwise from north. */
+      readonly headingDeg: FictionValue;
+    }
+  | { readonly kind: 'lagrange'; readonly planet: BodyId; readonly moon: BodyId; readonly point: 1 | 2 }
+  | {
+      readonly kind: 'conic';
+      readonly perihelionAu: FictionValue;
+      readonly eccentricity: FictionValue;
+      readonly inclinationDeg: FictionValue;
+      readonly nodeDeg: FictionValue;
+      readonly periArgDeg: FictionValue;
+      /** TDB Julian day. */
+      readonly perihelionJd: FictionValue;
+    };
+
+/** What a "ship" may be drawn as: a model, or one of the simple shapes (a monolith, Rama, a wormhole). */
+export type FictionShipLook = Extract<FictionLook, { kind: 'ship' | 'monolith' | 'cylinder' | 'wormhole' }>;
+
+/** Whether a look is one of the Death Stars: their weapon, their panel's wording. */
+export function isDeathStarLook(look: FictionShipLook): boolean {
+  return look.kind === 'ship' && (look.design === 'death-star' || look.design === 'death-star-ii');
+}
+
 interface FictionShipBase extends FictionBase {
   readonly kind: 'ship';
-  readonly look: Extract<FictionLook, { kind: 'ship' }>;
+  readonly look: FictionShipLook;
   readonly lengthM: FictionValue;
 }
 
@@ -912,14 +959,22 @@ interface FictionShipBase extends FictionBase {
  * (the Hail Mary), or parked beside one's orbit (the Blip-A).
  */
 export type FictionShipRecord =
-  | (FictionShipBase & { readonly voyage: FictionVoyage; readonly parked?: undefined; readonly station?: undefined })
-  | (FictionShipBase & { readonly parked: FictionParking; readonly voyage?: undefined; readonly station?: undefined })
-  | (FictionShipBase & { readonly station: FictionStation; readonly voyage?: undefined; readonly parked?: undefined });
+  | (FictionShipBase & { readonly voyage: FictionVoyage; readonly parked?: undefined; readonly station?: undefined; readonly placement?: undefined })
+  | (FictionShipBase & { readonly parked: FictionParking; readonly voyage?: undefined; readonly station?: undefined; readonly placement?: undefined })
+  | (FictionShipBase & { readonly station: FictionStation; readonly voyage?: undefined; readonly parked?: undefined; readonly placement?: undefined })
+  | (FictionShipBase & {
+      readonly placement: FictionPlacement;
+      readonly voyage?: undefined;
+      readonly parked?: undefined;
+      readonly station?: undefined;
+    });
 
 /** The world a ship goes round in the end: its voyage's destination, or the one its companion's voyage ends at. */
 export function shipWorld(ship: FictionShipRecord): BodyId | null {
   if (ship.voyage !== undefined) return ship.voyage.to;
   if (ship.station !== undefined) return ship.station.real === true ? ship.station.about : fictionBodyId(ship.station.about);
+  // A placed thing is lit by the Sun, as the Solar System's bodies it is placed by are.
+  if (ship.placement !== undefined) return ship.placement.kind === 'surface' ? ship.placement.body : ship.placement.kind === 'lagrange' ? ship.placement.planet : null;
   const beside = FICTION_SHIPS.find((other) => other.id === ship.parked.beside);
   return beside?.voyage?.to ?? null;
 }
@@ -1003,6 +1058,8 @@ export const FICTION_SHIPS: readonly FictionShipRecord[] = [
   ...STAR_WARS_STATIONS,
   ...ALIEN_SHIPS,
   ...STAR_TREK_KELVIN_SHIPS,
+  ...CLARKE_SHIPS,
+  ...INTERSTELLAR_SHIPS,
 ];
 
 /**
@@ -1082,7 +1139,17 @@ export function valuesOfEntry(entry: FictionEntry): FictionValue<unknown>[] {
     ];
   }
   if (entry.kind === 'ship') {
-    const { voyage, station } = entry;
+    const { voyage, station, placement } = entry;
+    if (placement !== undefined) {
+      const p = placement;
+      const own =
+        p.kind === 'surface'
+          ? [p.latitudeDeg, p.longitudeDeg, p.headingDeg]
+          : p.kind === 'conic'
+            ? [p.perihelionAu, p.eccentricity, p.inclinationDeg, p.nodeDeg, p.periArgDeg, p.perihelionJd]
+            : [];
+      return [entry.lengthM, ...own, ...facts];
+    }
     if (station !== undefined) {
       return [entry.lengthM, station.radiusKm, ...(station.phaseDeg === undefined ? [] : [station.phaseDeg]), ...facts];
     }

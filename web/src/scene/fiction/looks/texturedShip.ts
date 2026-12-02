@@ -256,7 +256,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 `;
 
 /** One of the model's materials, as ours: its maps, lit by `update`. */
-function stationMaterial(
+export function stationMaterial(
   source: THREE.MeshStandardMaterial,
   emissiveGain: number,
   baseFloor: number,
@@ -308,6 +308,29 @@ function stationMaterial(
 
 const Z_AXIS = new THREE.Vector3(0, 0, 1);
 const WHITE = new THREE.Color(1, 1, 1);
+
+/** Points stationMaterial's materials at their light, in `camera`'s view space, with the lighting mode's star and ambient. */
+export function lightMaterials(
+  materials: readonly THREE.ShaderMaterial[],
+  lightDirection: THREE.Vector3,
+  camera: THREE.Camera,
+  planetshine: Planetshine | undefined,
+  lighting: { readonly sun: number; readonly ambient: number },
+): void {
+  for (const material of materials) {
+    const u = material.uniforms;
+    (u['uLight']!.value as THREE.Vector3).copy(lightDirection).transformDirection(camera.matrixWorldInverse);
+    u['uIrradiance']!.value = lighting.sun;
+    u['uAmbient']!.value = lighting.ambient;
+    if (planetshine === undefined || planetshine.strength <= 0) {
+      u['uFillIrradiance']!.value = 0;
+    } else {
+      (u['uFillDirection']!.value as THREE.Vector3).copy(planetshine.direction).transformDirection(camera.matrixWorldInverse);
+      u['uFillIrradiance']!.value = planetshine.strength;
+      (u['uFillColor']!.value as THREE.Color).copy(planetshine.color ?? WHITE);
+    }
+  }
+}
 
 /** A ship or station from its model, fetched on the first update, a unit in size, what leads along +z. */
 export function createTexturedShip(design: TexturedDesign): FictionObject {
@@ -368,19 +391,7 @@ export function createTexturedShip(design: TexturedDesign): FictionObject {
     object: root,
     update(lightDirection: THREE.Vector3, camera: THREE.Camera, planetshine?: Planetshine, lighting = LIGHTING.natural) {
       if (!requested) fetchModel();
-      for (const material of materials) {
-        const u = material.uniforms;
-        (u['uLight']!.value as THREE.Vector3).copy(lightDirection).transformDirection(camera.matrixWorldInverse);
-        u['uIrradiance']!.value = lighting.sun;
-        u['uAmbient']!.value = lighting.ambient;
-        if (planetshine === undefined || planetshine.strength <= 0) {
-          u['uFillIrradiance']!.value = 0;
-        } else {
-          (u['uFillDirection']!.value as THREE.Vector3).copy(planetshine.direction).transformDirection(camera.matrixWorldInverse);
-          u['uFillIrradiance']!.value = planetshine.strength;
-          (u['uFillColor']!.value as THREE.Color).copy(planetshine.color ?? WHITE);
-        }
-      }
+      lightMaterials(materials, lightDirection, camera, planetshine, lighting);
     },
     dispose() {
       disposed = true;

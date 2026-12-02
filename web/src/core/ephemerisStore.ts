@@ -439,9 +439,10 @@ export class EphemerisStore {
      * Its state about the Sun, km and km/s, where elements cannot say it: a comet on a
      * parabola or hyperbola, which has no ellipse to propagate (see cometBodies.ts).
      * Without it, the elements are propagated. With `options.aboutParent`, its state
-     * about its parent instead.
+     * about its parent instead. Null at an instant it cannot be known -- what it is placed by
+     * still loading -- and the body is absent then, as a moon whose chunk is coming is.
      */
-    heliocentric: ((jd: number) => StateVector) | null = null,
+    heliocentric: ((jd: number) => StateVector | null) | null = null,
     options: PropagatedOptions = {},
   ): void {
     this.addPropagatedBodies([{ body, elements, state: heliocentric, options }]);
