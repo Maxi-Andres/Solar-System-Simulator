@@ -19,6 +19,7 @@ import {
 } from './fiction.ts';
 import { stateToOsculatingElements } from './kepler.ts';
 import { lagrangeState, massRatio } from './lagrange.ts';
+import { companionBodyIdOf } from './multipleStars.ts';
 import { registerStarDirection, towardStar } from './planetarySystems.ts';
 import { addStarBody, addStarRecordBody, setStarDisc, starBodyDefinition, starBodyFacts } from './starBodies.ts';
 import { mapSquarePositionKm } from './starWars.ts';
@@ -53,6 +54,10 @@ export function resolveAnchor(store: EphemerisStore, anchor: FictionAnchor): Bod
   // An overlay is no body of its own: drawn over the real one (SolarSystem.tsx), never placed.
   if (anchor.kind === 'overlay') return null;
   if (anchor.kind === 'star') return starBodyByDesignation(store, anchor.designation);
+  if (anchor.kind === 'starMember') {
+    const id = companionBodyIdOf(anchor.system, anchor.key);
+    return id !== null && store.isPropagatedBody(id) ? id : null;
+  }
   if (anchor.kind === 'fictionStar') {
     const star = fictionBodyId(anchor.id);
     return store.isPropagatedBody(star) ? star : null;

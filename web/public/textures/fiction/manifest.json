@@ -41,6 +41,19 @@
         }
       ]
     },
+    "caladan": {
+      "id": "caladan",
+      "key": "6af7304e4aaa50ca",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        },
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "calpamos": {
       "id": "calpamos",
       "key": "4623cc2463f7b9f8",
@@ -81,6 +94,29 @@
         },
         {
           "alpha": "none"
+        }
+      ]
+    },
+    "giedi-prime": {
+      "id": "giedi-prime",
+      "key": "d780abfd9ade3ab9",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        },
+        {
+          "alpha": "none"
+        }
+      ]
+    },
+    "lv-223": {
+      "id": "lv-223",
+      "key": "6adbc08a2810b1d6",
+      "faceSize": 512,
+      "layers": [
+        {
+          "alpha": "word"
         }
       ]
     },

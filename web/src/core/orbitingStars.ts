@@ -17,19 +17,55 @@ import {
   siriusAState,
   siriusBState,
 } from './sirius.ts';
+import {
+  catalogueDistancePc,
+  matchMultipleStar,
+  memberRadiusKm,
+  membersOf,
+  memberState,
+  MULTIPLE_STARS,
+  type MemberStar,
+  type MultipleStar,
+} from './multipleStars.ts';
 import { J2000_JD } from './time.ts';
 import type { StateVector, Vec3 } from './vec3.ts';
 
 /**
  * The 3D stars that follow a measured orbit instead of their catalogue's straight line:
- * Alpha Centauri A and B (alphaCentauri.ts), and Sirius A and its white dwarf, Sirius B
- * (sirius.ts). For each the
+ * Alpha Centauri A and B (alphaCentauri.ts), Sirius A and its white dwarf, Sirius B
+ * (sirius.ts), and the brightest star of each multiple the catalogue holds as one point
+ * (multipleStars.ts) -- `multiple:<system>`. For each the
  * catalogue's record is only how the star is recognised; where it is drawn, as a point and
  * as a body, and how it moves, is the orbit's.
  */
-export type OrbitingStar = AlphaCenComponent | 'Sirius A' | 'Sirius B';
+export type OrbitingStar = AlphaCenComponent | 'Sirius A' | 'Sirius B' | `multiple:${string}`;
+
+const MULTIPLE = 'multiple:';
+
+/**
+ * The multiple system an orbiting star is of, or null: `multiple:<system>` its catalogue star,
+ * `multiple:<system>:<key>` any of its stars.
+ */
+export function multipleOf(star: OrbitingStar): MultipleStar | null {
+  if (!star.startsWith(MULTIPLE)) return null;
+  const [id] = star.slice(MULTIPLE.length).split(':');
+  return MULTIPLE_STARS.find((system) => system.id === id) ?? null;
+}
+
+/** Which star of its multiple an orbiting star is. */
+function memberOf(star: OrbitingStar, system: MultipleStar): MemberStar {
+  const key = star.slice(MULTIPLE.length).split(':')[1];
+  const members = membersOf(system);
+  return members.find((member) => member.key === key) ?? members[0]!;
+}
+
+/** The orbiting star that is a multiple's star `key`. */
+export function multipleMember(system: MultipleStar, key: string): OrbitingStar {
+  return `${MULTIPLE}${system.id}:${key}`;
+}
 
 const ARCSEC = Math.PI / 180 / 3600;
+const SOLAR_RADIUS_KM = 695_700;
 
 /**
  * How near a Sirius record must be to its star on the orbit at J2000, arcseconds. Each record
@@ -75,12 +111,15 @@ export function matchSirius(positionPcAtJ2000: Vec3): 'Sirius A' | 'Sirius B' | 
 
 /** Which orbiting star a record is, or null for any other. */
 export function matchOrbitingStar(positionPcAtJ2000: Vec3): OrbitingStar | null {
-  return matchComponent(positionPcAtJ2000) ?? matchSirius(positionPcAtJ2000);
+  const multiple = matchMultipleStar(positionPcAtJ2000);
+  return matchComponent(positionPcAtJ2000) ?? matchSirius(positionPcAtJ2000) ?? (multiple === null ? null : `${MULTIPLE}${multiple.id}`);
 }
 
 /** An orbiting star about the Sun, scene frame, km and km/s. */
 export function orbitingStarState(star: OrbitingStar, jdTdb: number): StateVector {
-  return star === 'Sirius A' ? siriusAState(jdTdb) : star === 'Sirius B' ? siriusBState(jdTdb) : componentState(star, jdTdb);
+  const multiple = multipleOf(star);
+  if (multiple !== null) return memberState(multiple, memberOf(star, multiple).key, jdTdb);
+  return star === 'Sirius A' ? siriusAState(jdTdb) : star === 'Sirius B' ? siriusBState(jdTdb) : componentState(star as AlphaCenComponent, jdTdb);
 }
 
 /**
@@ -88,6 +127,8 @@ export function orbitingStarState(star: OrbitingStar, jdTdb: number): StateVecto
  * record's -- Gaia's for Sirius B is 4 mas short in Sirius A's glare.
  */
 export function orbitingStarParallax(star: OrbitingStar): { readonly mas: number; readonly source: string } {
+  const multiple = multipleOf(star);
+  if (multiple !== null) return { mas: 1000 / catalogueDistancePc(multiple), source: 'the catalogue’s, for the system' };
   return star === 'Sirius A' || star === 'Sirius B'
     ? { mas: SIRIUS_PARALLAX_MAS, source: 'Bond et al. 2017' }
     : { mas: BARYCENTRE.parallaxMas, source: 'Kervella et al. 2016' };
@@ -95,6 +136,11 @@ export function orbitingStarParallax(star: OrbitingStar): { readonly mas: number
 
 /** Its measured radius and mass, solar units. */
 export function orbitingStarSize(star: OrbitingStar): { readonly radiusSun: number; readonly massSun: number } {
+  const multiple = multipleOf(star);
+  if (multiple !== null) {
+    const member = memberOf(star, multiple);
+    return { radiusSun: memberRadiusKm(multiple, member) / SOLAR_RADIUS_KM, massSun: member.massSun };
+  }
   switch (star) {
     case 'A':
       return { radiusSun: RADIUS_A_SUN, massSun: MASS_A_SUN };
@@ -104,5 +150,7 @@ export function orbitingStarSize(star: OrbitingStar): { readonly radiusSun: numb
       return { radiusSun: SIRIUS_A_RADIUS_SUN, massSun: SIRIUS_A_MASS_SUN };
     case 'Sirius B':
       return { radiusSun: SIRIUS_B_RADIUS_SUN, massSun: SIRIUS_B_MASS_SUN };
+    default:
+      throw new Error(`No size for ${star}.`);
   }
 }

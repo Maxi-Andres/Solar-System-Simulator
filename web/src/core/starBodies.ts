@@ -1,9 +1,15 @@
 import type { BodyDefinition, BodyId } from '@sss/tools/types';
 
-import { colorIndexToTemperature, starColor, surfaceLuminanceRelativeToSun } from '../scene/blackbody.ts';
+import {
+  colorIndexToTemperature,
+  starColor,
+  surfaceLuminanceRelativeToSun,
+  temperatureToColorIndex,
+} from '../scene/blackbody.ts';
 import { measuredMassSun, measuredRadiusKm } from './alphaCentauri.ts';
 import { brightStarOf, discRadiusKm, spinPoleRaDec, type StarSpin } from './brightStars.ts';
-import { matchOrbitingStar, orbitingStarSize, orbitingStarState } from './orbitingStars.ts';
+import { companionBodyId, memberRadiusKm, membersOf, memberState, type MultipleStar } from './multipleStars.ts';
+import { matchOrbitingStar, multipleOf, orbitingStarSize, orbitingStarState } from './orbitingStars.ts';
 import type { EphemerisStore } from './ephemerisStore.ts';
 import { STAR3D, STAR3D_FLOATS, starState, type StarNameIndex, type Stars3dSource } from './stars3d.ts';
 import type { Vec3 } from './vec3.ts';
@@ -178,6 +184,34 @@ const pinned = new Set<BodyId>();
  * `radiusSun`, its measured radius, makes it a disc (planetarySystems.ts); Alpha
  * Centauri's three have theirs from alphaCentauri.ts.
  */
+/** The bodies of the other stars of a multiple, by its catalogue star's body. */
+const companionsOf = new Map<BodyId, BodyId[]>();
+
+/**
+ * A multiple's other stars, bodies beside its catalogue star's (multipleStars.ts): each on its
+ * orbit, its measured size and temperature, its disc in its own colour -- the catalogue star's
+ * too, which its record gives for all of them together.
+ */
+function addCompanions(store: EphemerisStore, catalogueStar: BodyId, system: MultipleStar): void {
+  const [first, ...others] = membersOf(system);
+  setStarDisc(catalogueStar, temperatureToColorIndex(first!.temperatureK), first!.temperatureK);
+  const ids: BodyId[] = [];
+  for (const star of others) {
+    const id = companionBodyId(system, star);
+    if (store.isPropagatedBody(id)) continue;
+    const colorIndex = temperatureToColorIndex(star.temperatureK);
+    setStarDisc(id, colorIndex, star.temperatureK);
+    store.addPropagatedBody(
+      starBodyDefinition(id, star.name, colorIndex, memberRadiusKm(system, star), star.massSun),
+      null,
+      (jd) => memberState(system, star.key, jd),
+      { exact: true },
+    );
+    ids.push(id);
+  }
+  companionsOf.set(catalogueStar, ids);
+}
+
 /** A fast rotator: its polar radius short of its equator's, its axis where it was imaged pointing. */
 function spunStar(round: BodyDefinition, spin: StarSpin, at: Vec3): BodyDefinition {
   const pole = spinPoleRaDec(at, spin);
@@ -438,6 +472,8 @@ export async function addStarRecordBody(
       component === null ? (jd) => starState(record, 0, jd) : (jd) => orbitingStarState(component, jd),
       { exact: true },
     );
+    const multiple = component === null ? null : multipleOf(component);
+    if (multiple !== null) addCompanions(store, id, multiple);
   }
   const at = added.indexOf(id);
   if (at >= 0) {
@@ -456,6 +492,8 @@ export async function addStarRecordBody(
     }
     const [gone] = added.splice(oldest, 1);
     store.removePropagatedBody(gone!);
+    for (const companion of companionsOf.get(gone!) ?? []) store.removePropagatedBody(companion);
+    companionsOf.delete(gone!);
     facts.delete(gone!);
     discExposures.delete(gone!);
     discColorIndices.delete(gone!);

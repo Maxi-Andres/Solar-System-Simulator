@@ -524,7 +524,7 @@ export const estimatedSection: AboutSection = {
         </Sub>
         <Items>
           <Item title="Marks, not stars">
-            Their sizes and light are not drawn. Procyon B is marked at Procyon A’s place, 5″ off; Gaia BH2’s
+            Their sizes and light are not drawn. Gaia BH2’s
             orbit is not drawn. The Pistol Star, the Arches and the Quintuplet are put at the Galactic Centre’s
             distance: how far before or behind it they are is not measured. The three supernovae are put at
             their hosts’ distances as the Local Volume draws them, M101 at 7.38 Mpc and M82 at 3.53: where in the

@@ -85,8 +85,10 @@ export class Placed {
       // The Hill radius's share of the moon's distance: L1 that far inside the moon, L2 outside.
       const hill = Math.cbrt(mu / 3);
       const k = p.point === 1 ? 1 - hill : 1 + hill;
+      // Off the point along the moon's motion, as far as it is said to stand.
+      const ahead = p.aheadKm === undefined ? 0 : (valueOf(p.aheadKm) ?? 0);
       return {
-        position: scale(moon.position, k),
+        position: add(scale(moon.position, k), scale(normalize(moon.velocity), ahead)),
         velocity: scale(moon.velocity, k),
       };
     }
@@ -155,7 +157,9 @@ export class Placed {
     this.pose(this.#lastJd, out);
     const bow: Vec3 = out;
     const up = this.#up;
-    const km = 6 * this.#halfKm;
+    // A ship seen at a slant from nearer: it shows foreshortened, and from six of its sizes it is a speck.
+    const ship = this.placement.kind === 'lagrange' && this.record.look.kind === 'ship';
+    const km = (ship ? 2.5 : 6) * this.#halfKm;
     let d: Vec3;
     if (this.placement.kind === 'surface') {
       // In front of its face, a little above it.
@@ -168,8 +172,13 @@ export class Placed {
       const sun = this.store.stateRelativeTo('sun', this.placement.planet, this.#lastJd);
       const planetLit = sun === null || dot(sun.position, bow) > 0;
       const toward = planetLit ? bow : scale(bow, -1);
-      // A little off its axis, some 8°: the 20° disc behind it still fills the view behind the slab.
-      d = normalize(add(add(scale(toward, 0.99), scale(cross(up, toward), 0.12)), scale(up, 0.06)));
+      d = ship
+        ? // A ship, long along its bow (Discovery): 35° off its axis, toward its side, so it is seen
+          // at length -- along its axis only its end would show -- with the lit disc still in view
+          // behind it, off to one side.
+          normalize(add(add(scale(cross(up, toward), 0.57), scale(toward, 0.82)), scale(up, 0.06)))
+        : // A little off its axis, some 8°: the 20° disc behind it still fills the view behind the slab.
+          normalize(add(add(scale(toward, 0.99), scale(cross(up, toward), 0.12)), scale(up, 0.06)));
     } else {
       // From the side, broadside to its length, on the Sun's side of it, a little ahead: far out the
       // Sun lies nearly along its path, and from there only its end would show.

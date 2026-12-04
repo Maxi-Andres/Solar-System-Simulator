@@ -44,7 +44,8 @@ import {
 } from './stars3dShader.ts';
 import { galaxyVisibility } from './MilkyWay.tsx';
 import { isProximaRecord } from '../core/alphaCentauri.ts';
-import { matchOrbitingStar, orbitingStarState, type OrbitingStar } from '../core/orbitingStars.ts';
+import { companionBodyId, memberPhotometry, membersOf } from '../core/multipleStars.ts';
+import { matchOrbitingStar, multipleMember, multipleOf, orbitingStarState, type OrbitingStar } from '../core/orbitingStars.ts';
 import { isCatalogueStar, parseStarBodyId, starBodyId } from '../core/starBodies.ts';
 import { useStoreVersion } from '../core/useStoreVersion.ts';
 import { lensState, lensUniforms } from './lens.ts';
@@ -65,6 +66,8 @@ interface DiscStar {
   readonly records: Float32Array;
   /** Alpha Centauri A or B, or Sirius A, placed on its orbit; null for a star on its record's straight line. */
   readonly component: OrbitingStar | null;
+  /** Its body, where not its record's: a multiple's other stars (multipleStars.ts). */
+  readonly bodyId?: string;
 }
 
 /**
@@ -506,16 +509,43 @@ export function Starfield({ catalog, clock, store, focus, stars3d, showMap, sunS
           uCameraLow: { value: new THREE.Vector3() },
           uFade: { value: 1 },
         };
-        const geometry = pairGeometry(tier.records[base + STAR3D.Mv]!, tier.records[base + STAR3D.bv]!);
-        const single = new THREE.Points(geometry, star3dMaterial(own));
-        single.frustumCulled = false;
-        single.renderOrder = -1;
-        const twin = new THREE.Points(geometry, star3dMaterial(secondImage(own)));
-        twin.frustumCulled = false;
-        twin.renderOrder = -1;
-        twin.visible = false;
-        pairPoints.set(key, { points: single, twin, tier: tier.index, index: i, records: tier.records, component });
-        group.add(single, twin);
+        // A multiple's stars each a point of its own light, on its orbit; its record's light is
+        // all of theirs together.
+        const multiple = component === null ? null : multipleOf(component);
+        const stars =
+          multiple === null
+            ? [{ key, component, bodyId: undefined, mv: tier.records[base + STAR3D.Mv]!, bv: tier.records[base + STAR3D.bv]! }]
+            : membersOf(multiple).map((star, k) => {
+                const light = memberPhotometry(multiple, star);
+                return {
+                  key: k === 0 ? key : multipleMember(multiple, star.key),
+                  component: k === 0 ? component : multipleMember(multiple, star.key),
+                  bodyId: k === 0 ? undefined : companionBodyId(multiple, star),
+                  mv: light.absoluteV,
+                  bv: light.bv,
+                };
+              });
+        for (const star of stars) {
+          const mine = star.key === key ? own : { ...own, uCameraHigh: { value: new THREE.Vector3() }, uCameraLow: { value: new THREE.Vector3() }, uFade: { value: 1 } };
+          const geometry = pairGeometry(star.mv, star.bv);
+          const single = new THREE.Points(geometry, star3dMaterial(mine));
+          single.frustumCulled = false;
+          single.renderOrder = -1;
+          const twin = new THREE.Points(geometry, star3dMaterial(secondImage(mine)));
+          twin.frustumCulled = false;
+          twin.renderOrder = -1;
+          twin.visible = false;
+          pairPoints.set(star.key, {
+            points: single,
+            twin,
+            tier: tier.index,
+            index: i,
+            records: tier.records,
+            component: star.component,
+            ...(star.bodyId === undefined ? {} : { bodyId: star.bodyId }),
+          });
+          group.add(single, twin);
+        }
       }
       hiddenByTier.set(tier.index, hiddenKey);
       if (built !== undefined) {
@@ -696,7 +726,7 @@ export function Starfield({ catalog, clock, store, focus, stars3d, showMap, sunS
       (uniforms['uCameraLow']!.value as THREE.Vector3).set(splitLow(x), splitLow(y), splitLow(z));
       // A disc only once the star is a body (search, or the breadcrumb): until then the
       // point is all there is of it.
-      const body = starBodyId(entry.tier, entry.index);
+      const body = entry.bodyId ?? starBodyId(entry.tier, entry.index);
       const radiusKm = store.isPropagatedBody(body) ? store.body(body).radiusEquatorialKm : null;
       const pixelRadius =
         radiusKm === null

@@ -254,7 +254,8 @@ export function crumbMenuFor(body: BodyDefinition): CrumbMenu {
   }
   // A fictional world about a star of no system -- Erid and Vulcan about 40 Eridani A -- is in the
   // neighbourhood with its star, listed by the star's crumb before it.
-  if (fiction !== null && realAnchorOf(fiction)?.kind === 'star') {
+  const real = fiction === null ? null : realAnchorOf(fiction);
+  if (real?.kind === 'star' || real?.kind === 'starMember') {
     return 'none';
   }
   // Any other star than the Sun is in the neighbourhood, and listed there.

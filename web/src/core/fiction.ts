@@ -5,7 +5,7 @@ import { normalizeName } from './normalizeName.ts';
 import { idSeed, seededRandom } from './seeded.ts';
 import { ALIEN_SHIPS, ALIEN_WORLDS, ZETA_RETICULI_ANCHOR } from './alien.ts';
 import { CLARKE_SHIPS } from './clarke.ts';
-import { CANOPUS_ANCHOR, DUNE_WORLDS } from './dune.ts';
+import { CANOPUS_ANCHOR, DELTA_PAVONIS_ANCHOR, DUNE_WORLDS, OPHIUCHI_36_ANCHOR } from './dune.ts';
 import { INTERSTELLAR_SHIPS } from './interstellar.ts';
 import { STAR_TREK_KELVIN_SHIPS } from './starTrekKelvin.ts';
 import { THREE_BODY_WORLDS } from './threeBody.ts';
@@ -136,6 +136,12 @@ export type FictionAnchor =
    * from the start as Alpha Centauri's stars are. FICTION_ANCHOR_STARS lists each, with its mass.
    */
   | { readonly kind: 'star'; readonly designation: string }
+  /**
+   * A star of a multiple other than the one its catalogue point is (multipleStars.ts), by the
+   * system's id and its key: 36 Ophiuchi B, Giedi Prime's, a body on its orbit about A once the
+   * system is one -- its catalogue star listed among FICTION_ANCHOR_STARS so it is.
+   */
+  | { readonly kind: 'starMember'; readonly system: string; readonly key: string }
   /**
    * A real body the fiction says is this world -- Adrian is τ Ceti e -- drawn over it rather than
    * beside it (FICTION_OVERLAYS): with the Fiction layer on, the body's label, look and panel add
@@ -639,6 +645,8 @@ export const PALETTE_ALBEDO: Readonly<Record<WorldPalette, number>> = {
   'storm-rock': 0.15,
   scorched: 0.12,
   temperate: 0.3,
+  // Dark ground and sea under a smoky haze.
+  industrial: 0.2,
   crystal: 0.5,
   barren: 0.12,
   icy: 0.6,
@@ -697,6 +705,8 @@ export const FICTION_ANCHOR_STARS: readonly FictionAnchorStar[] = [
   },
   ZETA_RETICULI_ANCHOR,
   CANOPUS_ANCHOR,
+  DELTA_PAVONIS_ANCHOR,
+  OPHIUCHI_36_ANCHOR,
 ];
 
 const AU = 149_597_870.7;
@@ -928,7 +938,14 @@ export type FictionPlacement =
       /** Which way its broad face looks, degrees clockwise from north. */
       readonly headingDeg: FictionValue;
     }
-  | { readonly kind: 'lagrange'; readonly planet: BodyId; readonly moon: BodyId; readonly point: 1 | 2 }
+  | {
+      readonly kind: 'lagrange';
+      readonly planet: BodyId;
+      readonly moon: BodyId;
+      readonly point: 1 | 2;
+      /** How far from the point along the moon's motion, km: a ship beside what is there (Discovery by Big Brother). */
+      readonly aheadKm?: FictionValue;
+    }
   | {
       readonly kind: 'conic';
       readonly perihelionAu: FictionValue;
@@ -1260,12 +1277,20 @@ export function fictionWorldLook(id: BodyId): Extract<FictionLook, { kind: 'worl
  */
 export function realAnchorOf(
   record: FictionRecord,
-): Extract<FictionAnchor, { kind: 'alphaCen' | 'overlay' | 'star' | 'fictionStar' }> | null {
+): Extract<FictionAnchor, { kind: 'alphaCen' | 'overlay' | 'star' | 'starMember' | 'fictionStar' }> | null {
   let current: FictionRecord | null = record;
   for (let steps = 0; current !== null && steps <= FICTION.length; steps += 1) {
     const anchor: FictionAnchor = current.anchor;
     // A star of the fiction's own ends the chain: its galaxy, real, is where it is placed.
-    if (anchor.kind === 'alphaCen' || anchor.kind === 'overlay' || anchor.kind === 'star' || anchor.kind === 'fictionStar') return anchor;
+    if (
+      anchor.kind === 'alphaCen' ||
+      anchor.kind === 'overlay' ||
+      anchor.kind === 'star' ||
+      anchor.kind === 'starMember' ||
+      anchor.kind === 'fictionStar'
+    ) {
+      return anchor;
+    }
     current = fictionRecord(anchor.kind === 'fiction' ? anchor.id : anchor.of);
   }
   return null;

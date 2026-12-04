@@ -339,6 +339,9 @@ function PlacementRows({
           {fromMoon === null ? '--' : formatDistance(fromMoon)}
         </Row>
         <Row label={`From ${planet}`}>{fromPlanet === null ? '--' : formatDistance(fromPlanet)}</Row>
+        {placement.aheadKm !== undefined && (
+          <ValueRow label="Ahead of the point" value={placement.aheadKm} format={(km) => `${km} km`} />
+        )}
       </>
     );
   }

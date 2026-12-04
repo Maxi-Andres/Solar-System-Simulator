@@ -23,6 +23,7 @@ import { loadLaniakeaCatalogue, loadLaniakeaNames, type LaniakeaCatalogue, type 
 import { askMilkyWayAhead, deviceHints, loadSettled, prefetchPlan, startPrefetch, type PrefetchStep } from './prefetch.ts';
 import { renderDemand } from './renderDemand.ts';
 import { Signal } from './signal.ts';
+import { withMemberNames } from './multipleStars.ts';
 import { loadStarCatalog } from './starCatalog.ts';
 import { loadStarNames, Stars3dSource, type StarNameIndex } from './stars3d.ts';
 import { SimClock } from './time.ts';
@@ -261,7 +262,10 @@ export function useSimulation(refreshHz = 10): Simulation {
       stars3d === null
         ? null
         : new LazySource(
-            () => loadStarNames(stars3d, httpBeltFetchers, import.meta.env.BASE_URL),
+            () =>
+              loadStarNames(stars3d, httpBeltFetchers, import.meta.env.BASE_URL).then((index) =>
+                index === null ? null : withMemberNames(index),
+              ),
             'the star names',
           ),
     [stars3d],

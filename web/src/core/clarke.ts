@@ -2,7 +2,8 @@ import type { CanonSource, FictionShipRecord, FictionValue, FictionWork } from '
 
 /**
  * Arthur C. Clarke's artefacts in the Solar System (Phase F): 2001's TMA-1 on the Moon, the monolith
- * 2010 puts between Jupiter and Io, and Rama on its way through.
+ * 2010 puts between Jupiter and Io, and Rama on its way through -- and Discovery, the ship 2001 sends
+ * to Jupiter, adrift beside that monolith where 2010 finds it.
  *
  * **What is the work's and what is not.** The 1968 film's dialogue, read in a transcript, places TMA-1
  * "near the crater Tycho", 40 ft down, four million years buried. The novels -- 2001's slab of
@@ -202,4 +203,37 @@ const RAMA: FictionShipRecord = {
     'Interstellar visitors are real: ʻOumuamua (2017), Borisov (2019) and 3I/ATLAS (2025) all came through on hyperbolas — the largest a few kilometres, not fifty.',
 };
 
-export const CLARKE_SHIPS: readonly FictionShipRecord[] = [TMA_1, BIG_BROTHER, RAMA];
+/** Discovery's length, metres: the 2001 novel's "almost 400 feet". */
+export const DISCOVERY_LENGTH_M = 121.92;
+
+const DISCOVERY: FictionShipRecord = {
+  id: 'discovery',
+  name: 'Discovery',
+  aliases: ['Discovery One', 'USSC Discovery One', 'XD-1', 'Discovery 1'],
+  work: SPACE_ODYSSEY_2001,
+  kind: 'ship',
+  anchorLine: 'Adrift beside Big Brother at the Jupiter–Io L1 point, as in 2010',
+  position: 'canon',
+  look: { kind: 'ship', design: 'discovery' },
+  lengthM: { value: DISCOVERY_LENGTH_M, source: NOVEL_2001, basis: '“almost 400 feet”' },
+  placement: {
+    kind: 'lagrange',
+    planet: 'jupiter',
+    moon: 'io',
+    point: 1,
+    aheadKm: invented(
+      10,
+      'Canon silent on the distance: 2010 has it adrift by the monolith; 10 km ahead of it along Io’s motion, Big Brother behind it in view.',
+    ),
+  },
+  facts: [
+    { label: 'Sphere', value: { value: '40 ft across', source: NOVEL_2001 } },
+    { label: 'Crew', value: { value: 'Bowman, Poole, three asleep; HAL 9000', source: FILM_2001 } },
+    { label: 'In 2010', value: { value: 'adrift by Big Brother, between Jupiter and Io', source: NOVEL_2010 } },
+    { label: 'Length in 2010 (film)', value: { silent: true }, note: '800 ft is often quoted from it, unsourced: not used' },
+  ],
+  realityCheck:
+    'Nothing like it has flown to Jupiter with people aboard; the robotic Galileo, Juno and Europa Clipper took six years or so each. Left near Io, it would sit in Jupiter’s radiation belts, which kill electronics in weeks.',
+};
+
+export const CLARKE_SHIPS: readonly FictionShipRecord[] = [TMA_1, BIG_BROTHER, DISCOVERY, RAMA];

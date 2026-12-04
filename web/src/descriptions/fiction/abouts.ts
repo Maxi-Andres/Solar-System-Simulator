@@ -553,6 +553,24 @@ const LV_426: FictionAbout = {
   ],
 };
 
+const LV_223: FictionAbout = {
+  kind: 'Moon',
+  photos: [],
+  story: [
+    'LV-223 is the moon of Prometheus (2012) where the scientific ship Prometheus lands at Christmas 2093, following star maps found in ancient cave paintings, and finds the Engineers’ ship and what it carried — the world before Alien, where the films’ creature begins.',
+  ],
+  canon: [
+    'The film, as a transcript gives it, shown unverified until checked against the film: a system with “a sun a lot like ours” and one moon able to hold life; 39.4 light years from Earth by the title card, arriving 21 December 2093; its air 71% nitrogen with more than 3% carbon dioxide — “two minutes without a suit, you’re dead” — and storms of silica at 200 km an hour. It names neither the star nor the giant.',
+    'That it is a moon of Calpamos, LV-426’s giant, about ζ² Reticuli, is the licensed comic Prometheus: Fire and Stone’s (2014) and the books’, shown unverified as the Xenopedia wiki cites them.',
+  ],
+  invented: [
+    'Its size, 5,000 km in radius, big enough to hold the air the film shows, and its mass at rock’s and iron’s density, 0.7 g at the ground; its orbit, 1.5 million km from Calpamos, beyond LV-426; its plane, Calpamos’ moons’. Its look is this app’s own drawing: grey-brown rock and dust.',
+  ],
+  reality: [
+    'ζ² Reticuli is real, a Sun-like star 39.3 light years away — within a tenth of a light year of the film’s title card. No planet is known about it (Harada et al. 2024).',
+  ],
+};
+
 const NOSTROMO: FictionAbout = {
   kind: 'Starship',
   photos: [],
@@ -662,6 +680,40 @@ const RAMA: FictionAbout = {
   ],
 };
 
+const DISCOVERY: FictionAbout = {
+  kind: 'Starship',
+  photos: [],
+  story: [
+    'Discovery is the ship of 2001: A Space Odyssey (1968), sent to Jupiter after the signal TMA-1 sent there: Bowman and Poole awake, three scientists asleep, and HAL 9000, the computer that turns on them. In 2010: Odyssey Two (1982) and its film (1984) the Leonov finds it nine years later, adrift between Jupiter and Io by the monolith Big Brother, and brings HAL back.',
+  ],
+  canon: [
+    'Clarke’s novel of 2001 makes it “almost 400 feet long”, with a sphere 40 feet across at its head; quoted at second hand and shown unverified. The 1968 film gives no length; its models were 15 and 54 feet long. An 800 ft often quoted for the 1984 film has no source we could find, and is not used. That 2010 finds it by Big Brother, at the Jupiter–Io L1 point, is the novel’s as secondary sources give it, and the 1984 film shows the two together.',
+  ],
+  invented: [
+    'How far from the monolith: 10 km ahead of the L1 point along Io’s motion, so Big Brother stands behind it in view. Its tumble in 2010 is not drawn: it holds still, its sphere toward Io. Its model is uperesito’s “Discovery 1” (Sketchfab, CC BY 4.0) — whose page says it came from the Celestia Motherlode, so its first author may be another — given its textures for the web and compressed, nothing removed; scaled to the novel’s 400 ft and lit by the Sun.',
+  ],
+  reality: [
+    'No crewed ship has gone past the Moon. Jupiter has been reached by robots only — Pioneer, Voyager, Galileo, Juno — and Io’s neighbourhood is among the harshest places there are: Jupiter’s radiation belts would kill a crew in days.',
+  ],
+};
+
+const ENDURANCE: FictionAbout = {
+  kind: 'Starship',
+  photos: [],
+  story: [
+    'The Endurance is the ship of Interstellar (2014): a ring of twelve modules that NASA, in secret, sends through the wormhole near Saturn to follow the Lazarus missions to Gargantua’s planets. It carries two Rangers, the small craft that fly down to a planet and back, and a Lander, the heavy one, and spins for gravity.',
+  ],
+  canon: [
+    'The film, as dialogue and what it shows: twelve modules in a ring; its crew Cooper, Brand, Romilly and Doyle, with the robots TARS and CASE; two years to Saturn. Its size is the production’s: fxguide gives the miniature built by New Deal Studios as 14 ft at 1:15 — 64 m across. The largest Ranger built was 14 m, as Mat Irvine gives it (Scale Model News, 2015). No length for the Lander is published that we found. All shown unverified.',
+  ],
+  invented: [
+    'Where they are: on the wormhole’s own circle about Saturn, the Endurance 10 km short of it with its bow toward it — the moment before the film takes it through. The Ranger and the Lander ride docked to it in the film; here they are drawn apart, 300 m ahead and behind, so each can be found and seen. The Lander’s 20 m is this app’s. The models are devPilot’s “Interstellar | Endurance [High Fidelity]”, ReiSakisaka’s “Interstellar Ranger” and Crusty Bread’s “Lander exterior model from Interstellar” (Sketchfab, all CC BY 4.0), given their textures for the web and compressed, nothing removed; lit by the Sun.',
+  ],
+  reality: [
+    'A spinning ring for gravity is real engineering, studied since the 1950s and never flown at this size. Saturn takes real probes some seven years, swinging past other planets on the way; the film’s two years would need a far stronger engine than any flown.',
+  ],
+};
+
 const INTERSTELLAR_WORMHOLE: FictionAbout = {
   kind: 'Wormhole',
   photos: [
@@ -762,6 +814,40 @@ const ARRAKIS: FictionAbout = {
   ],
 };
 
+const CALADAN: FictionAbout = {
+  kind: 'Planet',
+  photos: [],
+  story: [
+    'Caladan is the Atreides’ world in Frank Herbert’s Dune (1965), where Paul grows up: a world of seas, the family’s castle on its cliffs above the ocean, its people fishermen and growers of pundi rice. The novel opens there, the night before the family leaves it for Arrakis.',
+  ],
+  canon: [
+    'The novel’s glossary: “third planet of Delta Pavonis; birthworld of Paul-Muad’Dib”; pundi rice, its chief export. An epigraph calls it “a paradise world for our form of life”. Herbert gives no figure for its size, its day, its year or any moons.',
+  ],
+  invented: [
+    'Its size and mass, Earth’s. Its orbit: 1.11 AU from δ Pavonis, where the star — 1.24 times as bright as the Sun (Rains et al. 2020) — gives Earth’s sunlight, so its year is 1.14 of ours. Its plane, by a seed. Its surface is this app’s drawing: seas over three quarters of it, green and brown coasts and islands, heavy weather.',
+  ],
+  reality: [
+    'δ Pavonis is real: a G8 subgiant 19.9 light years away, a little heavier and brighter than the Sun and richer in metals, 1.2 times its radius as measured by interferometry (Rains et al. 2020). It is among the nearby stars thought best placed to keep a temperate planet; none is known about it.',
+  ],
+};
+
+const GIEDI_PRIME: FictionAbout = {
+  kind: 'Planet',
+  photos: [],
+  story: [
+    'Giedi Prime is the homeworld of House Harkonnen in Frank Herbert’s Dune (1965), the Atreides’ enemies: Baron Vladimir Harkonnen rules the Imperium’s spice from it until the Emperor gives Arrakis to Leto Atreides. By Heretics of Dune (1984), millennia later, it is called Gammu.',
+  ],
+  canon: [
+    'The novel’s glossary: “the planet of Ophiuchi B (36), homeworld of House Harkonnen”, a “median-viable planet” of little photosynthesis. It gives no number among its star’s planets, and Herbert no figure for its size, its day, its year or any moons. Denis Villeneuve’s Dune: Part Two (2024) shows it under a black sun, its light without colour — the film’s, not the novel’s.',
+  ],
+  invented: [
+    'Its size and mass, Earth’s. Its orbit: 0.55 AU from 36 Ophiuchi B, where that star — a third as bright as the Sun — gives about Earth’s sunlight, so its year is 0.44 of ours; and inside the 0.6 AU or so that A’s close pass every 470 years leaves stable. Its plane, by a seed. The Dune Encyclopedia (1984) makes it the third planet with a 2.6-year year, which B’s light and A’s pull would not allow; it is not used. Its surface is this app’s drawing: more land than sea, little green, grey seas under a brown haze.',
+  ],
+  reality: [
+    '36 Ophiuchi is real, three orange dwarfs 19.4 light years away: A and B, each about four-fifths of the Sun’s mass, on a 470-year orbit so eccentric they come within 6.5 AU of each other and swing out to some 150 (Irwin, Yang & Walker 1996), and C 4,400 AU off. No planet is known about any of them; a temperate one about B would be kept (Jankowski et al. 2026). The app draws A and B each on that orbit.',
+  ],
+};
+
 /** Each page by its key (ids.ts). */
 export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   pandora: PANDORA,
@@ -778,12 +864,17 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   yavin: YAVIN,
   endor: ENDOR,
   'lv-426': LV_426,
+  'lv-223': LV_223,
   nostromo: NOSTROMO,
   'enterprise-kelvin': ENTERPRISE_KELVIN,
   'tma-1': TMA_1,
   'big-brother': BIG_BROTHER,
   rama: RAMA,
   'interstellar-wormhole': INTERSTELLAR_WORMHOLE,
+  endurance: ENDURANCE,
+  discovery: DISCOVERY,
   trisolaris: TRISOLARIS,
   arrakis: ARRAKIS,
+  caladan: CALADAN,
+  'giedi-prime': GIEDI_PRIME,
 };

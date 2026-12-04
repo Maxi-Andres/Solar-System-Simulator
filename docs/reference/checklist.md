@@ -246,7 +246,7 @@ them out.
 - [x] Luhman 16: a mark, Notable Stars layer (`web/src/core/notableStars.ts`), by Lazorenko &
   Sahlmann 2018's parallax; Gaia has no five-parameter solution for it.
 - [x] Sirius: 3D star, named, with Sirius B and their orbit (`web/src/core/sirius.ts`).
-- [x] Procyon: 3D star, named; Procyon B a mark at its place (Notable Stars), its orbit not drawn.
+- [x] Procyon: 3D star, named; Procyon B drawn on its 40.8-year orbit about A (multipleStars.ts), found by search as Procyon.
 - [x] Luyten 726-8: 3D stars, `Luyten 726-8 A` and `B` (BL Cet and UV Cet).
 - [x] Wolf 359: 3D star, named.
 - [x] Lalande 21185: 3D star, named.
@@ -426,7 +426,7 @@ What the map does not show but a realism-first simulator should. These are unche
 - [x] Barnard's Star's four planets (2025), from Basant et al. (`planetarySystems.ts`); α Cen A's candidate S1 [uncertain]: `Alpha Centauri A S1 (candidate)`, on one of Beichman, Sanghi et al.'s fitted orbits, said so (`alphaCenAPlanets.ts`); ε Ind Ab, GJ 251 c, HD 20794 d: from the NASA Exoplanet Archive, gone to by their stars
 - [x] Ross 128, 154, 248; Gliese 1061; Teegarden's Star; Kapteyn's Star; YZ Ceti; Gliese 581, Gliese 667C: 3D stars, named; their planets from the Archive when gone to (Ross 128 b; GJ 1061, Teegarden's, YZ Ceti and GJ 581 three each; GJ 667 C five, three disputed; Kapteyn c disputed). Ross 154 and 248 have none
 - [x] Bright stars: Polaris, Deneb, Altair, Spica, Regulus, Fomalhaut, Mira, Algol, Castor, Orion's Belt: catalogue stars with their measured facts and disputed distances in the panel (`web/src/core/brightStars.ts`), Fomalhaut a disc of its size; Alnilam placed at Orion OB1b's 384 pc, Alnitak at Hummel et al.'s 387 pc, Mintaka at δ Ori C's Gaia 381 pc (build3d.ts OVERRIDES). Not drawn: companions (none a catalogue star of its own), Fomalhaut's ring
-- [x] Compact objects: Procyon B, 40 Eridani B (Notable Stars marks); RX J1856.5-3754, PSR J0437-4715 (Pulsars layer)
+- [x] Compact objects: Procyon B (on its orbit, with Procyon), 40 Eridani B (Notable Stars mark); RX J1856.5-3754, PSR J0437-4715 (Pulsars layer)
 - [~] Planetary systems: all below from the NASA Exoplanet Archive, gone to by search (51 Peg curated; Kepler-90, the Archive's KOI-351, found by its name). Not yet: rogue planets, which the Archive does not list
   - firsts: 51 Peg, PSR B1257+12;
   - TRAPPIST-1;

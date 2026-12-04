@@ -30,7 +30,12 @@ Kept up to date with each fiction step: what each page has, and what it still la
 | Big Brother | 1 | ✓ | Centauri Dreams: the monolith over Jupiter with the Leonov and Discovery, a frame of the 1984 film (© Turner Entertainment Co.), only 550 px wide. Wanted: a larger copy of the same shot |
 | Rama | 0 | missing | none official: no film was made, and the books’ covers are illustrators’ own pictures, not used. Maxi to look |
 | The wormhole (Interstellar) | 2 | ✓ | Smithsonian Magazine: the whole wormhole with the Endurance, a trailer frame (© Paramount Pictures and Warner Bros. Entertainment Inc.); James et al. 2015 fig. 12, its edge (© Warner Bros., CC BY-NC-ND 3.0). Still wanted: the wormhole beside Saturn |
+| The Endurance (with the Ranger and the Lander) | 0 | missing | a frame of the Endurance from Interstellar (2014): the ring near Saturn, or with a Ranger docking |
+| Discovery | 0 | missing | a frame of Discovery from 2001 (1968) — the ship crossing toward Jupiter — or from 2010 (1984) beside Big Brother |
 | Trisolaris | 1 | ✓ | VFX Voice: the San-Ti world molten after the three suns rose, Netflix’s 3 Body Problem (© Netflix). Still wanted: its sky with three suns, or the planet from space |
 | Arrakis | 2 | ✓ | DNEG: a sandworm in the deep desert, Dune 2021 (© Legendary and Warner Bros.); VFX Voice: the dunes, Dune: Part Two (© Warner Bros.). Still wanted: Arrakis from space |
+| Caladan | 0 | missing | a frame of Caladan from Dune (2021): the castle on its cliffs over the sea, or the world from space |
+| Giedi Prime | 0 | missing | a frame of Giedi Prime from Dune: Part Two (2024), under its black sun |
+| LV-223 | 0 | missing | MPC's publicity stills on fxguide (June 2012) show the Prometheus passing the ringed giant, not LV-223 itself: not proposed. Wanted: LV-223 from orbit or its valley with the Engineers' structures |
 
 Downloads need Maxi's yes, file by file (name, source, size) before anything is fetched.

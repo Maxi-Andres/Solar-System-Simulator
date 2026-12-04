@@ -21,6 +21,11 @@ import type { Planetshine } from './shipMaterial.ts';
  * Enterprise in its Kelvin-timeline form (LoganRolphh's "Star trek online | U.S.S. Enterprise
  * (Kelvin)", CC BY 4.0): models-source/nostromo, models-source/enterprise-kelvin.
  *
+ * Interstellar's Endurance (devPilot's "Interstellar | Endurance [High Fidelity]"), Ranger
+ * (ReiSakisaka's "Interstellar Ranger") and Lander (Crusty Bread's "Lander exterior model from
+ * Interstellar"), and 2001's Discovery (uperesito's "Discovery 1"), all CC BY 4.0:
+ * models-source/endurance, ranger, lander, discovery.
+ *
  * **Drawn with their own textures, lit by their own star.** The scene's one light is a point at the
  * Sun with no falloff (SolarSystem.tsx), right for the Solar System and wrong 480 million light
  * years away. So each of the model's materials becomes a small shader of ours reading the same
@@ -34,7 +39,15 @@ import type { Planetshine } from './shipMaterial.ts';
  * it aims at (core/hailMary.ts Station.pose); a ship's bow, which it points along its motion.
  */
 
-export type TexturedDesign = 'death-star' | 'death-star-ii' | 'nostromo' | 'enterprise-kelvin';
+export type TexturedDesign =
+  | 'death-star'
+  | 'death-star-ii'
+  | 'nostromo'
+  | 'enterprise-kelvin'
+  | 'endurance'
+  | 'ranger'
+  | 'lander'
+  | 'discovery';
 
 interface ModelFrame {
   readonly file: string;
@@ -125,6 +138,51 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
     // its light texture): white blocks here, not seen on Sketchfab's view of the same file -- left out,
     // an adaptation the model's CC BY allows (Maxi, 2026-11-28: "y sigue teniendo esto").
     hide: ['Mset.016'],
+  },
+  // Bounds (-18.21, -43.68, -43.68) to (10.88, 43.68, 43.68): the ring in the yz plane, 87.36
+  // across, its axis along x -- drawn 64 m across. It goes axis first, the end it docks at (+x)
+  // leading. Measured from the file.
+  endurance: {
+    file: 'fiction/endurance.glb',
+    centre: new THREE.Vector3(-3.665, 0, 0),
+    size: 87.356,
+    forward: new THREE.Vector3(1, 0, 0),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
+  },
+  // Bounds (933.8, 321.0, -4417.2) to (1540.3, 542.7, -2514.2): 1903 long along z, 607 wide, 222
+  // high. The thin wedge of the nose toward +z, the engines' thick block toward -z. Measured from the file.
+  ranger: {
+    file: 'fiction/ranger.glb',
+    centre: new THREE.Vector3(1237.05, 431.85, -3465.71),
+    size: 1902.96,
+    forward: new THREE.Vector3(0, 0, 1),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
+  },
+  // Bounds (-0.501, -0.165, -0.657) to (0.508, 0.171, 0.743): 1.4 long along z, the four nozzles
+  // at +z, its hatch on top (+y). Measured from the file.
+  lander: {
+    file: 'fiction/lander.glb',
+    centre: new THREE.Vector3(0.004, 0.003, 0.043),
+    size: 1.4,
+    forward: new THREE.Vector3(0, 0, -1),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
+  },
+  // Bounds (-61.6, -57.9, -535.1) to (61.6, 58.5, 533.7): 1068.8 long along z, the command sphere
+  // (114 across) at +z, the engines and their radiators at -z. Measured from the file.
+  discovery: {
+    file: 'fiction/discovery.glb',
+    centre: new THREE.Vector3(-0.002, 0.304, -0.741),
+    size: 1068.79,
+    forward: new THREE.Vector3(0, 0, 1),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
   },
 };
 

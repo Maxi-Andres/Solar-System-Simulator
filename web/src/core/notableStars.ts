@@ -34,9 +34,9 @@ import type { FramingRequest } from '../state/store.ts';
  * ## Not drawn
  *
  * Their size, light and colour: a mark, not a star (the catalogue's stars are drawn by their
- * light). Procyon B is marked at Procyon A's place -- they are 5″ apart -- and no orbit of
- * either is drawn. Left out, with no distance that holds (SKIPPED): μ Cephei, ρ Cassiopeiae,
- * WR 104 and the G-cloud.
+ * light). Procyon B is not among them: it is drawn on its orbit about Procyon A
+ * (multipleStars.ts). Left out, with no distance that holds (SKIPPED): μ Cephei,
+ * ρ Cassiopeiae, WR 104 and the G-cloud.
  */
 
 export interface NotableStar {
@@ -154,21 +154,6 @@ export const NOTABLE_STARS: readonly NotableStar[] = [
     distanceReference: 'Dupuy et al. 2019, AJ 158, 174',
     motion: { pmRa: -46, pmDec: -116.5, rv: 82.4 },
     note: 'An M9.5 star of 99 Jupiter masses and a T dwarf of 66, 2.2 AU apart, marked as one. It passed through the outer Oort cloud 80,000 years ago.',
-  },
-  {
-    key: 'procyon-b',
-    name: 'Procyon B',
-    aliases: ['α CMi B', 'alf CMi B', 'Alpha Canis Minoris B'],
-    type: 'White dwarf',
-    raDeg: 114.82549790798149,
-    decDeg: 5.224987557059477,
-    positionSource: `Procyon A’s (${SIMBAD}, Hipparcos)`,
-    ...fromParallax(284.56, 1.26),
-    parallaxMas: 284.56,
-    distanceMethod: 'Procyon A’s Hipparcos parallax',
-    distanceReference: 'van Leeuwen 2007, A&A 474, 653',
-    motion: { pmRa: -714.59, pmDec: -1036.8, rv: -4.5 },
-    note: 'Marked at Procyon A’s place: they are 5″ apart, on a 40.8-year orbit not drawn. Gaia does not measure it.',
   },
   {
     key: '40-eri-b',

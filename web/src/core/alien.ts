@@ -16,8 +16,23 @@ import { idSeed, seededRandom } from './seeded.ts';
  * giant Calpamos LV-426 goes round, its gravity, the Nostromo's dimensions. Everything else -- the
  * giant's size and orbit, LV-426's distance from it -- is invented and said so.
  *
+ * **LV-223, Prometheus's moon (2012).** The film shows a ringed giant with moons about "a sun a lot
+ * like ours", one moon "capable of sustaining life", its air 71% nitrogen with over 3% carbon dioxide,
+ * its storms of silica; it names neither the star nor the giant. That LV-223 and LV-426 are moons of
+ * one giant, Calpamos, is the licensed comics' and books' (Prometheus: Fire and Stone, River of Pain,
+ * both 2014), unverified. Its size, day and orbit are nowhere: invented, said so.
+ *
  * Types only from fiction.ts, which gathers these records: no import cycle.
  */
+
+export const PROMETHEUS: FictionWork = { title: 'Prometheus', creator: 'Ridley Scott', year: 2012, medium: 'film' };
+
+/** Prometheus's dialogue and title card, as a transcript gives them: unverified until checked against the film. */
+const PROMETHEUS_FILM: CanonSource = {
+  short: 'Prometheus, 2012',
+  full: 'Prometheus (Ridley Scott, 2012), dialogue and title card, as a transcript gives them',
+  unverified: true,
+};
 
 export const ALIEN: FictionWork = { title: 'Alien', creator: 'Ridley Scott', year: 1979, medium: 'film' };
 
@@ -35,6 +50,7 @@ const COLONIAL_MARINES = licensed(
   'Lee Brimmicombe-Wood, Aliens: Colonial Marines Technical Manual (1995; Titan, 2012), p. 137',
 );
 const RIVER_OF_PAIN = licensed('River of Pain, 2014', 'Christopher Golden, Alien: River of Pain (Titan, 2014), p. 13');
+const FIRE_AND_STONE = licensed('Prometheus: Fire and Stone, 2014', 'Prometheus: Fire and Stone (Dark Horse Comics, 2014)');
 const BOOK_OF_ALIEN = licensed('The Book of Alien, 1979', 'Paul Scanlon & Michael Gross, The Book of Alien (1979): the production’s 800 ft tug');
 
 function invented<T>(value: T, why: string): FictionValue<T> {
@@ -149,6 +165,45 @@ const LV_426: FictionRecord = {
     'Its gravity would be some 0.05 g, not the 0.86 g the books give.',
 };
 
+const LV_223_RADIUS_KM = 5_000;
+
+const LV_223: FictionRecord = {
+  id: 'lv-223',
+  name: 'LV-223',
+  aliases: ['LV 223', 'Prometheus moon'],
+  work: PROMETHEUS,
+  kind: 'moon',
+  anchor: { kind: 'fiction', id: 'calpamos' },
+  anchorLine: 'A moon of Calpamos, about the real ζ² Reticuli, as the licensed books have it',
+  position: 'canon',
+  // Grey-brown rock and dust under storms (the film); no seas shown.
+  look: { kind: 'world', palette: 'arid', seed: 2230, tint: [0.42, 0.4, 0.37] },
+  radiusKm: invented(
+    LV_223_RADIUS_KM,
+    'Canon silent: big enough to hold the air the film shows, a little smaller than Earth.',
+  ),
+  massEarth: invented(
+    ((4 / 3) * Math.PI * (LV_223_RADIUS_KM * 1e3) ** 3 * 5_000) / 5.972e24,
+    'Of rock and iron, 5 g/cm³, at its invented size: 0.7 g at the ground.',
+  ),
+  orbit: {
+    semiMajorAxisKm: invented(1_500_000, 'Canon silent: beyond LV-426.'),
+    eccentricity: invented(0.01, 'Canon silent.'),
+    ...ZETA_PLANE,
+  },
+  facts: [
+    { label: 'Moon of', value: { value: 'Calpamos, with LV-426', source: FIRE_AND_STONE } },
+    { label: 'Star', value: { value: '“a sun a lot like ours”', source: PROMETHEUS_FILM }, note: 'unnamed in the film' },
+    { label: 'Distance from Earth', value: { value: '39.4 light years', source: PROMETHEUS_FILM }, note: 'ζ² Reticuli is 39.3' },
+    { label: 'Air', value: { value: '71% nitrogen, over 3% carbon dioxide', source: PROMETHEUS_FILM } },
+    { label: 'Winds', value: { value: '200 km/h, of silica', source: PROMETHEUS_FILM } },
+    { label: 'Arrival', value: { value: '21 December 2093', source: PROMETHEUS_FILM } },
+    { label: 'Day', value: { silent: true } },
+  ],
+  realityCheck:
+    'ζ² Reticuli is real, a Sun-like star 39 light years away — the distance the film’s title card gives; no planet is known about it. Air with 3% carbon dioxide would kill a person in minutes, as the film says.',
+};
+
 /** The Nostromo's length, metres: the production's 800 ft (model scaled to it, looks/texturedShip.ts). */
 export const NOSTROMO_LENGTH_M = 243.84;
 
@@ -179,5 +234,5 @@ const NOSTROMO: FictionShipRecord = {
   realityCheck: 'ζ² Reticuli is real and 39 light years away: at the film’s pace, ten months to Earth would mean some fifty times the speed of light.',
 };
 
-export const ALIEN_WORLDS: readonly FictionRecord[] = [CALPAMOS, LV_426];
+export const ALIEN_WORLDS: readonly FictionRecord[] = [CALPAMOS, LV_426, LV_223];
 export const ALIEN_SHIPS: readonly FictionShipRecord[] = [NOSTROMO];

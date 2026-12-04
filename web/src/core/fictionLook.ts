@@ -23,8 +23,10 @@ export type WorldPalette =
   | 'storm-rock'
   /** Seared and frozen in turn (Trisolaris). */
   | 'scorched'
-  /** Oceans, land and cloud, Earth-like (Soror). */
+  /** Oceans, land and cloud, Earth-like (Caladan). */
   | 'temperate'
+  /** Land and grey seas under a brown haze, little green (Giedi Prime). */
+  | 'industrial'
   /** Crystalline, glinting (Krypton). */
   | 'crystal'
   /** Airless rock, cratered, grey to ochre: a small moon (Polyphemus' other moons). */
@@ -59,5 +61,15 @@ export type FictionLook =
    */
   | {
       readonly kind: 'ship';
-      readonly design: 'hail-mary' | 'blip-a' | 'death-star' | 'death-star-ii' | 'nostromo' | 'enterprise-kelvin';
+      readonly design:
+        | 'hail-mary'
+        | 'blip-a'
+        | 'death-star'
+        | 'death-star-ii'
+        | 'nostromo'
+        | 'enterprise-kelvin'
+        | 'endurance'
+        | 'ranger'
+        | 'lander'
+        | 'discovery';
     };

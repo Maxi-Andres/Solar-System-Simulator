@@ -12,6 +12,7 @@ import {
 } from './exoplanets.ts';
 import { alphaCenAPlanetOf } from './alphaCenAPlanets.ts';
 import { proximaPlanetOf } from './proximaPlanets.ts';
+import { companionDirection } from './multipleStars.ts';
 import { addStarBody, starBodyFacts } from './starBodies.ts';
 import { STAR3D, type StarNameIndex, type Stars3dSource } from './stars3d.ts';
 import { J2000_JD } from './time.ts';
@@ -347,12 +348,13 @@ export function systemFramingKm(system: PlanetarySystem): number {
 
 /**
  * The unit direction from the Sun to a star body, from its catalogue position -- or, for an
- * Archive host not among the 3D stars, the direction it was registered with.
+ * Archive host not among the 3D stars, the direction it was registered with; for a multiple's
+ * other star, its system's (multipleStars.ts).
  */
 export function towardStar(id: BodyId): Vec3 | null {
   const record = starBodyFacts(id)?.record;
   if (record === undefined) {
-    return registeredDirections.get(id) ?? null;
+    return registeredDirections.get(id) ?? companionDirection(id);
   }
   const x = record[STAR3D.x]!;
   const y = record[STAR3D.y]!;

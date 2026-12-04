@@ -27,14 +27,19 @@ export type FictionAboutKey =
   | 'yavin'
   | 'endor'
   | 'lv-426'
+  | 'lv-223'
   | 'nostromo'
   | 'enterprise-kelvin'
   | 'tma-1'
   | 'big-brother'
   | 'rama'
   | 'interstellar-wormhole'
+  | 'endurance'
+  | 'discovery'
   | 'trisolaris'
-  | 'arrakis';
+  | 'arrakis'
+  | 'caladan'
+  | 'giedi-prime';
 
 /** The records with a page of their own, by the same name. */
 const OWN_PAGES: ReadonlySet<string> = new Set([
@@ -48,14 +53,19 @@ const OWN_PAGES: ReadonlySet<string> = new Set([
   'death-star',
   'death-star-ii',
   'lv-426',
+  'lv-223',
   'nostromo',
   'enterprise-kelvin',
   'tma-1',
   'big-brother',
   'rama',
   'interstellar-wormhole',
+  'endurance',
+  'discovery',
   'trisolaris',
   'arrakis',
+  'caladan',
+  'giedi-prime',
 ]);
 
 /** Star Wars' systems, one page each for the star and its worlds. */
@@ -70,6 +80,8 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   calpamos: 'lv-426',
   'arrakis-first-moon': 'arrakis',
   'arrakis-second-moon': 'arrakis',
+  'interstellar-ranger': 'endurance',
+  'interstellar-lander': 'endurance',
 };
 
 /** What each page is called on the way into it ("Read about …"). */
@@ -88,14 +100,19 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   yavin: 'Yavin system',
   endor: 'Endor system',
   'lv-426': 'LV-426',
+  'lv-223': 'LV-223',
   nostromo: 'Nostromo',
   'enterprise-kelvin': 'USS Enterprise',
   'tma-1': 'TMA-1',
   'big-brother': 'Big Brother',
   rama: 'Rama',
   'interstellar-wormhole': 'the wormhole',
+  endurance: 'the Endurance',
+  discovery: 'Discovery',
   trisolaris: 'Trisolaris',
   arrakis: 'Arrakis',
+  caladan: 'Caladan',
+  'giedi-prime': 'Giedi Prime',
 };
 
 /**

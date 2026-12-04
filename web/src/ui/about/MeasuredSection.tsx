@@ -709,8 +709,7 @@ export const measuredSection: AboutSection = {
             by Gaia’s parallax fitted with its orbit <Cite k="elBadry2023b" />; A0620−00 by its star’s brightness{' '}
             <Cite k="cantrell2010" />; ω Centauri’s black hole <Cite k="haberle2024" /> at the cluster’s distance{' '}
             <Cite k="baumgardtVasiliev2021" />; R136a1 at the Large Magellanic Cloud’s; the Pistol Star, the
-            Arches and the Quintuplet at the Galactic Centre’s <Cite k="gravity2024" />; Procyon B at Procyon A’s{' '}
-            <Cite k="vanLeeuwen2007" />; Westerlund 1 by its members’ Gaia parallaxes <Cite k="perren2023" />; the
+            Arches and the Quintuplet at the Galactic Centre’s <Cite k="gravity2024" />; Westerlund 1 by its members’ Gaia parallaxes <Cite k="perren2023" />; the
             rest by their own <Cite k="gaiaDr3" />. Positions SIMBAD’s <Cite k="simbad" />. The fast ones — the
             brown dwarfs, the white dwarfs, HD 140283 — move along their measured motion. The panel names each
             source.

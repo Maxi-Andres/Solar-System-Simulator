@@ -20,9 +20,10 @@
  * measured, whatever the dispute over how far it is (Deneb, Betelgeuse) -- or from its radius where
  * the paper took the catalogue's distance. A fast rotator is drawn flattened, its pole where it was
  * imaged pointing (Altair, Regulus, Vega, Achernar). Mira's size changes by a fifth over its cycle:
- * drawn at one measure near maximum. Spica, Algol, Castor and the Belt's stars are close multiples,
- * one point in the catalogue for two or three stars, and stay points until each is put on its orbit
- * (orbitingStars.ts).
+ * drawn at one measure near maximum. Close multiples, one point in the catalogue for two to four
+ * stars, are drawn star by star on their orbits instead (multipleStars.ts) -- Spica, Algol,
+ * Castor, Alnitak, Polaris, and Capella and Procyon besides; Alnilam is single, and Mintaka,
+ * its outer orbit preliminary, stays a point.
  *
  * ## Sources, by arXiv number where there is one
  *
@@ -192,7 +193,7 @@ export const BRIGHT_STARS: readonly BrightStar[] = [
       ['Radii', '7.5 and 3.7 R☉'],
       ['Orbit', '4.01 days'],
     ],
-    note: 'Two hot stars so close that each pulls the other out of round; the brighter pulsates, a β Cephei star. One point here.',
+    note: 'Two hot stars so close that each pulls the other out of round; the brighter pulsates, a β Cephei star. Each drawn on their orbit.',
     distanceNote: null,
     reference: 'Tkachenko et al. 2016, MNRAS 458, 1964',
   },
@@ -253,7 +254,7 @@ export const BRIGHT_STARS: readonly BrightStar[] = [
       ['Radii', '2.73, 3.48 and 1.73 R☉'],
       ['Orbits', '2.867 days, and 680 days for the third'],
     ],
-    note: 'The Demon Star: every 2 days 21 hours its dim subgiant passes in front of the bright star and it fades for hours. Its two orbits are at right angles. One point here.',
+    note: 'The Demon Star: every 2 days 21 hours its dim subgiant passes in front of the bright star and it fades for hours. Its two orbits are at right angles; each star is drawn on its own.',
     distanceNote: null,
     reference: 'Baron et al. 2012, ApJ 752, 20 (CHARA)',
   },
@@ -266,7 +267,7 @@ export const BRIGHT_STARS: readonly BrightStar[] = [
       ['Orbits', 'A–B about 450 years; A 9.2 days; B 2.9 days'],
       ['Age', '290 Myr'],
     ],
-    note: 'Two close pairs, Castor A and B, about each other; and YY Geminorum, a pair of red dwarfs that eclipse each other, 71″ away. One point here.',
+    note: 'Two close pairs, Castor A and B, about each other; and YY Geminorum, a pair of red dwarfs that eclipse each other, 71″ away. Castor’s four stars drawn on their orbits; YY Geminorum is a star of its own here.',
     distanceNote: null,
     reference: 'Torres et al. 2022, ApJ 941, 8 (CHARA)',
   },
