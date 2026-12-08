@@ -407,10 +407,11 @@ export function BlackHoleLens({ store, clock, focus }: { store: EphemerisStore; 
     const fov = (camera as THREE.PerspectiveCamera).fov;
     const pixelsPerRadian = size.height / (2 * Math.tan((fov * Math.PI) / 360));
     let best: { id: BodyId; r: number; px: number; km: number } | null = null;
-    for (const system of BLACK_HOLE_SYSTEMS) {
-      if (!store.isPropagatedBody(system.id)) {
+    for (const holeId of [...BLACK_HOLE_SYSTEMS.map((system) => system.id), ...lensState.extraHoles]) {
+      if (!store.isPropagatedBody(holeId)) {
         continue;
       }
+      const system = { id: holeId };
       const state = store.stateRelativeTo(system.id, focus, jd);
       if (state === null) {
         continue;

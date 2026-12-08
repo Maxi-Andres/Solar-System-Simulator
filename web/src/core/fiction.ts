@@ -6,10 +6,11 @@ import { idSeed, seededRandom } from './seeded.ts';
 import { ALIEN_SHIPS, ALIEN_WORLDS, ZETA_RETICULI_ANCHOR } from './alien.ts';
 import { CLARKE_SHIPS } from './clarke.ts';
 import { CANOPUS_ANCHOR, DELTA_PAVONIS_ANCHOR, DUNE_WORLDS, OPHIUCHI_36_ANCHOR } from './dune.ts';
-import { INTERSTELLAR_SHIPS } from './interstellar.ts';
+import { HALO_SHIPS, HALO_STARS, HALO_WORLDS } from './halo.ts';
+import { INTERSTELLAR_SHIPS, INTERSTELLAR_STARS, INTERSTELLAR_WORLDS } from './interstellar.ts';
 import { STAR_TREK_KELVIN_SHIPS } from './starTrekKelvin.ts';
 import { THREE_BODY_WORLDS } from './threeBody.ts';
-import { STAR_WARS_STARS, STAR_WARS_STATIONS, STAR_WARS_WORLDS } from './starWars.ts';
+import { STAR_WARS_GALAXY, STAR_WARS_STARS, STAR_WARS_STATIONS, STAR_WARS_WORLDS } from './starWars.ts';
 
 /**
  * Fiction (Phase F): worlds and things from novels and films, placed where their canon puts
@@ -112,7 +113,7 @@ export interface FictionWork {
   readonly title: string;
   readonly creator: string;
   readonly year: number;
-  readonly medium: 'film' | 'novel' | 'series' | 'book';
+  readonly medium: 'film' | 'novel' | 'series' | 'book' | 'game';
 }
 
 /**
@@ -228,19 +229,47 @@ export interface FictionRecord extends FictionBase {
 }
 
 /**
- * A star of the fiction's own: one the canon names and no catalogue has, because its galaxy is not
- * ours (starWars.ts). Made a body with the Fiction layer -- a star like any other, its disc of its
- * radius in its temperature's colour -- at its square of the canon's map, laid on a real galaxy.
+ * A star of the fiction's own: one the canon names and no catalogue has -- because its galaxy is
+ * not ours (starWars.ts), or because the canon never says where in ours it is (Halo's Soell). Made
+ * a body with the Fiction layer -- a star like any other, its disc of its radius in its
+ * temperature's colour -- at its square of the canon's map, laid on a real galaxy, or near the real
+ * star the canon puts it near.
  */
 export interface FictionStarRecord extends FictionBase {
   readonly kind: 'star';
-  /** Its square on the canon's map of its galaxy ("P-6"). */
-  readonly mapSquare: FictionValue<string>;
+  /** Its square on the canon's map of its galaxy ("P-6"): in a galaxy not ours. */
+  readonly mapSquare?: FictionValue<string>;
+  /**
+   * In ours, near a real star (a catalogue star made a body, by a designation it carries): held
+   * that far from it, in a direction seeded from its id (fictionBodies.ts fictionStarPositionKm).
+   */
+  readonly near?: { readonly designation: string; readonly name: string; readonly distanceLy: FictionValue };
   readonly temperatureK: FictionValue;
   readonly radiusSun: FictionValue;
   readonly massSun: FictionValue;
   /** A companion: held this far from the star it is with, its own slow orbit not drawn. */
   readonly companionOf?: { readonly id: string; readonly separationAu: FictionValue };
+  /**
+   * In another galaxy, at its centre: a real one of Laniakea's catalogue, picked by a rule and a seed
+   * (interstellar.ts, Gargantua's), held there -- its position the record's own, parsecs, scene frame.
+   */
+  readonly galaxyCentre?: {
+    readonly name: string;
+    readonly pgc: number;
+    readonly positionPc: { readonly x: number; readonly y: number; readonly z: number };
+    readonly why: string;
+  };
+  /**
+   * A black hole, not a star (Interstellar's Gargantua): a body of kind 'black-hole' of its mass
+   * (blackHoles.ts), drawn as its shadow with its accretion disc about it (scene/AccretionDisc.tsx),
+   * from `innerRs` to `outerRs` horizons out -- Schwarzschild radii -- in the plane of the orbit of
+   * the world `planeOf`. Its temperatureK is then its disc's, its radiusSun its horizon's.
+   */
+  readonly blackHole?: {
+    readonly discInnerRs: FictionValue;
+    readonly discOuterRs: FictionValue;
+    readonly planeOf: string;
+  };
 }
 
 const AVATAR: FictionWork = { title: 'Avatar', creator: 'James Cameron', year: 2009, medium: 'film' };
@@ -647,6 +676,8 @@ export const PALETTE_ALBEDO: Readonly<Record<WorldPalette, number>> = {
   temperate: 0.3,
   // Dark ground and sea under a smoky haze.
   industrial: 0.2,
+  // Shallow sea and some cloud: Earth's, a little less.
+  ocean: 0.25,
   crystal: 0.5,
   barren: 0.12,
   icy: 0.6,
@@ -857,10 +888,12 @@ export const FICTION: readonly FictionRecord[] = [
   ...ALIEN_WORLDS,
   ...THREE_BODY_WORLDS,
   ...DUNE_WORLDS,
+  ...HALO_WORLDS,
+  ...INTERSTELLAR_WORLDS,
 ];
 
-/** The fiction's own stars (FictionStarRecord): Star Wars', whose galaxy is not ours. */
-export const FICTION_STARS: readonly FictionStarRecord[] = STAR_WARS_STARS;
+/** The fiction's own stars (FictionStarRecord): Star Wars', whose galaxy is not ours; Halo's Soell, in ours. */
+export const FICTION_STARS: readonly FictionStarRecord[] = [...STAR_WARS_STARS, ...HALO_STARS, ...INTERSTELLAR_STARS];
 
 /** The worlds drawn over real bodies (FictionAnchor 'overlay'). */
 export const FICTION_OVERLAYS: readonly FictionRecord[] = [ADRIAN];
@@ -957,8 +990,8 @@ export type FictionPlacement =
       readonly perihelionJd: FictionValue;
     };
 
-/** What a "ship" may be drawn as: a model, or one of the simple shapes (a monolith, Rama, a wormhole). */
-export type FictionShipLook = Extract<FictionLook, { kind: 'ship' | 'monolith' | 'cylinder' | 'wormhole' }>;
+/** What a "ship" may be drawn as: a model, or one of the simple shapes (a monolith, Rama, a wormhole, Halo's ring). */
+export type FictionShipLook = Extract<FictionLook, { kind: 'ship' | 'monolith' | 'cylinder' | 'wormhole' | 'ring' }>;
 
 /** Whether a look is one of the Death Stars: their weapon, their panel's wording. */
 export function isDeathStarLook(look: FictionShipLook): boolean {
@@ -1077,6 +1110,7 @@ export const FICTION_SHIPS: readonly FictionShipRecord[] = [
   ...STAR_TREK_KELVIN_SHIPS,
   ...CLARKE_SHIPS,
   ...INTERSTELLAR_SHIPS,
+  ...HALO_SHIPS,
 ];
 
 /**
@@ -1150,8 +1184,10 @@ export function valuesOfEntry(entry: FictionEntry): FictionValue<unknown>[] {
       entry.temperatureK,
       entry.radiusSun,
       entry.massSun,
-      entry.mapSquare,
+      ...(entry.mapSquare === undefined ? [] : [entry.mapSquare]),
+      ...(entry.near === undefined ? [] : [entry.near.distanceLy]),
       ...(entry.companionOf === undefined ? [] : [entry.companionOf.separationAu]),
+      ...(entry.blackHole === undefined ? [] : [entry.blackHole.discInnerRs, entry.blackHole.discOuterRs]),
       ...facts,
     ];
   }
@@ -1296,11 +1332,57 @@ export function realAnchorOf(
   return null;
 }
 
+/** A galaxy not ours a fictional body is in: its crumb's text, and what hovering it says. */
+export interface FictionGalaxy {
+  readonly label: string;
+  readonly title: string;
+}
+
 /**
- * The bodies of a galaxy not ours (Star Wars', starWars.ts): its stars, the worlds hung from them,
- * the stations about those worlds. Built lazily, once.
+ * The bodies of a galaxy not ours, and which: Star Wars' (starWars.ts) -- its stars, the worlds hung
+ * from them, the stations about those worlds -- and a real galaxy a fictional star is put at the
+ * centre of (Gargantua's) with its worlds. Built lazily, once.
  */
-let otherGalaxy: ReadonlySet<BodyId> | null = null;
+let otherGalaxy: ReadonlyMap<BodyId, FictionGalaxy> | null = null;
+
+/** The galaxy not ours a body is in (see inFictionGalaxy), or null for one in ours. */
+export function fictionGalaxyOf(id: BodyId): FictionGalaxy | null {
+  if (otherGalaxy === null) {
+    const map = new Map<BodyId, FictionGalaxy>();
+    const add = (stars: readonly FictionStarRecord[], galaxy: (star: FictionStarRecord) => FictionGalaxy): void => {
+      for (const star of stars) {
+        const of = galaxy(star);
+        map.set(fictionBodyId(star.id), of);
+        const worlds = FICTION.filter((record) => {
+          const anchor = realAnchorOf(record);
+          return anchor?.kind === 'fictionStar' && anchor.id === star.id;
+        });
+        for (const world of worlds) map.set(fictionBodyId(world.id), of);
+        const worldIds = new Set(worlds.map((record) => record.id));
+        for (const ship of FICTION_SHIPS) {
+          if (ship.station !== undefined && worldIds.has(ship.station.about)) map.set(fictionBodyId(ship.id), of);
+        }
+      }
+    };
+    // The stars on a map of another galaxy: Soell, placed near a real star, is in ours.
+    add(
+      FICTION_STARS.filter((star) => star.mapSquare !== undefined),
+      () => ({
+        label: 'Star Wars Galaxy',
+        title: `Star Wars’ galaxy, laid on the real ${STAR_WARS_GALAXY.name}: invented, the canon names no galaxy`,
+      }),
+    );
+    add(
+      FICTION_STARS.filter((star) => star.galaxyCentre !== undefined),
+      (star) => ({
+        label: star.galaxyCentre!.name,
+        title: `${star.name}’s galaxy, the real ${star.galaxyCentre!.name} (PGC ${star.galaxyCentre!.pgc}): invented, the work names no galaxy`,
+      }),
+    );
+    otherGalaxy = map;
+  }
+  return otherGalaxy.get(id) ?? null;
+}
 
 /**
  * Whether a body is in a fictional galaxy, not ours: then no fold of the Milky Way's, the Local
@@ -1309,18 +1391,7 @@ let otherGalaxy: ReadonlySet<BodyId> | null = null;
  * but Yavin is not in it.
  */
 export function inFictionGalaxy(id: BodyId): boolean {
-  if (otherGalaxy === null) {
-    const worlds = FICTION.filter((record) => realAnchorOf(record)?.kind === 'fictionStar');
-    const worldIds = new Set(worlds.map((record) => record.id));
-    otherGalaxy = new Set<BodyId>([
-      ...FICTION_STARS.map((star) => fictionBodyId(star.id)),
-      ...worlds.map((record) => fictionBodyId(record.id)),
-      ...FICTION_SHIPS.filter((ship) => ship.station !== undefined && worldIds.has(ship.station.about)).map((ship) =>
-        fictionBodyId(ship.id),
-      ),
-    ]);
-  }
-  return otherGalaxy.has(id);
+  return fictionGalaxyOf(id) !== null;
 }
 
 /**

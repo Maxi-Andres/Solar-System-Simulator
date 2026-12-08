@@ -1,4 +1,4 @@
-import type { CanonSource, FictionShipRecord, FictionValue, FictionWork } from './fiction.ts';
+import type { CanonSource, FictionRecord, FictionShipRecord, FictionStarRecord, FictionValue, FictionWork } from './fiction.ts';
 
 /**
  * Interstellar's wormhole (Phase F), "out near Saturn", as the film puts it -- its size and its look
@@ -198,3 +198,233 @@ const LANDER: FictionShipRecord = {
 };
 
 export const INTERSTELLAR_SHIPS: readonly FictionShipRecord[] = [WORMHOLE, ENDURANCE, RANGER, LANDER];
+
+// --- Gargantua and its worlds ------------------------------------------------------------------
+
+/**
+ * Thorne's book on the film's science, the chapter on Gargantua, read as space.com's excerpt
+ * prints it: unverified until read in print.
+ */
+const THORNE_BOOK: CanonSource = {
+  short: 'Thorne, The Science of Interstellar, 2014',
+  full: 'Kip S. Thorne, The Science of Interstellar (W. W. Norton, 2014), ch. 6, as space.com’s excerpt prints it',
+  unverified: true,
+};
+/** The paper on how the film's black hole was drawn, read as its summaries give it. */
+const CQG_2015: CanonSource = {
+  short: 'James et al. 2015, Class. Quantum Grav.',
+  full:
+    'O. James, E. von Tunzelmann, P. Franklin & K. S. Thorne, “Gravitational lensing by spinning black holes in ' +
+    'astrophysics, and in the movie Interstellar”, Class. Quantum Grav. 32, 065001 (2015), as its summaries give it',
+  unverified: true,
+};
+
+/**
+ * The catalogue's record of the galaxy Gargantua is put at the centre of (Laniakea galaxies.bin,
+ * copied): the film names no galaxy, only that the wormhole leads to another. Thorne likens
+ * Gargantua's 100 million Suns to the black hole at the centre of Andromeda, so a real spiral of
+ * Andromeda's type and size, its distance measured, picked by a seed -- as Star Wars' galaxy is.
+ */
+export const INTERSTELLAR_GALAXY = {
+  pgc: 54637,
+  name: 'ESO 328-41',
+  /** Scene frame (heliocentric, ecliptic J2000), parsecs, at its comoving distance; the record's float32 values. */
+  positionPc: { x: -32_407_264, y: -50_759_580, z: -21_353_186 },
+  /** Of the major axis, degrees east of north (HyperLEDA). */
+  positionAngleDeg: 1.16,
+  /** 0 face-on (HyperLEDA): edge-on. */
+  inclinationDeg: 90,
+  /** De Vaucouleurs type: Sb, Andromeda's. */
+  tType: 3.1,
+  /** D25, light years: from its half-light radius, as Star Wars' galaxy's. */
+  diameterLy: 166_666,
+  /** Its own Cosmicflows-4 distance: Tully-Fisher. */
+  distanceMethod: 'Tully-Fisher (Cosmicflows-4)',
+  redshift: 0.01608,
+} as const;
+
+/** The pick's rule, for the test and the About: an Sab to Sbc spiral of Andromeda's D25, 152,000 light years. */
+export const INTERSTELLAR_GALAXY_RULE = {
+  seedId: 'interstellar-galaxy',
+  tMin: 2,
+  tMax: 4,
+  diameterLy: 152_000,
+  tolerance: 0.1,
+  halfLightPerR25: 0.493,
+  candidates: 206,
+} as const;
+
+/** Gargantua's mass, Suns (Thorne), and its horizon as drawn: a non-spinning hole's, km. */
+const GARGANTUA_MASS_SUN = 1e8;
+export const GARGANTUA_RS_KM = (2 * 1.32712440018e11 * GARGANTUA_MASS_SUN) / 299_792.458 ** 2;
+const AU = 149_597_870.7;
+
+/**
+ * Its disc, horizons: from a little outside the innermost stable orbit of a hole that does not spin
+ * (3), leaving Miller's world in the clear just inside it, out to as wide as the film shows it.
+ */
+const DISC_INNER_RS = 3.6;
+const DISC_OUTER_RS = 12;
+
+const GARGANTUA: FictionStarRecord = {
+  id: 'gargantua',
+  name: 'Gargantua',
+  aliases: ['Gargantua black hole', 'Interstellar black hole'],
+  work: INTERSTELLAR,
+  kind: 'star',
+  anchorLine: 'A black hole in another galaxy, at the centre of the real ESO 328-41: invented',
+  position: 'invented',
+  galaxyCentre: {
+    name: INTERSTELLAR_GALAXY.name,
+    pgc: INTERSTELLAR_GALAXY.pgc,
+    positionPc: INTERSTELLAR_GALAXY.positionPc,
+    why:
+      'The film names no galaxy. Thorne likens Gargantua to the black hole at the centre of Andromeda, so at the centre of a ' +
+      'real spiral of Andromeda’s type and size, 152,000 light years across give or take a tenth, its distance measured ' +
+      '(Tully–Fisher), picked from the catalogue by a seed: 208 million light years away.',
+  },
+  temperatureK: { value: 4_500, source: CQG_2015, basis: 'its disc’s' },
+  radiusSun: invented(
+    Math.round(GARGANTUA_RS_KM / 695_700),
+    'Drawn as a black hole that does not spin: its Schwarzschild radius, 295 million km for 100 million Suns. Thorne’s ' +
+      'Gargantua spins almost as fast as a hole can, which halves its horizon, to his billion kilometres round.',
+  ),
+  massSun: { value: GARGANTUA_MASS_SUN, source: THORNE_BOOK },
+  blackHole: {
+    discInnerRs: invented(
+      DISC_INNER_RS,
+      'Canon silent: a little outside the innermost stable orbit of a hole that does not spin, three horizons out, so Miller’s world, just inside its edge, sees it edge-on across its sky as the film shows it, not as a floor under it.',
+    ),
+    discOuterRs: invented(DISC_OUTER_RS, 'Canon silent: about as wide as the film’s images show it against its shadow.'),
+    planeOf: 'miller',
+  },
+  facts: [
+    { label: 'Horizon', value: { value: 'about a billion km round', source: THORNE_BOOK } },
+    { label: 'Spin', value: { value: 'within one part in 100 trillion of the most a hole can have', source: THORNE_BOOK } },
+    { label: 'Spin in the film’s images', value: { value: '0.6 of the most', source: CQG_2015 } },
+    { label: 'Disc', value: { value: 'thin, “anemic”, about the Sun’s surface temperature', source: CQG_2015 } },
+    {
+      label: 'Doppler shift',
+      value: { value: 'left out, Nolan’s choice: the disc’s near side would be far brighter and bluer', source: CQG_2015 },
+    },
+    {
+      label: 'Drawn',
+      value: invented(
+        'not spinning, its light bent as general relativity bends it, without Doppler shift, as in the film',
+        'A hole that does not spin is what this app’s lensing knows; the disc and the shadow are traced ray by ray through its curved space.',
+      ),
+    },
+  ],
+  realityCheck:
+    'Black holes of 100 million Suns are real, at the centres of galaxies — Andromeda’s has some 140 million. The film’s images are among the most exact ever made of one; the first real image, of M87*, came in 2019.',
+};
+
+/** The plane of Gargantua's disc and worlds: its galaxy's own, as the catalogue gives it. */
+const GARGANTUA_PLANE = {
+  inclinationDeg: invented(INTERSTELLAR_GALAXY.inclinationDeg, 'Canon silent: in its galaxy’s plane, as the catalogue gives it — edge-on from here.'),
+  nodeDeg: invented(INTERSTELLAR_GALAXY.positionAngleDeg, 'Canon silent: in its galaxy’s plane, as the catalogue gives it.'),
+} as const;
+
+/**
+ * The disc's light, Suns: 4,500 K over both faces from 3.6 to 12 horizons, 295 million km each --
+ * 4.4 million of them. Where it gives Earth's sunlight, sqrt(4.36 million) = 2,090 AU, is Edmunds'
+ * world; Mann's, frozen, three times farther, with a ninth of it.
+ */
+const EDMUNDS_AU = 2_090;
+const MANN_AU = 6_270;
+
+const MILLER: FictionRecord = {
+  id: 'miller',
+  name: 'Miller’s planet',
+  aliases: ['Miller', 'Miller planet', 'Millers planet'],
+  work: INTERSTELLAR,
+  kind: 'planet',
+  anchor: { kind: 'fictionStar', id: 'gargantua' },
+  anchorLine: 'Orbits Gargantua, nearest of its three worlds, at the centre of the real galaxy ESO 328-41',
+  position: 'canon',
+  look: { kind: 'world', palette: 'ocean', seed: 6113, clouds: 0.35 },
+  radiusKm: invented(6_371, 'Canon silent: Earth’s.'),
+  massEarth: invented(
+    1,
+    'Canon silent as we read it: the 130 % of Earth’s gravity fan sites give, we did not find in the film’s own words.',
+  ),
+  orbit: {
+    semiMajorAxisKm: invented(
+      3.1 * GARGANTUA_RS_KM,
+      'Close in, as the film puts it: 3.1 horizons out, just outside the innermost stable orbit of the hole as drawn and just inside its disc; its year 13 hours. Thorne’s orbit, about his near-maximally spinning hole, hugs the horizon far closer than any orbit about this one can.',
+    ),
+    eccentricity: invented(0, 'Canon silent: circular, as a world so close would be.'),
+    ...GARGANTUA_PLANE,
+  },
+  facts: [
+    { label: 'Time', value: { value: 'one hour there is seven years on Earth', source: FILM } },
+    { label: 'Ocean', value: { value: 'shallow, knee-deep, over all of it', source: FILM } },
+    { label: 'Waves', value: { value: 'as tall as mountains, raised by Gargantua’s tides', source: FILM } },
+    { label: 'Its scout', value: { value: 'Laura Miller, of the Lazarus missions', source: FILM } },
+    { label: 'Day', value: { silent: true } },
+  ],
+  realityCheck:
+    'About a hole that does not spin, as drawn here, no stable orbit slows time by more than 1.41 times: this one by 1.39. The film’s 61,000 needs Gargantua spinning within one part in 100 trillion of the most a hole can (Thorne).',
+};
+
+const MANN: FictionRecord = {
+  id: 'mann',
+  name: 'Mann’s planet',
+  aliases: ['Mann', 'Mann planet', 'Manns planet'],
+  work: INTERSTELLAR,
+  kind: 'planet',
+  anchor: { kind: 'fictionStar', id: 'gargantua' },
+  anchorLine: 'Orbits Gargantua, at the centre of the real galaxy ESO 328-41',
+  position: 'canon',
+  look: { kind: 'world', palette: 'icy', seed: 2014, tint: [0.78, 0.84, 0.9] },
+  radiusKm: invented(6_371, 'Canon silent: Earth’s.'),
+  massEarth: invented(1, 'Canon silent: Earth’s, at Earth’s size.'),
+  orbit: {
+    semiMajorAxisKm: invented(
+      MANN_AU * AU,
+      'Canon silent: 6,270 AU, where the disc’s light is a ninth of Earth’s sunlight — a world of ice, as the film shows it. Its year is 50 of ours.',
+    ),
+    eccentricity: invented(0.05, 'Canon silent.'),
+    ...GARGANTUA_PLANE,
+    meanAnomalyDeg: invented(140, 'Canon silent.'),
+  },
+  facts: [
+    { label: 'Surface', value: { value: 'ice, under frozen clouds', source: FILM } },
+    { label: 'Its scout', value: { value: 'Dr. Mann, who lied of it to be rescued', source: FILM } },
+  ],
+  realityCheck:
+    'No planet is known about a black hole; the only planets found about dead stars go round pulsars. One this far from a hole’s disc would be lit and frozen much as the film shows.',
+};
+
+const EDMUNDS: FictionRecord = {
+  id: 'edmunds',
+  name: 'Edmunds’ planet',
+  aliases: ['Edmunds', 'Edmunds planet', 'Edmund’s planet'],
+  work: INTERSTELLAR,
+  kind: 'planet',
+  anchor: { kind: 'fictionStar', id: 'gargantua' },
+  anchorLine: 'Orbits Gargantua, farthest of its three worlds, at the centre of the real galaxy ESO 328-41',
+  position: 'canon',
+  look: { kind: 'world', palette: 'desert', seed: 2067, tint: [0.62, 0.5, 0.4], clouds: 0.15 },
+  radiusKm: invented(6_371, 'Canon silent: Earth’s.'),
+  massEarth: invented(1, 'Canon silent: Earth’s, at Earth’s size.'),
+  orbit: {
+    semiMajorAxisKm: invented(
+      EDMUNDS_AU * AU,
+      'Canon silent: 2,090 AU, where the disc’s light, 4.4 million Suns’, is Earth’s sunlight — the world the film ends on is one people can breathe on. Its year is 9.6 of ours.',
+    ),
+    eccentricity: invented(0.02, 'Canon silent.'),
+    ...GARGANTUA_PLANE,
+    meanAnomalyDeg: invented(250, 'Canon silent.'),
+  },
+  facts: [
+    { label: 'Surface', value: { value: 'rock and sand, its air breathable', source: FILM } },
+    { label: 'Its scout', value: { value: 'Wolf Edmunds, who did not live to see it', source: FILM } },
+    { label: 'Ends', value: { value: 'Brand’s camp, the first of the colony', source: FILM } },
+  ],
+  realityCheck:
+    'A world can be kept warm by a black hole’s disc; one this far out would go round at 2 % of the speed of light. But the discs about real holes this big are mostly far hotter, shining in ultraviolet and X-rays; the film’s is as cool as the Sun’s surface.',
+};
+
+export const INTERSTELLAR_STARS: readonly FictionStarRecord[] = [GARGANTUA];
+export const INTERSTELLAR_WORLDS: readonly FictionRecord[] = [MILLER, MANN, EDMUNDS];

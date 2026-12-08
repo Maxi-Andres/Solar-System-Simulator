@@ -104,15 +104,20 @@ describe('Star Wars’ galaxy, picked from the catalogue', () => {
 });
 
 describe('Star Wars’ bodies', () => {
-  it('are all of a galaxy not ours, and nothing else is', () => {
+  it('are all of a galaxy not ours, and nothing else is but Gargantua’s', () => {
     const ids = [
-      ...FICTION_STARS.map((star) => star.id),
+      ...FICTION_STARS.filter((star) => star.work.title === 'Star Wars').map((star) => star.id),
       ...STAR_WARS_WORLDS.map((world) => world.id),
       ...STAR_WARS_STATIONS.map((station) => station.id),
     ];
     for (const id of ids) expect(inFictionGalaxy(fictionBodyId(id)), id).toBe(true);
+    // Gargantua's system is in a galaxy not ours too, its own (interstellar.ts).
+    const gargantuas = new Set(['gargantua', 'miller', 'mann', 'edmunds']);
     for (const record of FICTION.filter((r) => r.work.title !== 'Star Wars')) {
-      expect(inFictionGalaxy(fictionBodyId(record.id)), record.id).toBe(false);
+      expect(inFictionGalaxy(fictionBodyId(record.id)), record.id).toBe(gargantuas.has(record.id));
+    }
+    for (const star of FICTION_STARS.filter((s) => s.work.title !== 'Star Wars')) {
+      expect(inFictionGalaxy(fictionBodyId(star.id)), star.id).toBe(gargantuas.has(star.id));
     }
     for (const ship of FICTION_SHIPS.filter((s) => s.work.title !== 'Star Wars')) {
       expect(inFictionGalaxy(fictionBodyId(ship.id)), ship.id).toBe(false);

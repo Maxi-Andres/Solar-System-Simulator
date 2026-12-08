@@ -222,3 +222,25 @@ export const INDUSTRIAL_AIR: Haze = {
   scaleHeight: (2 * 8.5) / 6371,
   absorption: [0.02, 0.05, 0.12],
 };
+
+/**
+ * A world of shallow sea and nothing else (Miller's planet, from *Interstellar*): water knee-deep
+ * over all of it, the film's grey-green under a pale sky -- so no land, the sea set above every
+ * height, the "deep" water the colour of a shallow shelf over pale ground, and thin weather. Our
+ * own, nothing traced, no film's artwork.
+ */
+export const OCEAN: SurfaceLook = seaWorld({
+  seaLevel: 1.2,
+  forest: [0.03, 0.06, 0.03],
+  fields: [0.085, 0.1, 0.05],
+  coast: [0.07, 0.09, 0.06],
+  tundra: [0.095, 0.085, 0.065],
+  rockLow: [0.09, 0.075, 0.06],
+  rockHigh: [0.14, 0.135, 0.13],
+  deep: [0.05, 0.07, 0.075],
+  polarSea: [0.06, 0.075, 0.08],
+  shelf: [0.07, 0.09, 0.09],
+  ice: [0.62, 0.66, 0.7],
+  iceLatitude: 0.985,
+  fallback: [0.06, 0.08, 0.085],
+});

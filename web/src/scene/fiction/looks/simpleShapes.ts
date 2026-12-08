@@ -7,7 +7,7 @@ import { lightMaterials, stationMaterial } from './texturedShip.ts';
 
 /**
  * The fictional things drawn as plain shapes, our own, from what their works describe (no studio's
- * model): 2001's monoliths, Rama, Interstellar's wormhole. Each a unit in size along the scene's
+ * model): 2001's monoliths, Rama, Interstellar's wormhole, Halo's ring. Each a unit in size along the scene's
  * conventions -- its size the record's lengthM, what leads along +z, its up along +y.
  */
 
@@ -238,6 +238,211 @@ export function createWormhole(): FictionObject {
     dispose() {
       geometry.dispose();
       material.dispose();
+    },
+  };
+}
+
+// --- Halo's ring ---------------------------------------------------------------------------------
+
+/** A colour texture from a function of its texel, in memory, as madeTexture's grey one. */
+function madeColourTexture(
+  width: number,
+  height: number,
+  texel: (x: number, y: number, out: Uint8Array, i: number) => void,
+): THREE.DataTexture {
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      const i = 4 * (y * width + x);
+      texel(x, y, data, i);
+      data[i + 3] = 255;
+    }
+  }
+  const texture = new THREE.DataTexture(data, width, height);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 8;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/** A hash of a lattice point, 0..1: the noise's random values, the same every time. */
+function lattice(x: number, y: number, z: number): number {
+  let h = (x * 374_761_393 + y * 668_265_263 + z * 2_147_483_647) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1_274_126_177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4_294_967_295;
+}
+
+/** Smooth value noise in three dimensions, 0..1. */
+function valueNoise(x: number, y: number, z: number): number {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const zi = Math.floor(z);
+  const fade = (t: number): number => t * t * (3 - 2 * t);
+  const u = fade(x - xi);
+  const v = fade(y - yi);
+  const w = fade(z - zi);
+  const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+  const corner = (dx: number, dy: number, dz: number): number => lattice(xi + dx, yi + dy, zi + dz);
+  return mix(
+    mix(mix(corner(0, 0, 0), corner(1, 0, 0), u), mix(corner(0, 1, 0), corner(1, 1, 0), u), v),
+    mix(mix(corner(0, 0, 1), corner(1, 0, 1), u), mix(corner(0, 1, 1), corner(1, 1, 1), u), v),
+    w,
+  );
+}
+
+/** Octaves of it, 0..1. */
+function fbm(x: number, y: number, z: number, octaves: number): number {
+  let sum = 0;
+  let amplitude = 0.5;
+  let total = 0;
+  let f = 1;
+  for (let k = 0; k < octaves; k += 1) {
+    sum += amplitude * valueNoise(x * f, y * f, z * f);
+    total += amplitude;
+    amplitude *= 0.5;
+    f *= 2.03;
+  }
+  return sum / total;
+}
+
+/**
+ * The ring's inner face, as the game shows it: grassland and forest, grey cliffs, snow on the
+ * heights, lakes and narrow seas, thin cloud -- our own, procedural. Around (u) its circumference,
+ * seamless, as the noise is sampled on a circle; across (v) its width, the ground rising to the
+ * walls at each edge. The ring is a hundred times longer around than it is wide, the texture
+ * twenty-six: laid four times around it, its features keep their shape.
+ */
+function ringLandTexture(): THREE.DataTexture {
+  const width = 4096;
+  const height = 160;
+  // The circle the noise is sampled on, as long around as the texture is in widths.
+  const around = width / height;
+  return madeColourTexture(width, height, (x, y, out, i) => {
+    const angle = (2 * Math.PI * x) / width;
+    const cx = (Math.cos(angle) * around) / (2 * Math.PI);
+    const cy = (Math.sin(angle) * around) / (2 * Math.PI);
+    const across = y / (height - 1);
+    const s = 7;
+    const ground = fbm(cx * s + 11, cy * s + 3, across * s * 1.2, 6);
+    const moisture = fbm(cx * s * 0.6 + 40, cy * s * 0.6 + 17, across * s * 0.8 + 5, 4);
+    // The ground rises toward each wall.
+    const edge = Math.abs(across - 0.5) * 2;
+    const rise = ground + (0.35 * Math.max(0, edge - 0.7)) / 0.3;
+    let r: number;
+    let g: number;
+    let b: number;
+    if (rise < 0.43) {
+      // Water: deep blue to greener shallows.
+      const depth = Math.min(1, (0.43 - rise) / 0.12);
+      r = 40 - 22 * depth;
+      g = 92 - 40 * depth;
+      b = 118 - 20 * depth;
+    } else if (rise < 0.66) {
+      // Grass and forest, by moisture.
+      const forest = Math.min(1, Math.max(0, (moisture - 0.45) / 0.15));
+      r = 92 - 44 * forest;
+      g = 118 - 34 * forest;
+      b = 58 - 20 * forest;
+    } else if (rise < 0.76) {
+      // Grey cliffs and rock.
+      const t = (rise - 0.66) / 0.1;
+      r = 104 + 18 * t;
+      g = 104 + 16 * t;
+      b = 98 + 18 * t;
+    } else {
+      // Snow on the heights.
+      r = 222;
+      g = 226;
+      b = 232;
+    }
+    // Thin cloud over all of it.
+    const cloud = Math.min(0.8, Math.max(0, fbm(cx * 12 + 70, cy * 12 + 31, across * 10 + 9, 5) - 0.56) * 3.2);
+    out[i] = Math.round(r + (235 - r) * cloud);
+    out[i + 1] = Math.round(g + (238 - g) * cloud);
+    out[i + 2] = Math.round(b + (242 - b) * cloud);
+  });
+}
+
+/** The ring's outer hull: dull metal in panels, seams, and a darker band along each edge. */
+function ringHullTexture(): THREE.DataTexture {
+  const tones = new Uint8Array(512 * 8);
+  let seed = 97;
+  for (let k = 0; k < tones.length; k += 1) {
+    seed = (seed * 16807) % 2147483647;
+    tones[k] = 118 + Math.floor((seed / 2147483647) * 26);
+  }
+  const texture = madeTexture(4096, 64, (x, y) => {
+    if (y < 6 || y > 57) return 70;
+    const seam = x % 8 === 0 || y % 8 === 0;
+    return seam ? 96 : tones[Math.floor(y / 8) * 512 + Math.floor(x / 8)]!;
+  });
+  texture.wrapS = THREE.RepeatWrapping;
+  return texture;
+}
+
+/**
+ * Halo's ring: a band `widthOverDiameter` wide for its diameter of one, its axis along +y -- the
+ * scene's up, its orbit's pole -- so its star lies in its plane and lights its inner face, which
+ * has day and night as it turns. Land on that face; metal outside;
+ * walls along both edges, a twelfth of its width high -- the game's are sheer and tall, and it gives
+ * no number.
+ */
+export function createHaloRing(widthOverDiameter: number): FictionObject {
+  const radius = 0.5;
+  const width = widthOverDiameter;
+  const wall = width / 12;
+  const segments = 1024;
+  const repeat = 4;
+  const land = new THREE.CylinderGeometry(radius * 0.9995, radius * 0.9995, width, segments, 1, true);
+  const hull = new THREE.CylinderGeometry(radius, radius, width, segments, 1, true);
+  const wallGeometry = new THREE.RingGeometry(radius - wall, radius, segments, 1);
+  wallGeometry.rotateX(Math.PI / 2);
+  const landMap = ringLandTexture();
+  landMap.repeat.set(repeat, 1);
+  const hullMap = ringHullTexture();
+  hullMap.repeat.set(repeat * 2, 1);
+  // Both faces of each, the nearer drawn: the land, just inside the hull, from within; the hull from
+  // without. A face seen from behind takes its normal reversed (stationMaterial), so each is lit on
+  // the side it is seen from, whichever way its triangles wind.
+  const landMaterial = stationMaterial(
+    new THREE.MeshStandardMaterial({ map: landMap, roughness: 0.95, metalness: 0, side: THREE.DoubleSide }),
+    0,
+    0,
+  );
+  const hullMaterial = stationMaterial(
+    new THREE.MeshStandardMaterial({ map: hullMap, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide }),
+    0,
+    0,
+  );
+  const wallMaterial = stationMaterial(
+    new THREE.MeshStandardMaterial({ color: 0x8a8c90, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide }),
+    0,
+    0,
+  );
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(land, landMaterial), new THREE.Mesh(hull, hullMaterial));
+  for (const side of [1, -1]) {
+    const edge = new THREE.Mesh(wallGeometry, wallMaterial);
+    edge.position.y = (side * width) / 2;
+    group.add(edge);
+  }
+  const materials = [landMaterial, hullMaterial, wallMaterial];
+  return {
+    object: group,
+    update(light: THREE.Vector3, camera: THREE.Camera, shine?: Planetshine, lighting = LIGHTING.natural) {
+      lightMaterials(materials, light, camera, shine, lighting);
+    },
+    dispose() {
+      land.dispose();
+      hull.dispose();
+      wallGeometry.dispose();
+      landMap.dispose();
+      hullMap.dispose();
+      for (const material of materials) material.dispose();
     },
   };
 }

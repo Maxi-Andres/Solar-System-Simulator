@@ -86,7 +86,10 @@ export const fictionSection: AboutSection = {
           and its label says <Strong>POSITION INVENTED</Strong>. Star Wars names no galaxy, so its galaxy is a real
           one picked by a rule and a seed — ESO 107-11, an Sc spiral 480 million light years away, as wide as the
           canon’s 120,000 light years — and its systems sit at their squares of the canon’s own galaxy map laid
-          on it: Yavin at P-6, Endor at H-16.
+          on it: Yavin at P-6, Endor at H-16. Halo puts Soell only near ε Eridani, so it is held 20 light
+          years from the real star, in a direction seeded from its name. Interstellar names no galaxy for
+          Gargantua; Thorne likens it to Andromeda’s central black hole, so it sits at the centre of a real
+          spiral of Andromeda’s type and size picked the same way — ESO 328-41, 208 million light years away.
         </Item>
       </Items>
       <Prose>
@@ -99,8 +102,13 @@ export const fictionSection: AboutSection = {
         (Kelvin)” (Sketchfab, CC BY 4.0); Interstellar’s Endurance, devPilot’s “Interstellar | Endurance [High
         Fidelity]”, its Ranger, ReiSakisaka’s “Interstellar Ranger”, and its Lander, Crusty Bread’s “Lander
         exterior model from Interstellar”; and 2001’s Discovery, uperesito’s “Discovery 1” (all Sketchfab, CC BY
-        4.0) — these re-encoded and compressed, nothing removed. Each is lit by its own star, as the real planets
-        of other stars are.
+        4.0) — these re-encoded and compressed, nothing removed. Halo’s ring, like the monoliths, Rama and the
+        wormhole, is a shape of this app’s own. Each is lit by its own star, as the real planets of other stars are.
+        Gargantua’s disc is drawn as the film’s own images were made: per pixel, the light is traced back through
+        the black hole’s curved space — here a hole without spin — and picks up the disc each time it crosses it,
+        so the disc’s far side shows bent over and under the shadow, and its worlds are lit from the hole. The paths of
+        light are worked out once, for every impact parameter, so each pixel is a few lookups rather than a march. Its gas
+        goes round at each radius’s own Kepler speed, sped up 1,500 times so it can be seen turning, as in the film.
       </Prose>
 
       <Sub section="fiction" id="works">

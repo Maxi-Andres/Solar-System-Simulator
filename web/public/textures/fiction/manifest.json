@@ -41,6 +41,16 @@
         }
       ]
     },
+    "basis": {
+      "id": "basis",
+      "key": "1d0035d7d6c5fd0b",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
     "caladan": {
       "id": "caladan",
       "key": "6af7304e4aaa50ca",
@@ -61,6 +71,26 @@
       "layers": [
         {
           "alpha": "none"
+        }
+      ]
+    },
+    "csodaszarvas": {
+      "id": "csodaszarvas",
+      "key": "3c568334c668c138",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        }
+      ]
+    },
+    "edmunds": {
+      "id": "edmunds",
+      "key": "4618b5b28112617e",
+      "faceSize": 512,
+      "layers": [
+        {
+          "alpha": "word"
         }
       ]
     },
@@ -127,6 +157,29 @@
       "layers": [
         {
           "alpha": "word"
+        }
+      ]
+    },
+    "mann": {
+      "id": "mann",
+      "key": "5edb74dbe758166f",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "miller": {
+      "id": "miller",
+      "key": "d8971b4acf65d5fe",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "none"
+        },
+        {
+          "alpha": "none"
         }
       ]
     },
@@ -303,10 +356,43 @@
         }
       ]
     },
+    "reach": {
+      "id": "reach",
+      "key": "fb86c1ef2843ac83",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        },
+        {
+          "alpha": "none"
+        }
+      ]
+    },
+    "threshold": {
+      "id": "threshold",
+      "key": "8dc79e122b64c32e",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "trisolaris": {
       "id": "trisolaris",
       "key": "4667ab27e5b745b3",
       "faceSize": 512,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "turul": {
+      "id": "turul",
+      "key": "9ae0c18664ee3d7a",
+      "faceSize": 256,
       "layers": [
         {
           "alpha": "word"

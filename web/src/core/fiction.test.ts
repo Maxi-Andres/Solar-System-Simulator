@@ -11,6 +11,7 @@ import {
   fictionTag,
   fictionWorldLook,
   idSeed,
+  inFictionGalaxy,
   inventedOrbit,
   isFictionBody,
   PENDING_RESEARCH,
@@ -351,7 +352,8 @@ describe('search', () => {
     expect(searchFiction('petrova').map((entry) => entry.id).sort()).toEqual(['petrova-sun', 'petrova-tau-ceti']);
     // Adrian, Erid, the two ships and the two lines.
     expect(searchFiction('weir').length).toBe(6);
-    expect(searchFiction('erid').map((entry) => entry.id)).toEqual(['erid']);
+    // Erid first; Reach, Epsilon Eridani II, after it.
+    expect(searchFiction('erid').map((entry) => entry.id)).toEqual(['erid', 'reach']);
     expect(searchFiction('vulcan').map((entry) => entry.id)).toEqual(['vulcan']);
     expect(searchFiction('blip-a').map((entry) => entry.id)).toEqual(['blip-a']);
     // The original series' Vulcan and the 2009 film's Enterprise.
@@ -367,8 +369,43 @@ describe('search', () => {
     expect(searchFiction('31/439').map((entry) => entry.id)).toEqual(['rama']);
     expect(searchFiction('clarke').map((entry) => entry.id).sort()).toEqual(['big-brother', 'discovery', 'rama', 'tma-1']);
     expect(searchFiction('arrakis')[0]!.id).toBe('arrakis');
+    // Halo's: the ring by its other name, and every Halo thing by its maker.
+    expect(searchFiction('alpha halo').map((entry) => entry.id)).toEqual(['installation-04']);
+    expect(searchFiction('bungie').map((entry) => entry.id).sort()).toEqual(
+      ['basis', 'csodaszarvas', 'installation-04', 'reach', 'soell', 'threshold', 'turul'],
+    );
     expect(searchFiction('mercury')).toEqual([]);
     expect(searchFiction('  ')).toEqual([]);
+  });
+});
+
+describe('Halo', () => {
+  it('hangs the ring at the L1 point of Threshold and Basis, and Threshold from Soell, near the real ε Eridani', () => {
+    const ring = fictionEntry('installation-04');
+    expect(ring?.kind === 'ship' && ring.placement).toEqual({
+      kind: 'lagrange',
+      planet: fictionBodyId('threshold'),
+      moon: fictionBodyId('basis'),
+      point: 1,
+    });
+    const soell = fictionEntry('soell');
+    expect(soell?.kind === 'star' && soell.near?.designation).toBe('HIP 16537');
+    expect(soell?.kind === 'star' && soell.mapSquare).toBeUndefined();
+    // In our galaxy, not Star Wars': no fold of another galaxy takes it or its worlds.
+    expect(inFictionGalaxy(fictionBodyId('soell'))).toBe(false);
+    expect(inFictionGalaxy(fictionBodyId('threshold'))).toBe(false);
+    expect(inFictionGalaxy(fictionBodyId('installation-04'))).toBe(false);
+    expect(inFictionGalaxy(fictionBodyId('yavin-star'))).toBe(true);
+  });
+
+  it('puts Reach second from the real ε Eridani, at the distance its 390-day year gives', () => {
+    const reach = fictionRecord('reach')!;
+    expect(reach.anchor).toEqual({ kind: 'star', designation: 'HIP 16537' });
+    expect(valueOf(reach.orbit.periodDays!)).toBe(390);
+    expect(valueOf(reach.orbit.semiMajorAxisKm)! / 149_597_870.7).toBeCloseTo(0.978, 3);
+    // Bungie's 1.08 g on its 15,273 km.
+    expect(valueOf(reach.massEarth)!).toBeCloseTo(1.552, 2);
+    expect(fictionRecord('csodaszarvas')!.anchor).toEqual({ kind: 'fiction', id: 'reach' });
   });
 });
 
@@ -411,9 +448,10 @@ describe('invented positions', () => {
   it('is said on the tag of a thing placed so, and not on one the canon places', () => {
     expect(fictionTag(record('canon'))).toBe('FICTION');
     expect(fictionTag(record('invented'))).toBe('FICTION · POSITION INVENTED');
-    // Only Star Wars', whose galaxy the canon never places: every one of them.
+    // Only Star Wars', whose galaxy the canon never places, and Halo's Soell, which it places only
+    // near ε Eridani: every one of them.
     const invented = FICTION.filter((r) => r.position === 'invented');
-    expect(invented.map((r) => r.id).sort()).toEqual(['endor', 'forest-moon-of-endor', 'yavin-4', 'yavin-prime']);
-    expect(invented.every((r) => r.work.title === 'Star Wars')).toBe(true);
+    expect(invented.map((r) => r.id).sort()).toEqual(['basis', 'endor', 'forest-moon-of-endor', 'threshold', 'yavin-4', 'yavin-prime']);
+    expect(invented.every((r) => r.work.title === 'Star Wars' || r.work.title === 'Halo: Combat Evolved')).toBe(true);
   });
 });

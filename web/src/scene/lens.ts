@@ -72,9 +72,15 @@ export const LENS_UNIFORMS = {
  * Whether the lens is on this frame: for the second pass's objects, which wait for it. And
  * the bodies the lens draws in their place this frame (BlackHoleLens.tsx): the star about
  * the hole, seen through it, and the hole itself where that star stands in front of it --
- * SolarSystem.tsx leaves their own meshes undrawn.
+ * SolarSystem.tsx leaves their own meshes undrawn. And the fiction's black holes the lens bends the
+ * sky about besides the real ones, while the Fiction layer draws them (fiction/AccretionDisc.tsx):
+ * named here, so the lens need not load the fiction's data to know them.
  */
-export const lensState: { on: boolean; drawnByLens: Set<string> } = { on: false, drawnByLens: new Set() };
+export const lensState: { on: boolean; drawnByLens: Set<string>; extraHoles: Set<string> } = {
+  on: false,
+  drawnByLens: new Set(),
+  extraHoles: new Set(),
+};
 
 /** A star material's lens uniforms: the shared ones, and which image this pass draws. */
 export function lensUniforms(image: 0 | 1): Record<string, THREE.IUniform> {

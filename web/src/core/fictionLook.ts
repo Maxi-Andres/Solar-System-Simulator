@@ -27,6 +27,8 @@ export type WorldPalette =
   | 'temperate'
   /** Land and grey seas under a brown haze, little green (Giedi Prime). */
   | 'industrial'
+  /** Shallow sea over all of it, no land, under thin cloud (Miller's planet). */
+  | 'ocean'
   /** Crystalline, glinting (Krypton). */
   | 'crystal'
   /** Airless rock, cratered, grey to ochre: a small moon (Polyphemus' other moons). */
@@ -55,6 +57,11 @@ export type FictionLook =
   | { readonly kind: 'cylinder'; readonly lengthOverDiameter: number }
   /** A sphere that shows the sky behind it bent, as a wormhole's mouth would. Radius 1. */
   | { readonly kind: 'wormhole' }
+  /**
+   * A ring world, Halo's: a band, land on its inner face, walls along its edges, a hull outside,
+   * its width over its diameter as given. Diameter 1, its axis along +y, the up it is posed with.
+   */
+  | { readonly kind: 'ring'; readonly widthOverDiameter: number }
   /**
    * A ship, our own design from what its canon describes. Length 1 along local +z (+z the bow,
    * the direction it accelerates), centred on its centre of mass.

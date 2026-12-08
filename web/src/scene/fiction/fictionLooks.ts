@@ -7,11 +7,11 @@ import { AMMONIA_HAZE, AMMONIA_HAZE_AIR } from './looks/ammoniaHaze.ts';
 import { ARID, ARID_AIR } from './looks/arid.ts';
 import { createBlipA } from './looks/blipA.ts';
 import { createTexturedShip } from './looks/texturedShip.ts';
-import { createMonolith, createRama, createWormhole } from './looks/simpleShapes.ts';
+import { createHaloRing, createMonolith, createRama, createWormhole } from './looks/simpleShapes.ts';
 import { DENSE_HAZE, DENSE_HAZE_AIR } from './looks/denseHaze.ts';
 import { DESERT, DESERT_AIR } from './looks/desert.ts';
 import { SCORCHED, SCORCHED_AIR } from './looks/scorched.ts';
-import { INDUSTRIAL, INDUSTRIAL_AIR, TEMPERATE, TEMPERATE_AIR } from './looks/temperate.ts';
+import { INDUSTRIAL, INDUSTRIAL_AIR, OCEAN, TEMPERATE, TEMPERATE_AIR } from './looks/temperate.ts';
 import { createHailMary, type Planetshine, type ShipMode } from './looks/hailMary.ts';
 import { atmosphereHalo } from './looks/atmosphereShell.ts';
 import { BANDED_GIANT, BANDED_GIANT_HAZE } from './looks/bandedGiant.ts';
@@ -52,6 +52,7 @@ const PALETTE_LOOKS: Partial<Record<WorldPalette, PaletteLook>> = {
   scorched: { surface: SCORCHED, haze: SCORCHED_AIR, tintWeight: 0.5 },
   temperate: { surface: TEMPERATE, haze: TEMPERATE_AIR, tintWeight: 0.4 },
   industrial: { surface: INDUSTRIAL, haze: INDUSTRIAL_AIR, tintWeight: 0.4 },
+  ocean: { surface: OCEAN, haze: TEMPERATE_AIR, tintWeight: 0.4 },
 };
 
 /** A stand-in colour for the palettes without a look yet. */
@@ -65,6 +66,7 @@ const STUB_COLOUR: Record<WorldPalette, string> = {
   scorched: '#8a5a3a',
   temperate: '#4f7fa8',
   industrial: '#4a4842',
+  ocean: '#5a7680',
   crystal: '#b8d8e8',
   barren: '#7a756c',
   icy: '#d0d8e0',
@@ -155,7 +157,7 @@ export function createFictionWorldExtras(look: WorldLook, material: THREE.Materi
   };
 }
 
-/** A fictional object that is not a world: a monolith, Rama, a wormhole's mouth. */
+/** A fictional object that is not a world: a monolith, Rama, a wormhole's mouth, Halo's ring. */
 export function createFictionObject(look: Exclude<FictionLook, { kind: 'world' }>): FictionObject {
   if (look.kind === 'ship') {
     if (look.design !== 'hail-mary' && look.design !== 'blip-a') return createTexturedShip(look.design);
@@ -163,5 +165,6 @@ export function createFictionObject(look: Exclude<FictionLook, { kind: 'world' }
   }
   if (look.kind === 'monolith') return createMonolith();
   if (look.kind === 'cylinder') return createRama(look.lengthOverDiameter);
+  if (look.kind === 'ring') return createHaloRing(look.widthOverDiameter);
   return createWormhole();
 }

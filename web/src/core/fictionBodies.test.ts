@@ -5,8 +5,30 @@ import type { BodyDefinition } from '@sss/tools/types';
 
 import { ALPHA_CEN_A_PLANETS } from './alphaCenAPlanets.ts';
 import { EphemerisStore } from './ephemerisStore.ts';
-import { FICTION, FICTION_COLOR, FORTY_ERI_A, fictionBodyId, fictionRecord, realAnchorOf, type FictionRecord } from './fiction.ts';
-import { fictionOrbit, placeFiction, resolveAnchor, whenPlaced } from './fictionBodies.ts';
+import {
+  FICTION,
+  FICTION_COLOR,
+  FORTY_ERI_A,
+  fictionBodyId,
+  fictionEntry,
+  fictionRecord,
+  realAnchorOf,
+  type FictionRecord,
+  type FictionStarRecord,
+} from './fiction.ts';
+import {
+  blackHoleDiscPole,
+  blackHoleFraming,
+  fictionBlackHoleOf,
+  fictionOrbit,
+  fictionStarPositionKm,
+  placeFiction,
+  placeFictionStars,
+  resolveAnchor,
+  whenPlaced,
+} from './fictionBodies.ts';
+import { GARGANTUA_RS_KM, INTERSTELLAR_GALAXY } from './interstellar.ts';
+import { PC_KM } from './starWars.ts';
 import { allPlanetarySystems, exoPlanetOf, planetarySystemOf } from './planetarySystems.ts';
 import { J2000_JD } from './time.ts';
 import { length, type Vec3 } from './vec3.ts';
@@ -24,10 +46,14 @@ vi.mock('./alphaCenBodies.ts', async (original) => ({
   ...(await original<typeof import('./alphaCenBodies.ts')>()),
   alphaCenMember: (id: string) => (id === STAR_A ? 'A' : null),
 }));
-vi.mock('./planetarySystems.ts', async (original) => ({
-  ...(await original<typeof import('./planetarySystems.ts')>()),
-  towardStar: (id: string) => (id === STAR_A ? TOWARD_A : id === STAR_40 ? TOWARD_40 : null),
-}));
+vi.mock('./planetarySystems.ts', async (original) => {
+  const real = await original<typeof import('./planetarySystems.ts')>();
+  return {
+    ...real,
+    // The stand-ins' directions; the fiction's own stars register theirs as they are placed.
+    towardStar: (id: string) => (id === STAR_A ? TOWARD_A : id === STAR_40 ? TOWARD_40 : real.towardStar(id)),
+  };
+});
 vi.mock('./starBodies.ts', async (original) => ({
   ...(await original<typeof import('./starBodies.ts')>()),
   starBodyFacts: (id: string) => (id === STAR_40 ? { designations: ['HD 26965', FORTY_ERI_A] } : null),
@@ -216,3 +242,39 @@ describe('placing fiction', () => {
     }
   });
 });
+
+describe('Gargantua', () => {
+  it('is a black hole of 100 million Suns at its galaxy’s centre, its worlds about it in its disc’s plane', () => {
+    const s = store(false);
+    placeFictionStars(s);
+    const id = fictionBodyId('gargantua');
+    const hole = s.body(id);
+    expect(hole.kind).toBe('black-hole');
+    expect(hole.gmKm3S2 / 1.32712440018e11).toBeCloseTo(1e8, -2);
+    expect(hole.radiusEquatorialKm / GARGANTUA_RS_KM).toBeCloseTo(1, 4);
+    expect(fictionBlackHoleOf(id)?.id).toBe('gargantua');
+    const at = fictionStarPositionKm(fictionEntry('gargantua') as FictionStarRecord)!;
+    const g = INTERSTELLAR_GALAXY.positionPc;
+    expect(at.x / (g.x * PC_KM)).toBeCloseTo(1, 9);
+    expect(at.z / (g.z * PC_KM)).toBeCloseTo(1, 9);
+    // No disc's plane until Miller's world, whose orbit it is, is a body.
+    expect(blackHoleDiscPole(id, J2000_JD)).toBeNull();
+    placeFiction(s);
+    const miller = s.stateRelativeTo(fictionBodyId('miller'), id, J2000_JD)!;
+    expect(length(miller.position) / GARGANTUA_RS_KM).toBeCloseTo(3.1, 6);
+    const pole = blackHoleDiscPole(id, J2000_JD)!;
+    expect(length(pole)).toBeCloseTo(1, 12);
+    const along = (v: Vec3): number => (v.x * pole.x + v.y * pole.y + v.z * pole.z) / length(v);
+    expect(along(miller.position)).toBeCloseTo(0, 9);
+    // Mann's and Edmunds' in the same plane.
+    for (const world of ['mann', 'edmunds']) {
+      expect(along(s.stateRelativeTo(fictionBodyId(world), id, J2000_JD)!.position), world).toBeCloseTo(0, 9);
+    }
+    // Seen first nearly edge-on, six degrees above the disc, close: 1.8 times its outer radius out.
+    const framing = blackHoleFraming(id)!;
+    expect(framing.km / GARGANTUA_RS_KM).toBeCloseTo(21.6, 6);
+    const [x, y, z] = framing.view.direction;
+    expect((Math.asin(x * pole.x + y * pole.y + z * pole.z) * 180) / Math.PI).toBeCloseTo(6, 2);
+  });
+});
+

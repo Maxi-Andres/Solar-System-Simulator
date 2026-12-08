@@ -49,7 +49,7 @@ import { ensureLandingSites, landingSiteFraming } from './core/landingSites.ts';
 import { stationFraming } from './core/hailMary.ts';
 import { placedFraming } from './core/fictionPlacement.ts';
 import { FICTION_COLOR, FICTION_LAYER, fictionEntryOfBody, fictionTag, overlayOf } from './core/fiction.ts';
-import { ensureFictionStars } from './core/fictionBodies.ts';
+import { blackHoleFraming, ensureFictionStars } from './core/fictionBodies.ts';
 import { ensurePulsarBody, pulsarFramingKm } from './core/pulsars.ts';
 import { ensureSirius } from './core/siriusBodies.ts';
 import { clusterFramingKm, ensureClusterBody } from './core/globularClusters.ts';
@@ -133,7 +133,7 @@ setFocusFraming((id) => {
     return site;
   }
   // A Death Star from its lit side, its star behind the camera (core/hailMary.ts Station).
-  const station = stationFraming(id) ?? placedFraming(id);
+  const station = stationFraming(id) ?? placedFraming(id) ?? blackHoleFraming(id);
   if (station !== null) {
     return station;
   }

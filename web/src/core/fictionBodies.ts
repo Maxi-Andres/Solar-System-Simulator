@@ -1,6 +1,7 @@
 import type { BodyDefinition, BodyId } from '@sss/tools/types';
 
 import { alphaCenMember } from './alphaCenBodies.ts';
+import { blackHoleDefinition } from './blackHoles.ts';
 import type { EphemerisStore } from './ephemerisStore.ts';
 import { GM_EARTH, planetStateAboutStar, type ExoPlanet } from './exoplanets.ts';
 import {
@@ -22,7 +23,8 @@ import { lagrangeState, massRatio } from './lagrange.ts';
 import { companionBodyIdOf } from './multipleStars.ts';
 import { registerStarDirection, towardStar } from './planetarySystems.ts';
 import { addStarBody, addStarRecordBody, setStarDisc, starBodyDefinition, starBodyFacts } from './starBodies.ts';
-import { mapSquarePositionKm } from './starWars.ts';
+import { idSeed, seededRandom } from './seeded.ts';
+import { LY_KM, mapSquarePositionKm, PC_KM } from './starWars.ts';
 import { temperatureToColorIndex } from '../scene/blackbody.ts';
 import type { StarNameIndex, Stars3dSource } from './stars3d.ts';
 import { J2000_JD } from './time.ts';
@@ -196,12 +198,42 @@ export async function ensureFictionStars(
 
 const SOLAR_RADIUS_KM = 695_700;
 
+/** A direction seeded from an id, the same every time: uniform over the sphere. */
+function seededDirection(id: string): Vec3 {
+  const random = seededRandom(idSeed(id));
+  const z = 2 * random() - 1;
+  const phi = 2 * Math.PI * random();
+  const r = Math.sqrt(1 - z * z);
+  return { x: r * Math.cos(phi), y: r * Math.sin(phi), z };
+}
+
 /**
  * Where a star of the fiction's own is, km from the Sun: its map square laid on its galaxy
- * (starWars.ts), or -- a companion -- that far from its star along the galaxy map's east, held still.
+ * (starWars.ts); or near a real star, that far from where the star is when first placed, in a
+ * direction seeded from its id -- null until that star is a body, so `store` is asked; or -- a companion -- that far
+ * from its star along the galaxy map's east, held still.
  */
-export function fictionStarPositionKm(star: FictionStarRecord): Vec3 | null {
-  const square = valueOf(star.mapSquare);
+export function fictionStarPositionKm(star: FictionStarRecord, store?: EphemerisStore): Vec3 | null {
+  if (star.galaxyCentre !== undefined) {
+    const p = star.galaxyCentre.positionPc;
+    return { x: p.x * PC_KM, y: p.y * PC_KM, z: p.z * PC_KM };
+  }
+  if (star.near !== undefined) {
+    const real = store === undefined ? null : starBodyByDesignation(store, star.near.designation);
+    const distance = valueOf(star.near.distanceLy);
+    // Where the star is now, from the Sun, whose table holds today from the start (not J2000's):
+    // what it has moved since is kilometres against light years.
+    const now = Date.now() / 86_400_000 + 2_440_587.5;
+    const there = real === null || store === undefined ? null : store.stateRelativeTo(real, 'sun', now);
+    if (there === null || distance === null) return null;
+    const direction = seededDirection(star.id);
+    return {
+      x: there.position.x + direction.x * distance * LY_KM,
+      y: there.position.y + direction.y * distance * LY_KM,
+      z: there.position.z + direction.z * distance * LY_KM,
+    };
+  }
+  const square = star.mapSquare === undefined ? null : valueOf(star.mapSquare);
   if (square === null) return null;
   const at = mapSquarePositionKm(square);
   if (star.companionOf === undefined) return at;
@@ -218,25 +250,98 @@ export function fictionStarPositionKm(star: FictionStarRecord): Vec3 | null {
   };
 }
 
+/** The fiction's black holes made bodies, by body id: what the disc and the framing are drawn from. */
+const fictionBlackHoles = new Map<BodyId, { readonly star: FictionStarRecord; readonly store: EphemerisStore }>();
+
+/** A black hole of the fiction's own that is a body (placeFictionStars), with its record; null for anything else. */
+export function fictionBlackHoleOf(id: BodyId): FictionStarRecord | null {
+  return fictionBlackHoles.get(id)?.star ?? null;
+}
+
+/** The fiction's black holes that are bodies, by body id. */
+export function fictionBlackHoleIds(): readonly BodyId[] {
+  return [...fictionBlackHoles.keys()];
+}
+
+/**
+ * The pole of a fictional black hole's disc, scene frame: the orbital pole of the world whose plane it
+ * is in (FictionStarRecord.blackHole.planeOf), from that world's state about it. Null until that world
+ * is a body.
+ */
+export function blackHoleDiscPole(id: BodyId, jd: number): Vec3 | null {
+  const held = fictionBlackHoles.get(id);
+  const planeOf = held?.star.blackHole?.planeOf;
+  if (held === undefined || planeOf === undefined) return null;
+  const world = fictionBodyId(planeOf);
+  if (!held.store.isPropagatedBody(world)) return null;
+  const s = held.store.stateRelativeTo(world, id, jd);
+  if (s === null) return null;
+  const { position: r, velocity: v } = s;
+  const n = { x: r.y * v.z - r.z * v.y, y: r.z * v.x - r.x * v.z, z: r.x * v.y - r.y * v.x };
+  const length = Math.hypot(n.x, n.y, n.z);
+  return length === 0 ? null : { x: n.x / length, y: n.y / length, z: n.z / length };
+}
+
+/**
+ * Where a fictional black hole is first seen from: as the film first shows Gargantua, its disc
+ * nearly edge-on -- six degrees above its plane -- close, at 1.8 times the disc's outer radius,
+ * so the disc runs across the shadow and the light bent over and under it rings it; its pole up.
+ * Null for anything else, or before its disc's plane is known.
+ */
+export function blackHoleFraming(id: BodyId): { readonly km: number; readonly view: { direction: [number, number, number]; up: [number, number, number] } } | null {
+  const held = fictionBlackHoles.get(id);
+  const disc = held?.star.blackHole;
+  if (held === undefined || disc === undefined) return null;
+  const jd = Date.now() / 86_400_000 + 2_440_587.5;
+  const pole = blackHoleDiscPole(id, jd);
+  if (pole === null) return null;
+  const rs = held.store.body(id).radiusEquatorialKm;
+  const outer = valueOf(disc.discOuterRs) ?? 12;
+  // Across the disc: any line in its plane, the one toward the Sun's side, which is fixed.
+  const from = fictionStarPositionKm(held.star);
+  const sun = from === null ? { x: 1, y: 0, z: 0 } : { x: -from.x, y: -from.y, z: -from.z };
+  const along = dotV(sun, pole);
+  const flat = { x: sun.x - along * pole.x, y: sun.y - along * pole.y, z: sun.z - along * pole.z };
+  const flatLength = Math.hypot(flat.x, flat.y, flat.z) || 1;
+  const tilt = (6 * Math.PI) / 180;
+  const c = Math.cos(tilt) / flatLength;
+  const s = Math.sin(tilt);
+  const d = { x: flat.x * c + pole.x * s, y: flat.y * c + pole.y * s, z: flat.z * c + pole.z * s };
+  return { km: 1.8 * outer * rs, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
+}
+
+function dotV(a: Vec3, b: Vec3): number {
+  return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
 /**
  * Makes the fiction's own stars bodies (fiction.ts FICTION_STARS): each a star like any other --
  * a disc of its radius in its temperature's colour, its mass for its worlds' orbits -- held still
- * where its galaxy and map put it, and its direction registered so its worlds' orbits are laid
- * out against it. Returns the ids added.
+ * where its galaxy and map put it, or by the real star it is near once that is a body, and its direction registered so its worlds' orbits are laid
+ * out against it. A black hole (Gargantua) is made one, of its mass (blackHoles.ts), at its galaxy's
+ * centre: drawn as its shadow, its disc by scene/AccretionDisc.tsx. Returns the ids added.
  */
 export function placeFictionStars(store: EphemerisStore): BodyId[] {
   const added: BodyId[] = [];
   for (const star of FICTION_STARS) {
     const id = fictionBodyId(star.id);
     if (store.isPropagatedBody(id)) continue;
-    const position = fictionStarPositionKm(star);
+    const position = fictionStarPositionKm(star, store);
     const temperature = valueOf(star.temperatureK);
     const radius = valueOf(star.radiusSun);
     const mass = valueOf(star.massSun);
     if (position === null || temperature === null || radius === null || mass === null) continue;
+    const length = Math.hypot(position.x, position.y, position.z);
+    if (star.blackHole !== undefined) {
+      registerStarDirection(id, { x: position.x / length, y: position.y / length, z: position.z / length });
+      const state: StateVector = { position, velocity: { x: 0, y: 0, z: 0 } };
+      store.addPropagatedBody({ ...blackHoleDefinition(id, star.name, mass), color: FICTION_COLOR }, null, () => state, { exact: true });
+      fictionBlackHoles.set(id, { star, store });
+      added.push(id);
+      continue;
+    }
     const colorIndex = temperatureToColorIndex(temperature);
     setStarDisc(id, colorIndex, temperature);
-    const length = Math.hypot(position.x, position.y, position.z);
     registerStarDirection(id, { x: position.x / length, y: position.y / length, z: position.z / length });
     const state: StateVector = { position, velocity: { x: 0, y: 0, z: 0 } };
     store.addPropagatedBody(

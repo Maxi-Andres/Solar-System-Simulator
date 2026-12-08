@@ -32,6 +32,7 @@ import { projectToScreen } from '../screenProjection.ts';
 import { createFictionObject, createFictionWorldExtras, fictionWorldMaterial, planetshineStrength } from './fictionLooks.ts';
 import { CENTRIFUGE_SPIN_RAD_S } from './looks/hailMary.ts';
 import { setFictionMakers } from './fictionHooks.ts';
+import { AccretionDiscs } from './AccretionDisc.tsx';
 
 // Before any fictional body exists, so SolarSystem builds each in its look (fictionHooks.ts).
 setFictionMakers({
@@ -325,7 +326,7 @@ export function FictionLayer({
     });
   });
 
-  return null;
+  return <AccretionDiscs store={store} clock={clock} focus={focus} visible={visible} />;
 }
 
 const CRUISE = { centrifuge: false, spinPhase: 0 } as const;

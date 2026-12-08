@@ -290,13 +290,14 @@ function ShipPanel({
 function shipKind(ship: FictionShipRecord): string {
   if (ship.look.kind === 'monolith') return 'artefact';
   if (ship.look.kind === 'wormhole') return 'wormhole';
+  if (ship.look.kind === 'ring') return 'ring world';
   return ship.station !== undefined && ship.look.kind === 'ship' && isDeathStarLook(ship.look) ? 'station' : 'ship';
 }
 
 /** What its size is: a monolith's height, a sphere's diameter, a ship's length. */
 function sizeLabel(ship: FictionShipRecord): string {
   if (ship.look.kind === 'monolith') return 'Height';
-  if (ship.look.kind === 'wormhole' || isDeathStarLook(ship.look)) return 'Diameter';
+  if (ship.look.kind === 'wormhole' || ship.look.kind === 'ring' || isDeathStarLook(ship.look)) return 'Diameter';
   return 'Length';
 }
 
@@ -431,33 +432,69 @@ function StarPanel({
   onClose: () => void;
 }) {
   const fromSun = store.distanceBetween(focus, 'sun', jd, distanceMode);
+  const about = fictionAboutKey(star.id);
   return (
     <Panel title={star.name} onClose={onClose} width="17.5rem">
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
         <span style={{ color: FICTION_COLOR, fontSize: '0.8rem' }}>△</span>
-        <span style={{ fontSize: '0.62rem', letterSpacing: '0.1em', color: '#5a5a5a', textTransform: 'uppercase' }}>star</span>
+        <span style={{ fontSize: '0.62rem', letterSpacing: '0.1em', color: '#5a5a5a', textTransform: 'uppercase' }}>
+          {star.blackHole === undefined ? 'star' : 'black hole'}
+        </span>
         <FictionTag record={star} />
       </div>
       <div style={{ marginTop: '0.55rem', fontSize: '0.72rem', color: '#c4c4c4' }}>{workLine(star.work)}</div>
       <div style={{ marginTop: '0.2rem', fontSize: '0.7rem', color: '#8a8a8a' }}>{star.anchorLine}</div>
+      {about !== null && <ReadMore name={FICTION_ABOUT_NAMES[about]} />}
       <div style={{ height: 1, background: '#242424', margin: '0.7rem 0' }} />
       <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.28rem 0.7rem' }}>
         <Row label="From Sun">{fromSun === null ? '--' : formatDistance(fromSun)}</Row>
-        <Row
-          label="Galaxy"
-          note={{
-            text: 'invented · seeded from a rule',
-            kind: 'invented',
-            detail: `The canon names no galaxy. A real Sc spiral of the canon's 120,000 light years, its distance measured (${STAR_WARS_GALAXY.distanceMethod}), picked by a seed (core/starWars.ts).`,
-          }}
-        >
-          {`${STAR_WARS_GALAXY.name} (PGC ${STAR_WARS_GALAXY.pgc})`}
-        </Row>
-        <ValueRow label="Map square" value={star.mapSquare} format={String} />
+        {star.mapSquare !== undefined && (
+          <>
+            <Row
+              label="Galaxy"
+              note={{
+                text: 'invented · seeded from a rule',
+                kind: 'invented',
+                detail: `The canon names no galaxy. A real Sc spiral of the canon's 120,000 light years, its distance measured (${STAR_WARS_GALAXY.distanceMethod}), picked by a seed (core/starWars.ts).`,
+              }}
+            >
+              {`${STAR_WARS_GALAXY.name} (PGC ${STAR_WARS_GALAXY.pgc})`}
+            </Row>
+            <ValueRow label="Map square" value={star.mapSquare} format={String} />
+          </>
+        )}
+        {star.near !== undefined && (
+          <ValueRow label={`From ${star.near.name}`} value={star.near.distanceLy} format={(ly) => `${ly} ly`} />
+        )}
+        {star.galaxyCentre !== undefined && (
+          <Row label="Galaxy" note={{ text: 'invented · seeded from a rule', kind: 'invented', detail: star.galaxyCentre.why }}>
+            {`at the centre of ${star.galaxyCentre.name} (PGC ${star.galaxyCentre.pgc})`}
+          </Row>
+        )}
         <Divider />
-        <ValueRow label="Temperature" value={star.temperatureK} format={(k) => `${k.toLocaleString('en-US')} K`} />
-        <ValueRow label="Radius" value={star.radiusSun} format={(r) => `${r} suns`} />
-        <ValueRow label="Mass" value={star.massSun} format={(m) => `${m} suns`} />
+        <ValueRow
+          label={star.blackHole === undefined ? 'Temperature' : 'Disc temperature'}
+          value={star.temperatureK}
+          format={(k) => `${k.toLocaleString('en-US')} K`}
+        />
+        {star.blackHole === undefined ? (
+          <ValueRow label="Radius" value={star.radiusSun} format={(r) => `${r} suns`} />
+        ) : (
+          <>
+            <ValueRow
+              label="Horizon, drawn"
+              value={star.radiusSun}
+              format={(r) => `${formatDistance(r * 695_700)} (${r} suns)`}
+            />
+            <ValueRow label="Disc from" value={star.blackHole.discInnerRs} format={(r) => `${r} horizons`} />
+            <ValueRow label="Disc to" value={star.blackHole.discOuterRs} format={(r) => `${r} horizons`} />
+          </>
+        )}
+        <ValueRow
+          label="Mass"
+          value={star.massSun}
+          format={(m) => `${m >= 1e6 ? `${(m / 1e6).toLocaleString('en-US')} million` : m} suns`}
+        />
         {star.companionOf !== undefined && (
           <ValueRow label="From its companion" value={star.companionOf.separationAu} format={(au) => `${au} AU`} />
         )}

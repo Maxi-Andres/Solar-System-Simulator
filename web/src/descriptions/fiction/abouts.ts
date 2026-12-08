@@ -122,6 +122,10 @@ function publishedStill(
 
 /** The pre-1986 MGM library's holder, as 2001's and 2010's copyrights read. */
 const TURNER = '© Turner Entertainment Co.';
+const ALIEN_STUDIO = '© 1979 20th Century Studios';
+const PROMETHEUS_STUDIO = '© 2012 Twentieth Century Fox Film Corporation';
+const INTERSTELLAR_STUDIO = '© Paramount Pictures and Warner Bros. Entertainment Inc.';
+const HALO_STUDIO = '© Microsoft Corporation';
 
 /** Avatar's official site, its encyclopedia. */
 const PANDORAPEDIA = { studio: AVATAR_STUDIO, name: 'avatar.com, Pandorapedia' } as const;
@@ -220,6 +224,18 @@ const POLYPHEMUS: FictionAbout = {
       'Polyphemus over the floating mountains',
       'Polyphemus and its great storm filling Pandora’s night sky above the floating mountains, probably from the licensed game Avatar: Frontiers of Pandora.',
     ),
+    filmStill(
+      'polyphemus-eclipse-cove',
+      'An eclipse over the Cove of the Ancestors, as Avatar shows it',
+      'A great dark disc ringed with light eclipsing the sun, two crescent moons beside it, over the sea stacks and floating rocks of the Metkayina’s sacred cove; the page does not name the disc. By its look perhaps concept art rather than a frame.',
+      'https://www.avatar.com/pandorapedia/cove-of-the-ancestors',
+    ),
+    filmStill(
+      'polyphemus-through-the-trees',
+      'Polyphemus through the trees of the Western Frontier',
+      'Polyphemus low in the night sky, glowing pale through the forest round the Aranahe clan’s hometree, a place of the licensed game Avatar: Frontiers of Pandora; by its look a frame of that game, not of the films.',
+      'https://www.avatar.com/pandorapedia/aranahe-hometree',
+    ),
   ],
   story: [
     'Polyphemus is the giant Pandora goes round in Avatar: banded in blue and cyan, it fills a large part of Pandora’s sky, with other moons seen against it. The Na’vi call it Naranawm, “great eye” (Pandorapedia).',
@@ -241,6 +257,18 @@ const POLYPHEMUS_FAMILY: FictionAbout = {
   kind: 'Moons and Trojans',
   photos: [
     AVATAR_POLYPHEMUS_STILL,
+    filmStill(
+      'polyphemus-over-the-plains',
+      'Polyphemus and two of its moons over the Upper Plains',
+      'Polyphemus rising over the stone arches of the Upper Plains, two small moons beside it, a Na’vi rider in the foreground. The plains are a region of the licensed game Avatar: Frontiers of Pandora; by its look a frame of that game, not of the films.',
+      'https://www.avatar.com/pandorapedia/upper-plains',
+    ),
+    filmStill(
+      'polyphemus-over-the-forest',
+      'Polyphemus and two of its moons over the Kinglor Forest',
+      'Polyphemus and two small moons in a pale sky above the Kinglor Forest, a kinglor wading below. The forest is a region of the licensed game Avatar: Frontiers of Pandora; by its look a frame of that game, not of the films.',
+      'https://www.avatar.com/pandorapedia/kinglor-forest',
+    ),
   ],
   story: [
     'In Avatar, Pandora is one of several moons of Polyphemus, and others hang in its daytime sky.',
@@ -268,6 +296,13 @@ const ADRIAN: FictionAbout = {
       'Image from the film',
       'Adrian from orbit, as Project Hail Mary shows it',
       'Adrian’s green and amber clouds swirling below, a ship and a figure in a spacesuit before them.',
+    ),
+    publishedStill(
+      'adrian-spacewalk',
+      { studio: HAIL_MARY_STUDIO, site: 'SlashFilm', width: 640, height: 359 },
+      'A spacewalk over Adrian, as Project Hail Mary shows it',
+      'Grace in his suit on the Hail Mary’s hull, a silhouette against the swirling green and orange clouds of the planet below; the page calls it a green planet and does not name it.',
+      'https://www.slashfilm.com/2136965/project-hail-mary-most-difficult-scene-film-directors/',
     ),
   ],
   story: [
@@ -305,6 +340,20 @@ const HAIL_MARY: FictionAbout = {
       'The Hail Mary over Earth’s aurora',
       'The ship in Earth orbit before it leaves, above the green and red of an aurora.',
     ),
+    publishedStill(
+      'hail-mary-control-deck',
+      { studio: HAIL_MARY_STUDIO, site: 'Framestore', width: 640, height: 360 },
+      'The Hail Mary’s control deck, as Project Hail Mary shows it',
+      'Grace in an orange flight suit at the controls, in the ship’s round control deck lined with lit panels.',
+      'https://www.framestore.com/work/project-hail-mary',
+    ),
+    publishedStill(
+      'hail-mary-round-passage',
+      { studio: HAIL_MARY_STUDIO, site: 'Framestore', width: 640, height: 360 },
+      'Inside the Hail Mary, as Project Hail Mary shows it',
+      'Grace floating in a round passage of the ship, racks of equipment beside him and a bright hatch behind.',
+      'https://www.framestore.com/work/project-hail-mary',
+    ),
   ],
   story: [
     'The Hail Mary is the ship of Project Hail Mary: a last-ditch mission from Earth to τ Ceti, to learn why that star, alone among the Sun’s infected neighbours, is not dimming. It is driven by Astrophage itself, the microbe that stores starlight as mass and gives it back as infrared light.',
@@ -322,7 +371,29 @@ const HAIL_MARY: FictionAbout = {
 
 const PETROVA: FictionAbout = {
   kind: 'Line of Astrophage',
-  photos: [],
+  photos: [
+    publishedStill(
+      'petrova-line-streams',
+      { studio: HAIL_MARY_STUDIO, site: 'The Cinemaholic', width: 640, height: 316 },
+      'Streams of red light, as Project Hail Mary shows them',
+      'A tiny ship among broad streams of red light against the stars. The page sets it under its heading on the Petrova line and does not caption it.',
+      'https://thecinemaholic.com/project-hail-mary-astrophage-petrova-line/',
+    ),
+    publishedStill(
+      'grace-lit-by-astrophage',
+      { studio: HAIL_MARY_STUDIO, site: 'SlashFilm', width: 640, height: 359 },
+      'Grace among the Astrophage, as Project Hail Mary shows him',
+      'Grace in his suit, bathed in red light: the spacewalk in which, the page says, the film shows the Astrophage around him as an infrared camera would see it.',
+      'https://www.slashfilm.com/2136965/project-hail-mary-most-difficult-scene-film-directors/',
+    ),
+    publishedStill(
+      'astrophage-on-screen',
+      { studio: HAIL_MARY_STUDIO, site: 'The Cinemaholic', width: 640, height: 319 },
+      'Astrophage under the microscope, as Project Hail Mary shows it',
+      'Dark, rounded cells magnified on a computer screen, a reading of 96.415 beside them — the temperature the novel gives Astrophage, 96.415 °C. The page sets it under its heading on Astrophage and does not caption it.',
+      'https://thecinemaholic.com/project-hail-mary-astrophage-petrova-line/',
+    ),
+  ],
   story: [
     'In Project Hail Mary, astronomers first notice the Sun’s trouble as a faint line of infrared light running from the Sun to Venus — the Petrova line, named for the astronomer who saw it. It is Astrophage, a microbe living at the Sun’s surface, on its way to Venus to breed and back, glowing as it goes. A second Petrova line, from τ Ceti to Adrian, shows that star infected too.',
   ],
@@ -339,7 +410,29 @@ const PETROVA: FictionAbout = {
 
 const ERID: FictionAbout = {
   kind: 'Planet',
-  photos: [],
+  photos: [
+    publishedStill(
+      'young-eridians-in-class',
+      { studio: HAIL_MARY_STUDIO, site: 'the Tumblr blog movie gifs', width: 540, height: 400 },
+      'Grace and his Eridian pupils, as Project Hail Mary shows them',
+      'Grace, his back to us, before a class of young Eridians on tiered stone steps under faceted walls, in the film’s closing scene. A frame of a GIF of the film; the post calls them his Eridian students and does not name the place.',
+      'https://movie-gifs.tumblr.com/post/819711049169305600',
+    ),
+    publishedStill(
+      'rocky-at-work',
+      { studio: HAIL_MARY_STUDIO, site: 'Framestore', width: 640, height: 360 },
+      'Rocky, as Project Hail Mary shows him',
+      'Rocky, the Eridian, at work in the dark, a tool in his hands: a shot in which Framestore drew him in CG.',
+      'https://www.framestore.com/work/project-hail-mary',
+    ),
+    publishedStill(
+      'the-clock-by-sound',
+      { studio: HAIL_MARY_STUDIO, site: 'the Tumblr blog movie gifs', width: 540, height: 362 },
+      'A clock as Rocky senses it, as Project Hail Mary shows it',
+      'The clock Grace holds up, and Grace behind it, drawn as a grey relief out of the dark — the film’s picture of what Rocky, who has no eyes, makes out by sound. A frame of a GIF of the film, its subtitle cropped off.',
+      'https://movie-gifs.tumblr.com/post/819711049169305600',
+    ),
+  ],
   story: [
     'Erid is the home world of Rocky, the alien engineer the Hail Mary’s pilot meets at τ Ceti in Andy Weir’s Project Hail Mary (2021). Its star, 40 Eridani A, is infected with Astrophage and dimming too, and Rocky’s ship, the Blip-A, was sent to τ Ceti for the same reason as the Hail Mary. Eridians live in a hot, crushing air of ammonia and know the world by sound.',
   ],
@@ -373,6 +466,20 @@ const VULCAN: FictionAbout = {
       'Vulcan’s surface, as Star Trek shows it',
       'Red desert hills under a hazy sky, a ring of stone pillars on a height and a city beyond.',
       'https://www.startrek.com/news/vulcan-like-planet-found-for-real',
+    ),
+    officialStill(
+      'vulcan-destroyed',
+      STARTREK_COM_KELVIN,
+      'Vulcan destroyed, as Star Trek (2009) shows it',
+      'Vulcan collapsing into itself round a blue glow at its centre, its crust breaking up: destroyed by Nero’s red matter in the Kelvin timeline, in 2258.',
+      'https://www.startrek.com/news/everything-you-need-to-know-about-nero',
+    ),
+    officialStill(
+      'vulcan-drill-platform',
+      STARTREK_COM_KELVIN,
+      'Over Vulcan, as Star Trek (2009) shows it',
+      'Kirk fighting a Romulan on the Narada’s drilling platform, high over Vulcan’s orange desert, in the Kelvin timeline.',
+      'https://www.startrek.com/news/star-trek-and-the-motion-picture-new-fans',
     ),
   ],
   story: [
@@ -412,6 +519,13 @@ const BLIP_A: FictionAbout = {
       'The Hail Mary docked against the Blip-A, as Project Hail Mary shows them',
       'The Hail Mary, a small white craft, against the Blip-A’s core and its wide flat fan of needles.',
     ),
+    publishedStill(
+      'bronze-tunnel',
+      { studio: HAIL_MARY_STUDIO, site: 'TheWrap', width: 640, height: 400 },
+      'A tunnel of bronze, as Project Hail Mary shows it',
+      'Grace in his suit floating in a tunnel walled in crumpled bronze and gold, a round white hatch at its end; the page does not say where it is. Cropped from a taller still.',
+      'https://www.thewrap.com/industry-news/awards/project-hail-mary-below-the-line-crafts-interviews/',
+    ),
   ],
   story: [
     'The Blip-A is Rocky’s ship in Project Hail Mary: sent from Erid to τ Ceti, as the Hail Mary was from Earth, to learn why that star is not dimming. When the Hail Mary arrives only Rocky is left aboard.',
@@ -446,6 +560,27 @@ const DEATH_STAR: FictionAbout = {
       'The battle station half in shadow, its superlaser dish in the northern hemisphere and the equatorial trench across it.',
       'https://www.starwars.com/databank/death-star',
     ),
+    officialStill(
+      'death-star-and-alderaan',
+      { ...STARWARS_DATABANK, width: 640, height: 290 },
+      'The Death Star at Alderaan, as Star Wars shows it',
+      'The battle station beside the planet Alderaan, before it fires on it.',
+      'https://www.starwars.com/databank/alderaan',
+    ),
+    officialStill(
+      'death-star-superlaser',
+      STARWARS_DATABANK,
+      'The Death Star firing, as Star Wars shows it',
+      'The superlaser’s dish with its eight green beams meeting in one before it.',
+      'https://www.starwars.com/databank/death-star',
+    ),
+    officialStill(
+      'death-star-trench',
+      { studio: '© Lucasfilm Ltd.', name: 'starwars.com' },
+      'The Death Star’s trench, as Star Wars shows it',
+      'An X-wing ahead down the equatorial trench, seen from a TIE fighter’s cockpit behind it.',
+      'https://www.starwars.com/news/star-wars-inside-intel-the-death-star',
+    ),
   ],
   story: [
     'The Death Star is the Galactic Empire’s moon-sized battle station in Star Wars (1977), built to destroy a planet with one shot of its superlaser. The Rebels learn its weakness from its stolen plans and destroy it at the Battle of Yavin, as it comes round the gas giant Yavin to fire on their base on the planet’s fourth moon.',
@@ -466,7 +601,29 @@ const DEATH_STAR: FictionAbout = {
 
 const DEATH_STAR_II: FictionAbout = {
   kind: 'Battle station',
-  photos: [],
+  photos: [
+    officialStill(
+      'death-star-ii-over-endor',
+      { studio: '© Lucasfilm Ltd.', name: 'starwars.com' },
+      'The second Death Star over Endor, as Return of the Jedi shows it',
+      'Vader’s shuttle leaves a Star Destroyer for the half-built second Death Star, high over the forest moon of Endor.',
+      'https://www.starwars.com/films/star-wars-episode-6-return-of-the-jedi-story-gallery',
+    ),
+    officialStill(
+      'death-star-ii-falcon-escaping',
+      { ...STARWARS_DATABANK, width: 640, height: 274 },
+      'Inside the second Death Star, as Return of the Jedi shows it',
+      'The Millennium Falcon racing out through the station’s superstructure ahead of the fireball from its reactor.',
+      'https://www.starwars.com/databank/millennium-falcon',
+    ),
+    officialStill(
+      'death-star-ii-wreck-on-kef-bir',
+      { ...STARWARS_DATABANK, width: 640, height: 268 },
+      'The second Death Star’s wreck, as The Rise of Skywalker shows it',
+      'Finn, Poe and Rey on a grassy shore looking across a stormy sea at the station’s broken wreck on the moon Kef Bir — The Rise of Skywalker (2019), long after the battle.',
+      'https://www.starwars.com/databank/kef-bir',
+    ),
+  ],
   story: [
     'The second Death Star is the larger station the Empire builds over the forest moon of Endor in Return of the Jedi (1983), shielded from the moon below. It is half-finished, yet its superlaser works; it is destroyed at the Battle of Endor once the shield generator on the moon falls.',
   ],
@@ -491,6 +648,20 @@ const YAVIN: FictionAbout = {
       STARWARS_DATABANK,
       'Yavin 4, its temple under the gas giant Yavin',
       'The Rebels’ temple on Yavin 4 at dusk, the giant Yavin’s rim across the sky above it.',
+      'https://www.starwars.com/databank/yavin-4',
+    ),
+    officialStill(
+      'yavin-and-x-wings',
+      { studio: '© Lucasfilm Ltd.', name: 'starwars.com', width: 640, height: 288 },
+      'Yavin and Yavin 4, as Star Wars (1977) shows them',
+      'X-wings and Y-wings forming up against the orange limb of Yavin, the blue moon Yavin 4 beyond.',
+      'https://www.starwars.com/Yavin-4-history-gallery',
+    ),
+    officialStill(
+      'yavin-4-jungle-and-y-wings',
+      STARWARS_DATABANK,
+      'Yavin 4’s jungle, as Star Wars (1977) shows it',
+      'Y-wings flying out over the moon’s unbroken jungle canopy, a Rebel lookout in his tower at the left.',
       'https://www.starwars.com/databank/yavin-4',
     ),
   ],
@@ -519,6 +690,27 @@ const ENDOR: FictionAbout = {
       'The moon’s giant forest, an Imperial walker and stormtroopers among the trees.',
       'https://www.starwars.com/databank/endor',
     ),
+    officialStill(
+      'death-star-ii-over-endor',
+      { studio: '© Lucasfilm Ltd.', name: 'starwars.com' },
+      'The forest moon from space, as Return of the Jedi shows it',
+      'The forest moon’s limb below a Star Destroyer, the half-built second Death Star in orbit beside it.',
+      'https://www.starwars.com/films/star-wars-episode-6-return-of-the-jedi-story-gallery',
+    ),
+    officialStill(
+      'endor-ewok-village',
+      STARWARS_DATABANK,
+      'The Ewoks’ village on Endor, as Return of the Jedi shows it',
+      'Bright Tree Village at night: huts and walkways lit by fires high among the forest moon’s giant trees.',
+      'https://www.starwars.com/databank/bright-tree-village',
+    ),
+    officialStill(
+      'endor-shuttle-over-the-moon',
+      { studio: '© Lucasfilm Ltd.', name: 'starwars.com', width: 640, height: 288 },
+      'Over the forest moon, as Return of the Jedi shows it',
+      'The Rebels’ stolen Imperial shuttle passing a Star Destroyer above the forest moon’s limb, two more Star Destroyers and a small reddish moon beyond; the page does not name that moon. The film’s letterbox bars cut off.',
+      'https://www.starwars.com/Endor-history-gallery',
+    ),
   ],
   story: [
     'Endor is the system of the last battle of Return of the Jedi (1983): the second Death Star is built over the forest moon of the gas giant Endor, where the Ewoks live and the station’s shield generator stands.',
@@ -537,7 +729,29 @@ const ENDOR: FictionAbout = {
 
 const LV_426: FictionAbout = {
   kind: 'Planetoid and its giant',
-  photos: [],
+  photos: [
+    publishedStill(
+      'lv-426-nostromo-over-the-planetoid',
+      { studio: ALIEN_STUDIO, site: 'Propstore', width: 640, height: 614 },
+      'The Nostromo over LV-426, as Alien shows it',
+      'The Nostromo, its refinery left behind, above the planetoid’s mottled brown, ochre and pale surface — a studio publicity still, the lead image of the page; a strip of empty black sky cut from its top.',
+      'https://propstore.com/blog/nostromo-a-legend-born-and-born-again-2/',
+    ),
+    officialStill(
+      'lv-426-derelict-space-jockey',
+      { studio: ALIEN_STUDIO, name: '20th Century Studios', width: 640, height: 344 },
+      'Inside the derelict on LV-426, as Alien shows it',
+      'Three of the crew in their suits before the giant fossilised pilot in the derelict ship the crew finds on the planetoid.',
+      'https://www.20thcenturystudios.com/movies/alien',
+    ),
+    officialStill(
+      'lv-426-derelict-egg-chamber',
+      { studio: ALIEN_STUDIO, name: '20th Century Studios', width: 640, height: 344 },
+      'The derelict’s eggs, as Alien shows them',
+      'In the derelict’s egg chamber a creature bursts from an opened egg at Kane’s helmet, his lamp blazing, more eggs in the dark around.',
+      'https://www.20thcenturystudios.com/movies/alien',
+    ),
+  ],
   story: [
     'LV-426 is the small, storm-swept world in Alien (1979) where the crew of the towing ship Nostromo is woken to answer a signal, and finds a derelict alien ship and its cargo of eggs. In Aliens (1986) it has been settled, and lost.',
   ],
@@ -555,7 +769,43 @@ const LV_426: FictionAbout = {
 
 const LV_223: FictionAbout = {
   kind: 'Moon',
-  photos: [],
+  photos: [
+    publishedStill(
+      'lv-223-valley',
+      { studio: PROMETHEUS_STUDIO, site: 'fxguide', width: 640, height: 273 },
+      'LV-223, as Prometheus shows it',
+      'The expedition’s transport and two ATVs driving up LV-223’s dark valley past standing markers toward the Engineers’ structure — MPC’s shot.',
+      'https://www.fxguide.com/fxfeatured/prometheus-rebuilding-hallowed-vfx-space/',
+    ),
+    publishedStill(
+      'lv-223-above-the-clouds',
+      { studio: PROMETHEUS_STUDIO, site: 'fxguide', width: 640, height: 273 },
+      'The Prometheus above the clouds, as Prometheus shows it',
+      'The ship over a deck of cloud, a ring’s thin arc and the star beyond — MPC’s shot of the arrival; the page does not say which world’s clouds they are.',
+      'https://www.fxguide.com/fxfeatured/prometheus-rebuilding-hallowed-vfx-space/',
+    ),
+    publishedStill(
+      'lv-223-landing-site',
+      { studio: PROMETHEUS_STUDIO, site: 'fxguide', width: 640, height: 273 },
+      'On LV-223, as Prometheus shows it',
+      'The crew in their suits at the foot of the landed ship’s ramp, a transport beside them, on a stony plain under mesas and broken cloud — MPC’s shot.',
+      'https://www.fxguide.com/fxfeatured/prometheus-rebuilding-hallowed-vfx-space/',
+    ),
+    publishedStill(
+      'lv-223-storm',
+      { studio: PROMETHEUS_STUDIO, site: 'fxguide', width: 640, height: 273 },
+      'The storm on LV-223, as Prometheus shows it',
+      'The landed Prometheus on a bare plain as a wall of dust rolls toward it — the film’s silica storm, MPC’s shot.',
+      'https://www.fxguide.com/fxfeatured/prometheus-rebuilding-hallowed-vfx-space/',
+    ),
+    publishedStill(
+      'lv-223-ringed-planet',
+      { studio: PROMETHEUS_STUDIO, site: 'fxguide', width: 640, height: 273 },
+      'A ringed planet, as Prometheus shows it',
+      'A pale ringed planet streaked with blue-grey, its rings nearly edge-on, two small moons beside it — MPC’s shot of the ship’s arrival; the page does not say which world it is.',
+      'https://www.fxguide.com/fxfeatured/prometheus-rebuilding-hallowed-vfx-space/',
+    ),
+  ],
   story: [
     'LV-223 is the moon of Prometheus (2012) where the scientific ship Prometheus lands at Christmas 2093, following star maps found in ancient cave paintings, and finds the Engineers’ ship and what it carried — the world before Alien, where the films’ creature begins.',
   ],
@@ -573,7 +823,29 @@ const LV_223: FictionAbout = {
 
 const NOSTROMO: FictionAbout = {
   kind: 'Starship',
-  photos: [],
+  photos: [
+    publishedStill(
+      'nostromo-landing-legs',
+      { studio: ALIEN_STUDIO, site: 'American Cinematographer', width: 640, height: 335 },
+      'The Nostromo, as Alien shows it',
+      'The Nostromo alone in space, its landing legs out before it sets down on the planetoid — a frame of the film from the magazine’s 1979 issue.',
+      'https://theasc.com/articles/behind-the-scenes-of-alien',
+    ),
+    publishedStill(
+      'nostromo-leaving-the-refinery',
+      { studio: ALIEN_STUDIO, site: 'American Cinematographer', width: 640, height: 427 },
+      'The Nostromo leaving its refinery, as Alien shows it',
+      'The Nostromo from behind, its three engines lit, pulling away from the refinery it tows, a planet’s brown limb at the left.',
+      'https://theasc.com/articles/behind-the-scenes-of-alien',
+    ),
+    publishedStill(
+      'nostromo-descending',
+      { studio: ALIEN_STUDIO, site: 'Propstore', width: 640, height: 272 },
+      'The Nostromo coming down to LV-426, as Alien shows it',
+      'The ship from below, a dark mass in the planetoid’s murky air, its landing lights blazing and its legs out — a frame of the film.',
+      'https://propstore.com/blog/nostromo-a-legend-born-and-born-again-2/',
+    ),
+  ],
   story: [
     'The Nostromo is the towing ship of Alien (1979), seven crew in hypersleep on the long haul home with an ore refinery in tow, woken early by a signal from LV-426 — and the place where the film’s creature hunts them.',
   ],
@@ -596,6 +868,20 @@ const ENTERPRISE_KELVIN: FictionAbout = {
       STARTREK_COM_KELVIN,
       'The Enterprise under construction at Riverside, as Star Trek (2009) shows it',
       'Kirk looks up at the Enterprise in its frame at the Riverside shipyard, Iowa, years before its launch.',
+      'https://www.startrek.com/news/star-trek-and-the-motion-picture-new-fans',
+    ),
+    officialStill(
+      'enterprise-at-saturn',
+      STARTREK_COM_KELVIN,
+      'The Enterprise at Saturn, as Star Trek (2009) shows it',
+      'The Enterprise rising out of Saturn’s rings to face Nero’s Narada.',
+      'https://www.startrek.com/news/enterprise-starfleets-finest-flagships',
+    ),
+    officialStill(
+      'enterprise-kelvin-bridge',
+      { ...STARTREK_COM_KELVIN, height: 267 },
+      'The Enterprise’s bridge, as Star Trek (2009) shows it',
+      'Spock and Kirk on the Enterprise’s white bridge, Chekov and Sulu at the helm and the bridge crew at their stations behind them.',
       'https://www.startrek.com/news/star-trek-and-the-motion-picture-new-fans',
     ),
   ],
@@ -623,6 +909,20 @@ const TMA_1: FictionAbout = {
       'Floyd’s party walking down into the floodlit pit toward the monolith, in the film’s lunar night.',
       'https://theasc.com/articles/filming-2001-a-space-odyssey',
     ),
+    publishedStill(
+      'tma-1-pit-and-mountains',
+      { studio: TURNER, site: 'NASA History', width: 576, height: 326 },
+      'The excavation at Tycho from above, as 2001 shows it',
+      'The floodlit pit from above its end: the monolith on its floor, suited figures walking down the ramp at the right, the Moon’s jagged mountains beyond the walls — a frame of the film.',
+      'https://www.nasa.gov/history/50-years-ago-1968-welcomed-2001/',
+    ),
+    publishedStill(
+      'tma-1-touched',
+      { studio: TURNER, site: 'Screen Rant', width: 640, height: 320 },
+      'TMA-1 touched, as 2001 shows it',
+      'A suited astronaut reaching out a gloved hand to the monolith’s black face, the floodlights glaring behind him — a frame of the film.',
+      'https://screenrant.com/2001-space-odyssey-most-breathtaking-moments-stanley-kubrick-sci-fi-classic/',
+    ),
   ],
   story: [
     'TMA-1 — Tycho Magnetic Anomaly One — is the black slab dug up on the Moon in 2001: A Space Odyssey (1968). Struck by the first sunlight in four million years, it sends one piercing signal toward Jupiter, and Discovery is sent after it.',
@@ -647,6 +947,13 @@ const BIG_BROTHER: FictionAbout = {
       'Big Brother over Jupiter, as 2010 shows it',
       'The monolith between Jupiter and Io, something bursting from its face, with the Leonov and Discovery before it — from the 1984 film.',
       'https://www.centauri-dreams.org/2020/07/31/the-peoples-space-odyssey-2010-the-year-we-make-contact/',
+    ),
+    publishedStill(
+      'discovery-leonov-and-the-dark-spot',
+      { studio: TURNER, site: 'Looper', width: 640, height: 360 },
+      'Discovery and the Leonov before Jupiter, as 2010 shows them',
+      'Discovery with the Leonov fastened along it, dark against Jupiter, as a black spot spreads over the planet at the left — from the 1984 film.',
+      'https://www.looper.com/355019/the-untold-truth-of-2010-the-year-we-make-contact/',
     ),
   ],
   story: [
@@ -682,7 +989,36 @@ const RAMA: FictionAbout = {
 
 const DISCOVERY: FictionAbout = {
   kind: 'Starship',
-  photos: [],
+  photos: [
+    publishedStill(
+      'discovery-in-space',
+      { studio: TURNER, site: 'American Cinematographer', width: 640, height: 287 },
+      'Discovery, as 2001: A Space Odyssey shows it',
+      'Discovery at full length among the stars, its engines nearest, the sphere of its command module at the far end — a frame of the film.',
+      'https://theasc.com/articles/filming-2001-a-space-odyssey',
+    ),
+    publishedStill(
+      'discovery-pod-bay',
+      { studio: TURNER, site: 'American Cinematographer', width: 640, height: 360 },
+      'Discovery’s pod bay, as 2001 shows it',
+      'The sphere of Discovery’s command module close up, a pod coming out of the lit pod bay, the long spine and its antenna beyond — a frame of the film.',
+      'https://theasc.com/articles/filming-2001-a-space-odyssey',
+    ),
+    publishedStill(
+      'discovery-and-leonov-at-io',
+      { studio: TURNER, site: 'Space.com', width: 640, height: 360 },
+      'Discovery and the Leonov, as 2010 shows them',
+      'The Leonov close in the foreground at the left, Discovery small beyond it, Jupiter above and Io’s orange surface below — from the 1984 film.',
+      'https://www.space.com/entertainment/space-movies-shows/looking-back-at-2010-the-criminally-underrated-sequel-to-2001-a-space-odyssey',
+    ),
+    publishedStill(
+      'discovery-against-the-light',
+      { studio: TURNER, site: 'Looper', width: 640, height: 359 },
+      'Discovery against a blaze of light, as 2010 shows it',
+      'Discovery seen from its sphere’s end, the spine and dish beyond, before a blazing light ringed in red — from the 1984 film.',
+      'https://www.looper.com/355019/the-untold-truth-of-2010-the-year-we-make-contact/',
+    ),
+  ],
   story: [
     'Discovery is the ship of 2001: A Space Odyssey (1968), sent to Jupiter after the signal TMA-1 sent there: Bowman and Poole awake, three scientists asleep, and HAL 9000, the computer that turns on them. In 2010: Odyssey Two (1982) and its film (1984) the Leonov finds it nine years later, adrift between Jupiter and Io by the monolith Big Brother, and brings HAL back.',
   ],
@@ -699,7 +1035,36 @@ const DISCOVERY: FictionAbout = {
 
 const ENDURANCE: FictionAbout = {
   kind: 'Starship',
-  photos: [],
+  photos: [
+    publishedStill(
+      'endurance-and-ranger',
+      { studio: INTERSTELLAR_STUDIO, site: 'DNEG, the film’s visual-effects house', width: 640, height: 467 },
+      'The Endurance and a Ranger, as Interstellar shows them',
+      'A Ranger docked at the Endurance’s hub among the ring’s modules, seen from below, Earth behind — the ship still in Earth orbit, before Saturn.',
+      'https://www.dneg.com/show/interstellar',
+    ),
+    publishedStill(
+      'endurance-at-saturn',
+      { studio: INTERSTELLAR_STUDIO, site: 'Looper', width: 640, height: 359 },
+      'The Endurance at Saturn, as Interstellar shows it',
+      'The Endurance a tiny ring beside Saturn’s dark limb, the rings in the lower right — a frame of the film.',
+      'https://www.looper.com/875821/the-most-pause-worthy-moments-in-interstellar/',
+    ),
+    publishedStill(
+      'endurance-in-the-wormhole',
+      { studio: INTERSTELLAR_STUDIO, site: 'Digital Trends', width: 640, height: 427 },
+      'The Endurance in the wormhole, as Interstellar shows it',
+      'The Endurance whole, its twelve modules in a ring about the hub, in the streaked pink light of the passage through the wormhole — a frame of the film.',
+      'https://www.digitaltrends.com/movies/interstellar-10-anniversary-feature/',
+    ),
+    publishedStill(
+      'endurance-and-lander-over-ice',
+      { studio: INTERSTELLAR_STUDIO, site: 'Looper', width: 640, height: 359 },
+      'The Endurance over an icy world, as Interstellar shows it',
+      'The Endurance from above over a white, icy world, debris spraying from it, a Lander small below it at the left — the page does not name the world. A frame of the film.',
+      'https://www.looper.com/875821/the-most-pause-worthy-moments-in-interstellar/',
+    ),
+  ],
   story: [
     'The Endurance is the ship of Interstellar (2014): a ring of twelve modules that NASA, in secret, sends through the wormhole near Saturn to follow the Lazarus missions to Gargantua’s planets. It carries two Rangers, the small craft that fly down to a planet and back, and a Lander, the heavy one, and spins for gravity.',
   ],
@@ -742,6 +1107,13 @@ const INTERSTELLAR_WORMHOLE: FictionAbout = {
       'The edge of the wormhole, the other galaxy smeared around it and the stars beside it streaked — cropped from the film by the visual-effects team who made it.',
       'https://arxiv.org/abs/1502.03809',
     ),
+    publishedStill(
+      'wormhole-close-with-endurance',
+      { studio: INTERSTELLAR_STUDIO, site: 'DNEG, the film’s visual-effects house', width: 640, height: 360 },
+      'The wormhole close to, as Interstellar shows it',
+      'The Endurance a small ring before the wormhole’s face, the dust clouds of the other galaxy bright through it and its edge curving below — DNEG’s image from the film.',
+      'https://www.dneg.com/news/visualizing-interstellars-wormhole',
+    ),
   ],
   story: [
     'In Interstellar (2014) a wormhole appears near Saturn, placed there — the film suggests — by someone in the future. Cooper’s crew takes the Endurance through it to the planets of the black hole Gargantua, in another galaxy, looking for a home for a dying Earth.',
@@ -766,6 +1138,20 @@ const TRISOLARIS: FictionAbout = {
       'The San-Ti world burnt, as 3 Body Problem shows it',
       'Sophon on the San-Ti world in a chaotic era, its ground molten after the three suns rose — from Netflix’s 3 Body Problem (2024), episode 3.',
       'https://vfxvoice.com/seizing-the-opportunity-to-visualize-the-3-body-problem/',
+    ),
+    publishedStill(
+      'trisolaris-suns',
+      { studio: '© Netflix', site: 'Post Magazine', width: 580, height: 247, note: 'Image from the series' },
+      'A sun in the San-Ti sky, as 3 Body Problem shows it',
+      'Sophon floating in a golden, cloudy sky before a great white sun, a second disc overlapping it — from Netflix’s 3 Body Problem (2024).',
+      'https://www.postmagazine.com/Press-Center/Daily-News/2024/-I-3-Body-Problem-I-VFX-producer-Steve-Kullback.aspx',
+    ),
+    publishedStill(
+      'trisolaris-pink-desert',
+      { studio: '© Netflix', site: 'Cartoon Brew', width: 640, height: 272, note: 'Image from the series' },
+      'The San-Ti world in the game, as 3 Body Problem shows it',
+      'A trail of footprints across a pink, cracked desert toward a pyramid on the horizon under a low sun, a robed figure on it — the San-Ti world as the series’ virtual-reality game shows it, Netflix’s 3 Body Problem (2024).',
+      'https://www.cartoonbrew.com/vfx/3-body-problem-vfx-supervisor-stefen-fangmeier-on-balancing-interplanetary-realities-in-netflixs-ambitious-new-sci-fi-series-239189.html',
     ),
   ],
   story: [
@@ -799,6 +1185,20 @@ const ARRAKIS: FictionAbout = {
       'Sand seas to the horizon, Paul and Chani small on a crest — from Dune: Part Two (2024).',
       'https://vfxvoice.com/?p=13144059',
     ),
+    publishedStill(
+      'arrakeen',
+      { studio: '© Legendary and Warner Bros. Entertainment Inc.', site: 'VFX Voice', width: 640, height: 446 },
+      'Arrakeen, as Dune shows it',
+      'Arrakeen from above, a city of terraced, slatted stone blocks filling a valley among bare rock mountains — from Denis Villeneuve’s Dune (2021).',
+      'https://vfxvoice.com/?p=13134336',
+    ),
+    publishedStill(
+      'arrakis-harvester',
+      { studio: '© Warner Bros. Entertainment Inc.', site: 'VFX Voice', width: 640, height: 302 },
+      'A spice harvester on Arrakis, as Dune: Part Two shows it',
+      'The struts and tracks of a spice harvester over open sand, dust rising, figures small beneath it — from Dune: Part Two (2024).',
+      'https://vfxvoice.com/?p=13144059',
+    ),
   ],
   story: [
     'Arrakis — Dune — is Frank Herbert’s desert planet (1965): no open water, its sand seas ridden by the giant sandworms whose spice makes interstellar travel possible. The Atreides are given it and betrayed on it; Paul becomes Muad’Dib, named for the desert mouse whose shape the Fremen see on the second moon.',
@@ -816,7 +1216,29 @@ const ARRAKIS: FictionAbout = {
 
 const CALADAN: FictionAbout = {
   kind: 'Planet',
-  photos: [],
+  photos: [
+    publishedStill(
+      'caladan-herald-ship',
+      { studio: '© 2021 Warner Bros. Entertainment Inc.', site: 'DNEG, the film’s visual-effects house', width: 640, height: 268 },
+      'Caladan, as Dune shows it',
+      'The Emperor’s herald’s round ship on a wet plain among Caladan’s forested mountains, the Atreides settlement below at the right — from Dune (2021).',
+      'https://www.dneg.com/show/dune',
+    ),
+    officialStill(
+      'caladan-beach',
+      { studio: '© Legendary and Warner Bros. Entertainment Inc.', name: 'warnerbros.com', width: 640, height: 270 },
+      'Caladan’s shore, as Dune shows it',
+      'Paul on a grey beach under a cliff, the sea and dark mountains beyond, boxy ships in the overcast sky — from Dune (2021).',
+      'https://www.warnerbros.com/movies/dune',
+    ),
+    publishedStill(
+      'caladan-assembly',
+      { studio: '© 2021 Warner Bros. Entertainment Inc.', site: 'VFX Voice', width: 640, height: 270 },
+      'The Atreides assembled on Caladan, as Dune shows it',
+      'The Atreides ranks drawn up on a wet stone court before the herald’s party, banners between them, forest and cliffs behind — from Dune (2021).',
+      'https://vfxvoice.com/?p=13134336',
+    ),
+  ],
   story: [
     'Caladan is the Atreides’ world in Frank Herbert’s Dune (1965), where Paul grows up: a world of seas, the family’s castle on its cliffs above the ocean, its people fishermen and growers of pundi rice. The novel opens there, the night before the family leaves it for Arrakis.',
   ],
@@ -833,7 +1255,29 @@ const CALADAN: FictionAbout = {
 
 const GIEDI_PRIME: FictionAbout = {
   kind: 'Planet',
-  photos: [],
+  photos: [
+    publishedStill(
+      'giedi-prime-arena',
+      { studio: '© Legendary and Warner Bros. Entertainment Inc.', site: 'DNEG, the film’s visual-effects house', width: 640, height: 448 },
+      'Giedi Prime, as Dune: Part Two shows it',
+      'The Harkonnen arena, colourless under the black sun, great ships along its stands and ranks massed on its floor — from Dune: Part Two (2024).',
+      'https://www.dneg.com/show/dune-part-two',
+    ),
+    publishedStill(
+      'giedi-prime-feyd-in-the-arena',
+      { studio: '© Legendary and Warner Bros. Entertainment Inc.', site: 'VFX Voice', width: 640, height: 338 },
+      'Feyd-Rautha in the Giedi Prime arena, as Dune: Part Two shows it',
+      'Feyd-Rautha raising a knife on the colourless arena floor, a fallen man at his feet, black stands crowded behind — from Dune: Part Two (2024).',
+      'https://vfxvoice.com/?p=13144059',
+    ),
+    publishedStill(
+      'giedi-prime-fireworks',
+      { studio: '© Legendary and Warner Bros. Entertainment Inc.', site: '/Film', width: 640, height: 359 },
+      'Fireworks over Giedi Prime, as Dune: Part Two shows it',
+      'Fireworks bursting like ink blots of white light over the Harkonnens’ black buildings at night — from Dune: Part Two (2024).',
+      'https://www.slashfilm.com/1645765/denis-villeneuve-dune-2-black-and-white-fireworks-goal/',
+    ),
+  ],
   story: [
     'Giedi Prime is the homeworld of House Harkonnen in Frank Herbert’s Dune (1965), the Atreides’ enemies: Baron Vladimir Harkonnen rules the Imperium’s spice from it until the Emperor gives Arrakis to Leto Atreides. By Heretics of Dune (1984), millennia later, it is called Gammu.',
   ],
@@ -845,6 +1289,144 @@ const GIEDI_PRIME: FictionAbout = {
   ],
   reality: [
     '36 Ophiuchi is real, three orange dwarfs 19.4 light years away: A and B, each about four-fifths of the Sun’s mass, on a 470-year orbit so eccentric they come within 6.5 AU of each other and swing out to some 150 (Irwin, Yang & Walker 1996), and C 4,400 AU off. No planet is known about any of them; a temperate one about B would be kept (Jankowski et al. 2026). The app draws A and B each on that orbit.',
+  ],
+};
+
+const INSTALLATION_04: FictionAbout = {
+  kind: 'Ring world',
+  photos: [
+    officialStill(
+      'installation-04-and-threshold',
+      { studio: HALO_STUDIO, name: 'Halo Waypoint', width: 640, height: 332 },
+      'Installation 04 and Threshold, as Halo: Campaign Evolved shows them',
+      'A Forerunner structure on a cliff over a beach, the ring’s band climbing into the sky before the pink giant Threshold — from the 2026 remake of the first game’s campaign; the studio’s watermark strip cut from its foot.',
+      'https://www.halowaypoint.com/news/introducing-halo-campaign-evolved',
+    ),
+    publishedStill(
+      'installation-04-marines-on-the-beach',
+      { studio: HALO_STUDIO, site: 'xbox.com', width: 640, height: 360, note: 'Image from the franchise' },
+      'Installation 04, as Halo: Combat Evolved Anniversary shows it',
+      'Marines moving up a beach from a landed Pelican, the ring’s band climbing into the sky at the left and the vast purple curve of Threshold above — a screenshot from the game’s store page.',
+      'https://www.xbox.com/en-US/games/store/halo-combat-evolved-anniversary/C1XFHQSGWGD1',
+    ),
+    publishedStill(
+      'installation-04-ring-over-the-sea',
+      { studio: HALO_STUDIO, site: 'xbox.com', width: 640, height: 360, note: 'Image from the franchise' },
+      'The ring over the sea, as Halo: Combat Evolved Anniversary shows it',
+      'A Forerunner structure on a beach, and beyond the sea the ring’s band rising from the horizon into the sky — a screenshot from the game’s store page.',
+      'https://www.xbox.com/en-US/games/store/halo-combat-evolved-anniversary/C1XFHQSGWGD1',
+    ),
+    publishedStill(
+      'installation-04-pelican-over-the-sea',
+      { studio: HALO_STUDIO, site: 'Halo Waypoint', width: 640, height: 273, note: 'Image from the franchise' },
+      'Over the ring’s sea, as Halo: Campaign Evolved shows it',
+      'The Master Chief at a Pelican’s open door over a wide sea, two more Pelicans flying beside — from the 2026 remake; the page does not say where on the ring. Its letterbox bars, with the studio’s watermark, cut off.',
+      'https://www.halowaypoint.com/news/introducing-halo-campaign-evolved',
+    ),
+  ],
+  story: [
+    'Installation 04, Alpha Halo, is the ring of Halo: Combat Evolved (Bungie, 2001): an ancient world in the shape of a band, ten thousand kilometres across, land and sea and sky on its inner face. In September 2552 the UNSC Pillar of Autumn, fleeing the fall of Reach, finds it hanging beside the gas giant Threshold, and the Master Chief learns what it was built for.',
+  ],
+  canon: [
+    'From Bungie’s and 343 Industries’ own books and site, as Halopedia’s footnotes cite them, all shown unverified until read at their source: 10,000 km across and 318 km wide, with 0.992 g, an air of nitrogen and oxygen at one atmosphere and its weather kept between −23 and 40 °C (Halo: The Essential Visual Guide, 2011); built about 97,445 BCE (Halo Waypoint); at the L1 point between Threshold and its largest moon, Basis (Halo Waypoint; the Sybex guide of 2001, from Bungie’s story bible). Threshold is the seventh and largest of Soell’s planets, 214,604 km across, with twelve moons (Halo Waypoint), “purplish-orange” in Halo: The Flood (2003). Soell has nine planets and an asteroid belt (Halo 5), lies in the Orion Arm, and is near ε Eridani (Halo Wars 2). The campaign ends with the ring destroyed.',
+  ],
+  invented: [
+    'Where Soell is: 20 light years from the real ε Eridani, in a direction seeded from its name; the canon says only that it is near. Its star: Sun-like, nobody gives its type. Threshold’s mass, Jupiter’s, and its orbit, at Jupiter’s distance from a Sun-like star. Basis: 2,500 km in radius, 500,000 km from Threshold, so that both fill the ring’s sky as the game shows them; at that distance the L1 point is 14,000 km from Basis. The ring is drawn still, its axis upright to Threshold’s orbit, so Soell lies in its plane and lights its inner face — as it turns, that face would pass from day to night; to give 0.992 g it would turn once every 75 minutes. Its walls, a twelfth of its width high, and its land — grass and forest, grey cliffs, snow, lakes and narrow seas under thin cloud — are this app’s own drawing, not the game’s art.',
+  ],
+  reality: [
+    'No such ring exists, but the idea is real engineering: a band spun for gravity, as Larry Niven’s far larger Ringworld (1970) and studies of space habitats since the 1970s have it. At 10,000 km across, turning for 0.992 g, its rim would move at 7 km/s; holding together against that asks for a material at the limit of what flawless carbon nanotubes could do in theory, and nothing made comes close.',
+  ],
+};
+
+const REACH: FictionAbout = {
+  kind: 'Planet',
+  photos: [
+    officialStill(
+      'reach-highlands',
+      { studio: HALO_STUDIO, name: 'xbox.com' },
+      'Reach, as Halo: Reach shows it',
+      'A Falcon over Reach’s misty highlands, a tower standing in the haze beyond — a screenshot from the game’s store page.',
+      'https://www.xbox.com/en-US/games/store/halo-reach/BTD24M1QCD56',
+    ),
+    publishedStill(
+      'reach-city-from-a-falcon',
+      { studio: HALO_STUDIO, site: 'xbox.com', width: 640, height: 359, note: 'Image from the franchise' },
+      'A city on Reach, as Halo: Reach shows it',
+      'A Spartan at a Falcon’s open side over a city’s towers in rain under a pink sky, the sea beyond — a screenshot from the game’s store page, which does not name the city.',
+      'https://www.xbox.com/en-US/games/store/halo-reach/9NLGW5MXWKJ6',
+    ),
+    publishedStill(
+      'reach-moon-at-night',
+      { studio: HALO_STUDIO, site: 'xbox.com', width: 640, height: 360, note: 'Image from the franchise' },
+      'Reach at night, as Halo: Reach shows it',
+      'A Spartan with a sniper rifle on a misty hillside among bare trees, a moon high in the sky and an aurora above — a soft 720p screenshot from the game’s store page, which does not say which moon it is.',
+      'https://www.xbox.com/en-US/games/store/halo-reach/BTD24M1QCD56',
+    ),
+  ],
+  story: [
+    'Reach is the human world of Halo: Reach (Bungie, 2010): the UNSC’s great military stronghold, where the Spartans were trained, and the planet whose fall to the Covenant in August 2552 the game follows to its end. Halo: Combat Evolved begins with the Pillar of Autumn escaping it.',
+  ],
+  canon: [
+    'From Bungie, as Halopedia’s footnotes cite it, all shown unverified until read at their source: the second planet of ε Eridani, with 1.08 g, a 27-hour day and a 390-day year (Bungie.net, 2010); 15,273 km across (Bungie, 2010); an air of oxygen and nitrogen at one atmosphere, from −26 to 42 °C (Halo: The Essential Visual Guide, 2011). Two moons: Csodaszarvas, the larger, ringed, with a thick air and solid ground, and Turul, the smaller, barren and barely round, captured long ago (Bungie.net; Halo: Reach). The Halo Encyclopedia puts ε Eridani 10.5 light years from the Sun, as it is.',
+  ],
+  invented: [
+    'Its mass, 1.55 Earths, worked out from Bungie’s gravity and diameter; its orbit, 0.98 AU, worked out from its 390-day year about ε Eridani’s measured mass, 0.82 Suns. Its plane, and its moons’, that of the real planet ε Eridani b. The moons’ sizes — Turul 150 km, Csodaszarvas 1,900 km — and their distances, 60,000 and 300,000 km, are chosen. The surfaces are this app’s own drawing.',
+  ],
+  reality: [
+    'ε Eridani is real: a young orange dwarf, under a billion years old, 10.5 light years away, a third as bright as the Sun. It has one known planet, ε Eridani b, a giant about Jupiter’s mass 3.5 AU out (Thompson et al. 2025), and two belts of dust. At Reach’s 0.98 AU it would get only a third of the sunlight Earth does: too cold for the world the game shows without a far stronger greenhouse than Earth’s. In 1960 Frank Drake listened to ε Eridani in the first search for alien radio signals; nothing was heard.',
+  ],
+};
+
+const GARGANTUA: FictionAbout = {
+  kind: 'Black hole',
+  photos: [
+    publishedStill(
+      'gargantua',
+      { studio: INTERSTELLAR_STUDIO, site: 'DNEG, the film’s visual-effects house', width: 640, height: 466 },
+      'Gargantua, as Interstellar shows it',
+      'The black hole nearly edge-on: its disc a bright line across the black shadow, and the far side of the disc bent up over it and down under it into a ring — DNEG’s image, made by tracing light through the hole’s curved space.',
+      'https://www.dneg.com/show/interstellar',
+    ),
+    publishedStill(
+      'gargantua-over-a-shallow-sea',
+      { studio: INTERSTELLAR_STUDIO, site: 'DNEG, the film’s visual-effects house', width: 640, height: 466 },
+      'Gargantua over Miller’s planet, as Interstellar shows it',
+      'Gargantua’s shadow and the arc of its disc filling the sky over a flat grey sea, a Ranger small on the water at the horizon — the page does not name the world; the film’s world of shallow sea is Miller’s.',
+      'https://www.dneg.com/show/interstellar',
+    ),
+    publishedStill(
+      'ranger-over-an-icy-world',
+      { studio: INTERSTELLAR_STUDIO, site: 'DNEG, the film’s visual-effects house', width: 640, height: 466 },
+      'A Ranger over an icy world, Gargantua beyond, as Interstellar shows them',
+      'A Ranger’s wing over a world of ice and frozen cloud, Gargantua blazing over its limb — the page does not name the world; the film’s icy one is Mann’s.',
+      'https://www.dneg.com/show/interstellar',
+    ),
+    publishedStill(
+      'millers-wave',
+      { studio: INTERSTELLAR_STUDIO, site: 'Looper', width: 640, height: 359 },
+      'A wave on Miller’s planet, as Interstellar shows it',
+      'A wave as high as a mountain range rising across the horizon of a grey sea under scattered cloud — Miller’s planet, which the page does not name. A frame of the film.',
+      'https://www.looper.com/875821/the-most-pause-worthy-moments-in-interstellar/',
+    ),
+    publishedStill(
+      'edmunds-planet-wreck',
+      { studio: INTERSTELLAR_STUDIO, site: 'Screen Rant', width: 640, height: 320 },
+      'Edmunds’ planet, as Interstellar shows it',
+      'Edmunds’ wrecked pod under fallen boulders, a tattered flag on a pole above it, a dry rocky plain and low hills beyond — a frame of the film.',
+      'https://screenrant.com/interstellar-edmunds-death-rockslide-blackhole-time-explained/',
+    ),
+  ],
+  story: [
+    'Gargantua is the black hole of Interstellar (Christopher Nolan, 2014), on the far side of the wormhole near Saturn. Three worlds go round it that the Lazarus missions scouted for a new home: Miller’s, so close to it that an hour there is seven years outside; Mann’s, frozen; and Edmunds’, where the film ends, Brand setting up the first camp.',
+  ],
+  canon: [
+    'Kip Thorne, the film’s scientific adviser, gives Gargantua 100 million times the Sun’s mass, a horizon about a billion kilometres round, and a spin within one part in 100 trillion of the most a black hole can have — what Miller’s time needs (The Science of Interstellar, 2014, as space.com’s excerpt prints it). The film’s images were made by tracing light through a spinning hole’s space, its spin there 0.6 of the most; its disc thin and “anemic”, about the Sun’s surface temperature, its Doppler shift — one side far brighter and bluer — left out by Nolan’s choice (James, von Tunzelmann, Franklin & Thorne 2015, as its summaries give it). The film gives Miller’s planet a shallow sea and waves as tall as mountains, Mann’s ice under frozen clouds, Edmunds’ rock and breathable air. All shown unverified until read in print.',
+  ],
+  invented: [
+    'Where it is: the film names no galaxy, only that the wormhole leads to another. Thorne likens Gargantua to the black hole at the centre of Andromeda, so it is put at the centre of a real spiral of Andromeda’s type and size, its distance measured, picked from the Cosmicflows-4 catalogue by a seed: ESO 328-41, 208 million light years away. It is drawn without spin — the hole this app’s lensing knows — so its horizon is 295 million km across, twice Thorne’s, and its shadow and disc are traced ray by ray, without Doppler shift as in the film. The disc runs from 3.6 to 12 horizons in its galaxy’s plane. Miller’s world goes round at 3.1 horizons, just inside the disc’s edge, where about this hole time runs 1.39 times slower, not the film’s 61,000; Edmunds’ at 2,090 AU, where the disc — 4.4 million Suns’ light at 4,500 K — gives Earth’s sunlight; Mann’s three times farther, with a ninth of it. The worlds’ sizes, Earth’s; their surfaces, this app’s drawing.',
+  ],
+  reality: [
+    'Black holes of 100 million Suns are real and common at the centres of big galaxies: Andromeda’s has some 140 million. The film’s images are among the most exact ever made of one and gave Thorne and its visual-effects team two papers. The first image of a real black hole, M87* by the Event Horizon Telescope in 2019, shows the same thing, a ring of light bent round a shadow. No planet is known about any black hole, and the discs of real ones this big that feed are far hotter than the film’s, shining in ultraviolet and X-rays.',
   ],
 };
 
@@ -877,4 +1459,7 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   arrakis: ARRAKIS,
   caladan: CALADAN,
   'giedi-prime': GIEDI_PRIME,
+  'installation-04': INSTALLATION_04,
+  reach: REACH,
+  gargantua: GARGANTUA,
 };

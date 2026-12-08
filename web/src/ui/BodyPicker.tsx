@@ -11,8 +11,7 @@ import {
   inAlphaCen,
   type AlphaCenKey,
 } from '../core/alphaCenBodies.ts';
-import { fictionEntryOfBody, fictionOf, fictionShipOf, inFictionGalaxy, realAnchorOf } from '../core/fiction.ts';
-import { STAR_WARS_GALAXY } from '../core/starWars.ts';
+import { fictionEntryOfBody, fictionGalaxyOf, fictionOf, fictionShipOf, inFictionGalaxy, realAnchorOf } from '../core/fiction.ts';
 import { FictionTag } from './FictionTag.tsx';
 import { allPlanetarySystems, planetarySystemOf } from '../core/planetarySystems.ts';
 import { BLACK_HOLE_SYSTEMS, blackHoleSystemOf, type BlackHoleSystem } from '../core/blackHoles.ts';
@@ -403,11 +402,12 @@ export function BodyPicker({
   const inOtherGalaxy = focusBody.kind === 'galaxy' || focusBody.kind === 'structure';
   // A fictional galaxy's (Star Wars', core/starWars.ts): none of our levels is above it but the
   // observable universe; its galaxy and its star are its crumbs.
-  const fictionGalaxy = inFictionGalaxy(focus);
+  const fictionGalaxyCrumb = fictionGalaxyOf(focus);
+  const fictionGalaxy = fictionGalaxyCrumb !== null;
   let fictionStar: BodyDefinition | null = null;
   if (fictionGalaxy) {
     for (let id: BodyId | null = focusBody.parent; id !== null; id = store.body(id).parent) {
-      if (store.body(id).kind === 'star') {
+      if (store.body(id).kind === 'star' || store.body(id).kind === 'black-hole') {
         fictionStar = store.body(id);
         break;
       }
@@ -610,13 +610,10 @@ export function BodyPicker({
           <Caret open={universeOpen} />
         </button>
         {!endsAt(0) && <Separator />}
-        {fictionGalaxy && (
+        {fictionGalaxyCrumb !== null && (
           <>
-            <span
-              title={`Star Wars’ galaxy, laid on the real ${STAR_WARS_GALAXY.name}: invented, the canon names no galaxy`}
-              style={{ ...crumbStyle, color: OUTER_CRUMB, cursor: 'default' }}
-            >
-              Star Wars Galaxy
+            <span title={fictionGalaxyCrumb.title} style={{ ...crumbStyle, color: OUTER_CRUMB, cursor: 'default' }}>
+              {fictionGalaxyCrumb.label}
             </span>
             <Separator />
           </>

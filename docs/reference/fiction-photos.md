@@ -3,39 +3,46 @@
 Each fictional thing's page (`web/src/descriptions/fiction/abouts.ts`) may show only the works' own
 images — film stills or the official studio / franchise sites' images, or where those have none a real
 frame or publicity still as a named page published it (Maxi, 2026-12-02) — credited to the studio,
-small (`web/public/photos/fiction/film/`, ≤ 640 px for the page, ≤ 1600 px large). Never fan art,
-never artists' impressions, never AI images. Where none is official, the page goes without.
+small (`web/public/photos/fiction/film/`, ≤ 640 px for the page, ≤ 800 px large). Never fan art,
+never artists' impressions, never AI images.
+
+**Three images or more per page** (Maxi, 2026-12-07), wherever that many exist; abouts.test.ts holds
+the few that fall short to their count. Where the thing itself is never shown, a scene tied to it will
+do — Erid's page shows Eridians — and a frame of a GIF of the film from a named page is acceptable.
 
 Kept up to date with each fiction step: what each page has, and what it still lacks.
 
-| Page | Photos | Status | What is still wanted |
-| --- | --- | --- | --- |
-| Pandora | 3 | ✓ | — |
-| Polyphemus | 1 | ✓ | — |
-| Polyphemus' moons and Trojans | 1 | ✓ | Polyphemus with its moons (shared with Polyphemus' page) |
-| Adrian | 1 | ✓ | — |
-| Hail Mary | 2 | ✓ | — |
-| Petrova line | 0 | missing | a still of the Petrova line from the 2026 film, if one is published officially |
-| Erid | 0 | missing | none official: the film does not show Erid from space |
-| Vulcan | 2 | ✓ | — |
-| Blip-A | 2 | ✓ | — |
-| Death Star | 1 | ✓ | starwars.com Databank: the station from the film (© Lucasfilm Ltd.) |
-| Death Star II | 0 | missing | the Databank's main image is the wreck's interior (The Rise of Skywalker), not the station: rejected. Wanted: the half-built station over Endor from Return of the Jedi |
-| Yavin system | 1 | ✓ | starwars.com Databank, Yavin 4: the temple with Yavin in the sky (© Lucasfilm Ltd.). Still wanted: Yavin Prime from space |
-| Endor system | 1 | ✓ | starwars.com Databank, Endor: the forest with an AT-ST (© Lucasfilm Ltd.). Still wanted: the moon from space, with the Death Star II |
-| LV-426 | 0 | missing | 20th Century Studios' Alien page has the crew inside the derelict, not LV-426 itself: not proposed. Wanted: LV-426 from orbit or its surface in the storm |
-| Nostromo | 0 | missing | no official exterior still found (20th Century Studios' pages show interiors and crew). Wanted: the Nostromo towing the refinery |
-| USS Enterprise (Kelvin) | 1 | ✓ | startrek.com: the Enterprise under construction at Riverside (© Paramount Pictures and CBS Studios). Still wanted: the ship in space |
-| TMA-1 | 1 | ✓ | American Cinematographer: the party walking down into the excavation, a frame of the film (© Turner Entertainment Co.). Still wanted: the sun over the monolith, the famous shot |
-| Big Brother | 1 | ✓ | Centauri Dreams: the monolith over Jupiter with the Leonov and Discovery, a frame of the 1984 film (© Turner Entertainment Co.), only 550 px wide. Wanted: a larger copy of the same shot |
-| Rama | 0 | missing | none official: no film was made, and the books’ covers are illustrators’ own pictures, not used. Maxi to look |
-| The wormhole (Interstellar) | 2 | ✓ | Smithsonian Magazine: the whole wormhole with the Endurance, a trailer frame (© Paramount Pictures and Warner Bros. Entertainment Inc.); James et al. 2015 fig. 12, its edge (© Warner Bros., CC BY-NC-ND 3.0). Still wanted: the wormhole beside Saturn |
-| The Endurance (with the Ranger and the Lander) | 0 | missing | a frame of the Endurance from Interstellar (2014): the ring near Saturn, or with a Ranger docking |
-| Discovery | 0 | missing | a frame of Discovery from 2001 (1968) — the ship crossing toward Jupiter — or from 2010 (1984) beside Big Brother |
-| Trisolaris | 1 | ✓ | VFX Voice: the San-Ti world molten after the three suns rose, Netflix’s 3 Body Problem (© Netflix). Still wanted: its sky with three suns, or the planet from space |
-| Arrakis | 2 | ✓ | DNEG: a sandworm in the deep desert, Dune 2021 (© Legendary and Warner Bros.); VFX Voice: the dunes, Dune: Part Two (© Warner Bros.). Still wanted: Arrakis from space |
-| Caladan | 0 | missing | a frame of Caladan from Dune (2021): the castle on its cliffs over the sea, or the world from space |
-| Giedi Prime | 0 | missing | a frame of Giedi Prime from Dune: Part Two (2024), under its black sun |
-| LV-223 | 0 | missing | MPC's publicity stills on fxguide (June 2012) show the Prometheus passing the ringed giant, not LV-223 itself: not proposed. Wanted: LV-223 from orbit or its valley with the Engineers' structures |
+| Page | Photos | What is still wanted |
+| --- | --- | --- |
+| Pandora | 3 | — |
+| Polyphemus | 4 | a frame of the films themselves showing it whole; of the two new, one may be a concept painting (Pandorapedia, Cove of the Ancestors) and one a frame of the licensed game |
+| Polyphemus' moons and Trojans | 3 | an image from the films with its moons; the two new are frames of the licensed game (Pandorapedia) |
+| Adrian | 2 | a third image of the planet; the only other published still (TheWrap) is the same shot as `adrian-from-orbit` |
+| Hail Mary | 4 | — |
+| Petrova line | 3 | an official still of the Sun–Venus line itself; the two Cinemaholic frames are uncaptioned, set under its Petrova heading |
+| Erid | 3 | none of the planet: the film does not show Erid from space. Eridians only — the classroom and the clock by sound are frames of GIFs from the Tumblr blog movie gifs (Maxi's link); the originals kept outside the repo |
+| Vulcan | 4 | an image of the original series' Vulcan; the two new are the Kelvin timeline's (startrek.com), said so |
+| Blip-A | 3 | an exterior beyond the two stills; the bronze tunnel is not named on its page (TheWrap) |
+| Death Star | 4 | — |
+| Death Star II | 3 | the whole half-built station from space (only a 5.4:1 banner and a CG Databank render found, not used). Its frame over Endor is shared with Endor's page |
+| Yavin system | 3 | Yavin itself, whole, from space |
+| Endor system | 4 | the gas giant Endor in the moon's sky |
+| LV-426 | 3 | the surface in the storm, or the derelict from outside — American Cinematographer refuses scripted downloads. The Nostromo over the planetoid is a publicity still from Propstore's blog (a memorabilia house) |
+| Nostromo | 3 | the Nostromo towing the refinery |
+| LV-223 | 5 | LV-223 itself from orbit; fxguide's ringed planet does not say which world it is |
+| USS Enterprise (Kelvin) | 3 | a second exterior of the ship in flight, from startrek.com |
+| TMA-1 | 3 | the sun over the monolith, the famous shot |
+| Big Brother | 2 | Max's pod at the monolith, or the monolith with Jupiter behind, larger than ~160 px; a larger copy of the Centauri Dreams shot |
+| Rama | 0 | none possible: no film was made, and the books' covers are illustrators' own pictures, not used |
+| The wormhole (Interstellar) | 3 | the wormhole beside Saturn |
+| The Endurance (with the Ranger and the Lander) | 4 | — (the Saturn frame is dark and small; a closer one would be better) |
+| Discovery | 4 | a frame of Discovery beside Big Brother, from 2010 |
+| Trisolaris | 3 | the planet from space; its three suns at once |
+| Arrakis | 4 | Arrakis from space |
+| Caladan | 3 | the castle on its cliffs; the world from space |
+| Giedi Prime | 3 | the world from space; the city by day under the black sun |
+| Installation 04 (with Soell, Threshold and Basis) | 4 | the whole ring from space with Threshold, from the 2001 game |
+| Reach (with Turul and Csodaszarvas) | 3 | Reach from space; Csodaszarvas named in its sky |
+| Gargantua (with Miller's, Mann's and Edmunds' planets) | 5 | Brand's camp on Edmunds' planet; Mann's planet from its surface |
 
-Downloads need Maxi's yes, file by file (name, source, size) before anything is fetched.
+Downloads need Maxi's yes; he gave it for the fiction pages' photos (2026-12-02, 2026-12-07).

@@ -54,14 +54,15 @@ describe('fiction’s abouts', () => {
   it('show only the works’ own images: in film/, credited to a studio, sourced, small', () => {
     const publicDir = join(import.meta.dirname, '../../../public');
     for (const key of Object.keys(FICTION_ABOUTS) as (keyof typeof FICTION_ABOUTS)[]) {
-      // An about may have none: the Petrova line's, Erid's.
       for (const photo of FICTION_ABOUTS[key].photos) {
         expect(photo.origin, photo.file).toBe('film');
         for (const file of [photo.file, photo.largeFile]) {
           expect(file, key).toMatch(/^photos\/fiction\/film\//);
           expect(existsSync(join(publicDir, file)), file).toBe(true);
         }
-        expect(photo.credit, photo.file).toMatch(/^© (.*Studios|Lucasfilm Ltd\.|Turner Entertainment Co\.|Netflix|.*Warner Bros\. Entertainment Inc\.)$/);
+        expect(photo.credit, photo.file).toMatch(
+          /^© (.*Studios|Lucasfilm Ltd\.|Turner Entertainment Co\.|Netflix|.*Warner Bros\. Entertainment Inc\.|\d{4} Twentieth Century Fox Film Corporation|Microsoft Corporation)$/,
+        );
         // A page it is from, or the author's own supply, said so.
         if (photo.sourceUrl !== SUPPLIED_BY_AUTHOR) expect(photo.sourceUrl, photo.file).toMatch(/^https:\/\//);
         // Shown small, for illustration: 800 pixels wide at most, the thumbnail 640.
@@ -70,14 +71,28 @@ describe('fiction’s abouts', () => {
       }
     }
     expect(FICTION_ABOUTS['polyphemus-family'].photos.length).toBeGreaterThan(0);
-    expect(FICTION_ABOUTS.petrova.photos).toEqual([]);
-    // Star Trek's from its official site; the Blip-A's two from the film; none yet for Erid.
-    expect(FICTION_ABOUTS.vulcan.photos.map((photo) => photo.credit)).toEqual(['© CBS Studios', '© CBS Studios']);
-    expect(FICTION_ABOUTS.erid.photos).toEqual([]);
-    expect(FICTION_ABOUTS['blip-a'].photos.map((photo) => [photo.credit, photo.filmNote])).toEqual([
-      ['© Amazon MGM Studios', 'Image from the film'],
-      ['© Amazon MGM Studios', 'Image from the film'],
-    ]);
+    // Star Trek's from its official site, the Kelvin films' credited as it credits them; the Blip-A's from the film.
+    expect(new Set(FICTION_ABOUTS.vulcan.photos.map((photo) => photo.credit))).toEqual(
+      new Set(['© CBS Studios', '© Paramount Pictures and CBS Studios']),
+    );
+    for (const photo of FICTION_ABOUTS['blip-a'].photos) {
+      expect([photo.credit, photo.filmNote], photo.file).toEqual(['© Amazon MGM Studios', 'Image from the film']);
+    }
+  });
+
+  it('show three images or more each, but where no more were found (Maxi, 2026-12-07)', () => {
+    // Rama was never filmed, and its books' covers are illustrators' own; Adrian's and Big
+    // Brother's other frames are the same shots again or too small (docs/reference/fiction-photos.md).
+    const fewer: Partial<Record<keyof typeof FICTION_ABOUTS, number>> = { rama: 0, adrian: 2, 'big-brother': 2 };
+    for (const key of Object.keys(FICTION_ABOUTS) as (keyof typeof FICTION_ABOUTS)[]) {
+      const count = FICTION_ABOUTS[key].photos.length;
+      if (key in fewer) expect(count, key).toBe(fewer[key]);
+      else expect(count, key).toBeGreaterThanOrEqual(3);
+    }
+    // No image shown twice, but the two that show both pages' things.
+    const files = Object.values(FICTION_ABOUTS).flatMap((about) => about.photos.map((photo) => photo.file));
+    const shared = new Set(files.filter((file, i) => files.indexOf(file) !== i));
+    expect(shared).toEqual(new Set(['photos/fiction/film/polyphemus-and-moons.webp', 'photos/fiction/film/death-star-ii-over-endor.webp']));
   });
 
   it('are kept apart from the real descriptions', () => {

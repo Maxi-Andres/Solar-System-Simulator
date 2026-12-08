@@ -21,6 +21,17 @@ const AU_KM = 149_597_870.7;
 const GM_SUN_KM3_S2 = 1.32712440018e11;
 const Y: Vec3 = { x: 0, y: 1, z: 0 };
 
+/** The star a body goes round in the end: up its parents to the first star -- the Sun, or Soell. */
+function starOf(store: EphemerisStore, id: BodyId): BodyId {
+  let at = id;
+  for (let steps = 0; steps < 8 && store.body(at).kind !== 'star'; steps += 1) {
+    const parent = store.body(at).parent;
+    if (parent === null) return 'sun';
+    at = parent;
+  }
+  return store.body(at).kind === 'star' ? at : 'sun';
+}
+
 /** What is posed: a placement's state and the way it faces, kept between calls. */
 export class Placed {
   #up: Vec3 = { x: 0, y: 0, z: 1 };
@@ -159,7 +170,9 @@ export class Placed {
     const up = this.#up;
     // A ship seen at a slant from nearer: it shows foreshortened, and from six of its sizes it is a speck.
     const ship = this.placement.kind === 'lagrange' && this.record.look.kind === 'ship';
-    const km = (ship ? 2.5 : 6) * this.#halfKm;
+    // A ring world from beyond its moon, off to the side, so the moon does not stand between.
+    const ring = this.placement.kind === 'lagrange' && this.record.look.kind === 'ring';
+    const km = (ship ? 2.5 : ring ? 5.5 : 6) * this.#halfKm;
     let d: Vec3;
     if (this.placement.kind === 'surface') {
       // In front of its face, a little above it.
@@ -168,11 +181,21 @@ export class Placed {
       // Its faces to the planet and the moon, each some 20° across from L1, and whichever side of
       // them faces it the Sun lights the other's: from the moon's side when the planet's face is
       // lit, the planet behind it; otherwise from the planet's side, the moon behind it.
-      // The Sun's way from the planet, which is known before the moon's table is in.
-      const sun = this.store.stateRelativeTo('sun', this.placement.planet, this.#lastJd);
+      // Its star's way from the planet, which is known before the moon's table is in.
+      const star = starOf(this.store, this.placement.planet);
+      const sun = this.store.stateRelativeTo(star, this.placement.planet, this.#lastJd);
       const planetLit = sun === null || dot(sun.position, bow) > 0;
       const toward = planetLit ? bow : scale(bow, -1);
-      d = ship
+      // Across its axis, on its star's side: what faces the camera is lit, not seen against the light.
+      const side = cross(up, bow);
+      const across = sun !== null && dot(sun.position, side) < 0 ? scale(side, -1) : side;
+      d = ring
+        ? // A ring world, its axis the orbit's pole, the line to its moon in its plane: from the moon's
+          // side when the planet's face is lit, the planet behind it -- the picture the work gives --
+          // otherwise from the planet's, the lit moon behind it; well above its plane, so it shows
+          // as an open ellipse, toward its star, and beyond the moon, which stands off to one side.
+          normalize(add(add(scale(across, 0.35), scale(toward, 0.75)), scale(up, 0.55)))
+        : ship
         ? // A ship, long along its bow (Discovery): 35° off its axis, toward its side, so it is seen
           // at length -- along its axis only its end would show -- with the lit disc still in view
           // behind it, off to one side.

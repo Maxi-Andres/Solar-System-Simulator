@@ -39,7 +39,10 @@ export type FictionAboutKey =
   | 'trisolaris'
   | 'arrakis'
   | 'caladan'
-  | 'giedi-prime';
+  | 'giedi-prime'
+  | 'installation-04'
+  | 'reach'
+  | 'gargantua';
 
 /** The records with a page of their own, by the same name. */
 const OWN_PAGES: ReadonlySet<string> = new Set([
@@ -66,9 +69,12 @@ const OWN_PAGES: ReadonlySet<string> = new Set([
   'arrakis',
   'caladan',
   'giedi-prime',
+  'installation-04',
+  'reach',
+  'gargantua',
 ]);
 
-/** Star Wars' systems, one page each for the star and its worlds. */
+/** Systems with one page for the star and its worlds: Star Wars', Halo's; and ships that share one. */
 const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   'yavin-star': 'yavin',
   'yavin-prime': 'yavin',
@@ -82,6 +88,14 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   'arrakis-second-moon': 'arrakis',
   'interstellar-ranger': 'endurance',
   'interstellar-lander': 'endurance',
+  soell: 'installation-04',
+  threshold: 'installation-04',
+  basis: 'installation-04',
+  turul: 'reach',
+  csodaszarvas: 'reach',
+  miller: 'gargantua',
+  mann: 'gargantua',
+  edmunds: 'gargantua',
 };
 
 /** What each page is called on the way into it ("Read about …"). */
@@ -113,6 +127,9 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   arrakis: 'Arrakis',
   caladan: 'Caladan',
   'giedi-prime': 'Giedi Prime',
+  'installation-04': 'Installation 04',
+  reach: 'Reach',
+  gargantua: 'Gargantua',
 };
 
 /**
