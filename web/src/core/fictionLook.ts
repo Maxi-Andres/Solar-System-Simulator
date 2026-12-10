@@ -102,7 +102,6 @@ export type FictionLook =
         | 'brethren-moon'
         | 'battle-barge'
         | 'strike-cruiser'
-        | 'baleful-edict'
         | 'omnissiah'
         | 'firestorm';
     }

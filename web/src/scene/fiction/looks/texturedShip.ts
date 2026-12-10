@@ -58,7 +58,6 @@ export type TexturedDesign =
   | 'brethren-moon'
   | 'battle-barge'
   | 'strike-cruiser'
-  | 'baleful-edict'
   | 'omnissiah'
   | 'firestorm'
   | 'colony-open'
@@ -120,12 +119,10 @@ const BRONZE: Rgb = [0.2, 0.1, 0.045];
 /**
  * The Warhammer 40,000 ships' paints, linear RGB albedo. The Imperial Fists' and the Navy's measured
  * off Battlefleet Gothic: Armada's own stills (the photos on their about pages) and brought down from
- * lit, tonemapped values to a paint's; the Grey Knights' and the Mechanicus's
- * in Games Workshop's colours for them. Each: flank, deck, keel, band, recess, gilt, prow, ram, engine.
+ * lit, tonemapped values to a paint's; the Mechanicus's in Games Workshop's colours for it. Each: flank, deck, keel, band, recess, gilt, prow, ram, engine.
  */
 const PALETTES = {
   imperialFists: [[0.38, 0.25, 0.085], [0.45, 0.31, 0.11], [0.12, 0.08, 0.05], [0.38, 0.25, 0.085], [0.02, 0.015, 0.012], BRONZE, [0.38, 0.25, 0.085], BRONZE, ENGINE],
-  greyKnights: [[0.3, 0.32, 0.34], [0.36, 0.38, 0.4], [0.06, 0.06, 0.07], [0.3, 0.32, 0.34], [0.02, 0.02, 0.025], GOLD, [0.3, 0.32, 0.34], GOLD, ENGINE],
   navy: [[0.038, 0.037, 0.043], [0.047, 0.046, 0.053], [0.015, 0.015, 0.018], [0.2, 0.01, 0.006], [0.012, 0.012, 0.014], GOLD, [0.2, 0.01, 0.006], GOLD, ENGINE],
   mechanicus: [[0.22, 0.012, 0.008], [0.26, 0.015, 0.01], [0.03, 0.025, 0.025], [0.05, 0.045, 0.04], [0.015, 0.012, 0.01], [0.35, 0.18, 0.06], [0.22, 0.012, 0.008], [0.35, 0.18, 0.06], ENGINE],
 } satisfies Record<string, Palette>;
@@ -325,22 +322,11 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
   },
   // The Warhammer 40,000 ships (models-source/warhammer/SOURCE.md), painted by kind in each ship's
   // own colours (PALETTES): bounds from the built files, each up along z. The battle barge is
-  // jimjimjimmyjim's Baleful Edict, for the Imperial Fists' barge as for the Grey Knights' own; the
-  // strike cruiser is his; the Firestorm his; the Mechanicus ship MrMetalhorrore's.
+  // jimjimjimmyjim's (his file is the game's Baleful Edict); the strike cruiser is his; the Firestorm
+  // his; the Mechanicus ship MrMetalhorrore's.
   'battle-barge': {
     painted: true,
     palette: PALETTES.imperialFists,
-    file: 'fiction/battle-barge.glb',
-    centre: new THREE.Vector3(0, -0.142, 0.042),
-    size: 1.082,
-    forward: new THREE.Vector3(0, -1, 0),
-    up: new THREE.Vector3(0, 0, 1),
-    emissiveGain: 0,
-    baseFloor: 0,
-  },
-  'baleful-edict': {
-    painted: true,
-    palette: PALETTES.greyKnights,
     file: 'fiction/battle-barge.glb',
     centre: new THREE.Vector3(0, -0.142, 0.042),
     size: 1.082,

@@ -52,7 +52,7 @@ Kept up to date with each fiction step: what each page has, and what it still la
 | Solomon (Gundam) | 3 | a large official exterior of the rock; two of the three are 180–400 px frames from gundam-official.com's strips |
 | The Gundam and the Zaku (Gundam) | 4 | the two in space as drawn here, beside a colony: no single official frame shows it |
 | A Baoa Qu (Gundam) | 3 | a larger frame from the 1979 series; its episode 42 frame is 180 px |
-| The Space Marines in the Solar System (Warhammer 40,000) | 4 | the Grey Knights’ Baleful Edict by name (Battlefleet Gothic: Armada, Space Marines expansion, Steam) |
+| The Space Marines in the Solar System (Warhammer 40,000) | 4 | — |
 | Mars, the Mechanicus’s forge world (Warhammer 40,000) | 3 (Imperial Navy cruisers) | the Mechanicus’s ship (a modeller’s own design: none can exist); the Ring of Iron; a Firestorm by name |
 | Tau Volantis, with the Brethren Moon (Dead Space 3) | 6 | — (the planet from space, the moon whole, awake and in art, from the Dead Space Wiki's file pages) |
 | The BFG-10000 (Doom Eternal) | 3 | an official image: these are the game’s frames as DoomWiki published them; Steam’s and bethesda.net’s screenshots are all fights and rooms |

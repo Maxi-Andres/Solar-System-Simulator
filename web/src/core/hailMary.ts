@@ -222,7 +222,7 @@ const IN_ORBIT = { centrifuge: true } as const;
 const UNDER_THRUST = { centrifuge: false } as const;
 
 /** Ships about a world framed broadside rather than from their star (StationBody.framing): Warhammer 40,000's. */
-const BROADSIDE: ReadonlySet<string> = new Set(['battle-barge', 'strike-cruiser', 'baleful-edict', 'omnissiah', 'firestorm']);
+const BROADSIDE: ReadonlySet<string> = new Set(['battle-barge', 'strike-cruiser', 'omnissiah', 'firestorm']);
 
 /**
  * A ship parked on a voyaging one's orbit (fiction.ts FictionParking): the Blip-A, a few hundred

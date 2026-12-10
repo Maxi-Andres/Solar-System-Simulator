@@ -116,7 +116,7 @@ export const fictionSection: AboutSection = {
         GameHorizons’ “BFG 10000 (Doom Eternal, Custom Mesh)” (Sketchfab, CC BY 4.0), a model of the author’s own
         and not the game’s, re-encoded and compressed, nothing removed; and Dead Space 3’s Brethren Moon, Christian Day’s
         “Brethren Moons - Dead Space!” (Sketchfab, CC BY 4.0), sculpted by him, compressed the same way. Warhammer 40,000’s ships are players’ shared models, every triangle kept,
-        painted here and compressed — jimjimjimmyjim’s Baleful Edict and strike cruiser (Thingiverse, CC BY 4.0)
+        painted here and compressed — jimjimjimmyjim’s battle barge and strike cruiser (Thingiverse, CC BY 4.0)
         and Firestorm frigate (Thingiverse, CC BY-SA 4.0), which by their files look taken from Battlefleet
         Gothic: Armada’s own models, and MrMetalhorrore’s Pride of the Omnissiah (Sketchfab, CC BY 4.0). Halo’s ring, the monoliths,
         Rama and the wormhole, Prey’s Pytheas, and Gundam’s fortresses Solomon and A Baoa Qu are shapes of this

@@ -120,7 +120,6 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   'brethren-moon': 'tau-volantis',
   'imperial-fists-strike-cruiser': 'imperial-fists-battle-barge',
   'firestorm-frigate': 'pride-of-the-omnissiah',
-  'baleful-edict': 'imperial-fists-battle-barge',
   miller: 'gargantua',
   mann: 'gargantua',
   edmunds: 'gargantua',

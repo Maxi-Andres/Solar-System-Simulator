@@ -6,7 +6,7 @@ None of these is Games Workshop's own release. They were downloaded on 2026-12-0
 
 | Ship(s) in the app | Model | Author | Source | Licence | File here |
 | --- | --- | --- | --- | --- | --- |
-| Imperial Fists battle barge; the Grey Knights' Baleful Edict | `ShipPawn_BalefulEdict_Mesh.stl`, from "bfg ships" | jimjimjimmyjim | https://www.thingiverse.com/thing:5736614 | CC BY 4.0 | `bfg-ships-5736614.zip` |
+| Imperial Fists battle barge | `ShipPawn_BalefulEdict_Mesh.stl`, from "bfg ships" | jimjimjimmyjim | https://www.thingiverse.com/thing:5736614 | CC BY 4.0 | `bfg-ships-5736614.zip` |
 | Imperial Fists strike cruiser | "cruiser strike class - bfg - imperium" | jimjimjimmyjim | https://www.thingiverse.com/thing:4135558 | CC BY 4.0 | `strike-cruiser-4135558.zip` |
 | Firestorm-class frigate | "firestorm_frigate" | jimjimjimmyjim | https://www.thingiverse.com/thing:7302315 | CC BY-SA 4.0 | `firestorm-frigate-7302315.zip` |
 | Pride of the Omnissiah (Adeptus Mechanicus) | "PRIDE OF THE OMNISIA WARHAMMER 40000", the original STL | MrMetalhorrore | https://sketchfab.com/3d-models/pride-of-the-omnisia-warhammer-40000-9d302fc7feaf405ea1734b08492f3eeb | CC BY 4.0 | `pride-of-the-omnissiah.zip` (an STL in a zip in a zip) |
@@ -28,10 +28,10 @@ The Pride of the Omnissiah is a 13-year-old's own design, made over a year and s
 
 None of the files has colours, so each face is given a kind of paint by where it is on the hull: flank, deck, keel, band, recess, gilt, prow, ram or engine. The kind is stored in the vertex colours, with the face's ambient occlusion: rays are marched through the model voxelised, so the gun decks and the roots of the towers are in shadow.
 
-The app's shader paints each kind in a ship's own colours (`PALETTES` in `web/src/scene/fiction/looks/texturedShip.ts`), so one file can serve more than one ship (the barge serves the Imperial Fists and the Grey Knights):
+The app's shader paints each kind in a ship's own colours (`PALETTES` in `web/src/scene/fiction/looks/texturedShip.ts`), so one file could serve more than one ship. The barge served the Grey Knights' Baleful Edict at Titan too, until it was dropped (2026-12-10) for showing the same ship twice:
 - **Imperial Fists:** measured off *Battlefleet Gothic: Armada*'s stills.
 - **The Navy:** measured off *Armada 2*'s stills.
-- **The Grey Knights and the Mechanicus:** in Games Workshop's colours for them.
+- **The Mechanicus:** in Games Workshop's colours for it.
 
 ```
 cd models-source/warhammer
