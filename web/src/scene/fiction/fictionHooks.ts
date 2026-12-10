@@ -23,7 +23,7 @@ export interface FictionMakers {
   /** Its haze and rings, about it in its radii, sharing `material`'s uniforms; null for none. */
   readonly extras: (look: WorldLook, material: THREE.Material) => FictionObject | null;
   /** Anything else -- a ship -- at unit size (fictionLooks.ts createFictionObject). */
-  readonly object: (look: Exclude<FictionLook, { kind: 'world' }>) => FictionObject;
+  readonly object: (look: Exclude<FictionLook, { kind: 'world' | 'real' }>) => FictionObject;
   /**
    * A ship's bow direction at `jd`, into `out`, and its centrifuge with how far round it has
    * spun, radians (core/hailMary.ts Voyage.pose; looks/hailMary.ts CENTRIFUGE_SPIN_RAD_S).

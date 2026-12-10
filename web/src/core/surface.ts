@@ -67,19 +67,25 @@ export function surfaceFrame(
   jd: number,
 ): SurfaceFrame {
   const pole = poleDirection(jd, host);
-  const equator = longitudeDirection(jd, host, longitudeDeg);
   const lat = latitudeDeg * DEG;
-  const cosLat = Math.cos(lat);
-  const sinLat = Math.sin(lat);
+  const lon = longitudeDeg * DEG;
+  // The body's own axes: its prime meridian, ninety degrees east of it, its pole. A triaxial moon
+  // is drawn with its long axis on the prime meridian and its middle one ninety degrees east
+  // (SolarSystem.tsx), so its ground is that ellipsoid's, not the spheroid's -- Phobos is 13 km
+  // across at its prime meridian and 11.4 km ninety degrees round.
+  const meridian = longitudeDirection(jd, host, 0);
+  const quarter = longitudeDirection(jd, host, 90);
   const a = host.radiusEquatorialKm;
+  const b = host.triaxialRadiiKm?.[1] ?? a;
   const c = host.radiusPolarKm;
-  const radius = 1 / Math.sqrt((cosLat * cosLat) / (a * a) + (sinLat * sinLat) / (c * c));
+  const x = Math.cos(lat) * Math.cos(lon);
+  const y = Math.cos(lat) * Math.sin(lon);
+  const z = Math.sin(lat);
+  const radius = 1 / Math.sqrt((x * x) / (a * a) + (y * y) / (b * b) + (z * z) / (c * c));
 
-  const positionKm = add(scale(equator, radius * cosLat), scale(pole, radius * sinLat));
-  // Gradient of x²/a² + y²/a² + z²/c²: the ellipsoid's outward normal.
-  const up = normalize(
-    add(scale(equator, (radius * cosLat) / (a * a)), scale(pole, (radius * sinLat) / (c * c))),
-  );
+  const positionKm = add(add(scale(meridian, radius * x), scale(quarter, radius * y)), scale(pole, radius * z));
+  // Gradient of x²/a² + y²/b² + z²/c²: the ellipsoid's outward normal.
+  const up = normalize(add(add(scale(meridian, (radius * x) / (a * a)), scale(quarter, (radius * y) / (b * b))), scale(pole, (radius * z) / (c * c))));
   const north = normalize(add(pole, scale(up, -dot(pole, up))));
   const east = cross(north, up);
   return { positionKm, up, north, east };

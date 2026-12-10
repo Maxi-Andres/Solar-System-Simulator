@@ -60,6 +60,10 @@ export const fictionSection: AboutSection = {
         its panel. No fictional body is counted in any list or statistic of real ones: α Centauri A’s planets
         are still its one unconfirmed candidate, whatever this layer draws beside it. Where a story says a real planet is its world — Project Hail Mary’s Adrian is τ Ceti e — the fiction is drawn over it
         while the layer is on, with a section of its own at the foot of the planet’s panel, and every real value left as it is.
+        Where the story’s world is a real body as it is — Mass Effect’s Charon Relay is Charon, a relay under its ice —
+        the body keeps its own surface too, and only its name, its panel’s section and its page are added.
+        {/* The Expanse, left out for now (core/fiction.ts). Put back with it, after the Charon Relay: The Expanse’s Ceres
+            Station, Ceres hollowed and spun. */}
       </Prose>
 
       <Sub section="fiction" id="numbers">
@@ -102,8 +106,22 @@ export const fictionSection: AboutSection = {
         (Kelvin)” (Sketchfab, CC BY 4.0); Interstellar’s Endurance, devPilot’s “Interstellar | Endurance [High
         Fidelity]”, its Ranger, ReiSakisaka’s “Interstellar Ranger”, and its Lander, Crusty Bread’s “Lander
         exterior model from Interstellar”; and 2001’s Discovery, uperesito’s “Discovery 1” (all Sketchfab, CC BY
-        4.0) — these re-encoded and compressed, nothing removed. Halo’s ring, like the monoliths, Rama and the
-        wormhole, is a shape of this app’s own. Each is lit by its own star, as the real planets of other stars are.
+        4.0) — these re-encoded and compressed, nothing removed. Prey’s Talos I is DozzaBB’s “Talos One - 2022”
+        (Thingiverse, CC BY-SA), a print kit remodelled from the game’s station: its parts joined and simplified, its thick
+        printing shields left out, painted bronze and gold — the adapted file under the same licence. Gundam’s
+        colonies are Hagia’s “Space Colony - O’Neill Cylinder” (Sketchfab, CC BY 4.0), its textures re-encoded and
+        its geometry compressed, nothing removed; Side 3’s drawn without its mirrors. Doom Eternal’s BFG-10000 is
+        GameHorizons’ “BFG 10000 (Doom Eternal, Custom Mesh)” (Sketchfab, CC BY 4.0), a model of the author’s own
+        and not the game’s, re-encoded and compressed, nothing removed; and Dead Space 3’s Brethren Moon, Christian Day’s
+        “Brethren Moons - Dead Space!” (Sketchfab, CC BY 4.0), sculpted by him, compressed the same way. Warhammer 40,000’s ships are players’ shared models, every triangle kept,
+        painted here and compressed — jimjimjimmyjim’s Baleful Edict and strike cruiser (Thingiverse, CC BY 4.0)
+        and Firestorm frigate (Thingiverse, CC BY-SA 4.0), which by their files look taken from Battlefleet
+        Gothic: Armada’s own models, and MrMetalhorrore’s Pride of the Omnissiah (Sketchfab, CC BY 4.0). Halo’s ring, the monoliths,
+        Rama and the wormhole, Prey’s Pytheas, and Gundam’s fortresses Solomon and A Baoa Qu are shapes of this
+        app’s own.
+        {/* The Expanse, left out for now (core/fiction.ts). Put back with it, after "the wormhole": " and The Expanse’s
+            Ring — a thin grey hoop 1,000 km across, held still 21 AU from the Sun as the novel has it stop, on no orbit —" */}{' '}
+        Each is lit by its own star, as the real planets of other stars are.
         Gargantua’s disc is drawn as the film’s own images were made: per pixel, the light is traced back through
         the black hole’s curved space — here a hole without spin — and picks up the disc each time it crosses it,
         so the disc’s far side shows bent over and under the shadow, and its worlds are lit from the hole. The paths of

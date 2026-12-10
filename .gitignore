@@ -26,3 +26,8 @@ tools/.cache/
 
 # Over GitHub's 100 MB per-file limit: kept locally only (models-source/death-star-ii/SOURCE.md).
 models-source/death-star-ii/death-star-ii-textures-4k.glb
+# The Expanse, set aside: its downloaded sources, too big for the repository (models-source/the-expanse/README.md).
+models-source/the-expanse/rocinante/
+models-source/the-expanse/sources/
+# Over GitHub's 100 MB per-file limit: kept locally only (models-source/doom/SOURCE.md).
+models-source/doom/bfg_10000_doom_eternalcustom_mesh.glb

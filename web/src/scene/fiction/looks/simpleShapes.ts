@@ -446,3 +446,100 @@ export function createHaloRing(widthOverDiameter: number): FictionObject {
     },
   };
 }
+
+// --- The Expanse's Ring --------------------------------------------------------------------------
+
+/**
+ * The Ring's band, as the series shows it from outside: grey, grainy, flecked with blue -- not
+ * plated, as Halo's or Rama's hulls are: grown by the protomolecule, not built -- in fine streaks
+ * around it. Around (u) seamless, as the noise is sampled on a circle; across (v) its width.
+ */
+function gateBandTexture(): THREE.DataTexture {
+  const width = 4096;
+  const height = 32;
+  return madeColourTexture(width, height, (x, y, out, i) => {
+    const angle = (2 * Math.PI * x) / width;
+    const across = y / (height - 1);
+    const c = Math.cos(angle);
+    const s = Math.sin(angle);
+    // Streaks along the band, and a fine grain over them.
+    const streak = fbm(c * 60 + 7, s * 60 + 3, across * 2, 4);
+    const grain = valueNoise(c * 900 + 1, s * 900 + 9, across * 40);
+    const grey = 70 + 60 * streak + 50 * (grain - 0.5);
+    // Flecks of blue, here and there.
+    const fleck = Math.max(0, fbm(c * 25 + 40, s * 25 + 17, across, 3) - 0.62) * 4;
+    out[i] = Math.round(Math.max(0, Math.min(255, grey * (1 - 0.35 * fleck))));
+    out[i + 1] = Math.round(Math.max(0, Math.min(255, grey * (1 - 0.15 * fleck))));
+    out[i + 2] = Math.round(Math.max(0, Math.min(255, grey * 1.08 + 70 * fleck)));
+  });
+}
+
+/**
+ * The Expanse's Ring: a thin hoop `widthOverDiameter` along its axis and `depthOverDiameter` deep,
+ * for its diameter of one, its axis along +y -- the up it is posed with, toward the Sun. Open: from
+ * outside the stars show through it, as the series shows it; the slow zone within is not drawn. Its
+ * proportions are the drawing's, after the series: the canon gives only its diameter.
+ */
+export function createGate(widthOverDiameter: number, depthOverDiameter: number): FictionObject {
+  const outer = 0.5;
+  const inner = outer - depthOverDiameter;
+  const width = widthOverDiameter;
+  const segments = 1024;
+  const outside = new THREE.CylinderGeometry(outer, outer, width, segments, 1, true);
+  const inside = new THREE.CylinderGeometry(inner, inner, width, segments, 1, true);
+  const face = new THREE.RingGeometry(inner, outer, segments, 1);
+  face.rotateX(-Math.PI / 2);
+  const bandMap = gateBandTexture();
+  const bandMaterial = stationMaterial(
+    new THREE.MeshStandardMaterial({ map: bandMap, roughness: 0.85, metalness: 0.2, side: THREE.DoubleSide }),
+    0,
+    0,
+  );
+  const group = new THREE.Group();
+  group.add(new THREE.Mesh(outside, bandMaterial), new THREE.Mesh(inside, bandMaterial));
+  for (const side of [1, -1]) {
+    const edge = new THREE.Mesh(face, bandMaterial);
+    edge.position.y = (side * width) / 2;
+    group.add(edge);
+  }
+  return {
+    object: group,
+    update(light: THREE.Vector3, camera: THREE.Camera, shine?: Planetshine, lighting = LIGHTING.natural) {
+      lightMaterials([bandMaterial], light, camera, shine, lighting);
+    },
+    dispose() {
+      outside.dispose();
+      inside.dispose();
+      face.dispose();
+      bandMap.dispose();
+      bandMaterial.dispose();
+    },
+  };
+}
+
+// --- A pyramid ------------------------------------------------------------------------------------
+
+/**
+ * A square pyramid standing on its base, Prey: Mooncrash's Pytheas Labs as the game shows it: steep
+ * faces of white plating. Height 1 along +y, its base 1.4 across, centred on its middle.
+ */
+export function createPyramid(): FictionObject {
+  // Four sides: a cone's radius to a corner, its faces turned square to x and z.
+  const geometry = new THREE.ConeGeometry(1.4 / Math.SQRT2, 1, 4, 1);
+  geometry.rotateY(Math.PI / 4);
+  geometry.computeVertexNormals();
+  const material = stationMaterial(new THREE.MeshStandardMaterial({ color: 0xd8d6d0, roughness: 0.5, metalness: 0.3, flatShading: true }), 0, 0);
+  const mesh = new THREE.Mesh(geometry.toNonIndexed(), material);
+  mesh.geometry.computeVertexNormals();
+  geometry.dispose();
+  return {
+    object: mesh,
+    update(light: THREE.Vector3, camera: THREE.Camera, shine?: Planetshine, lighting = LIGHTING.natural) {
+      lightMaterials([material], light, camera, shine, lighting);
+    },
+    dispose() {
+      mesh.geometry.dispose();
+      material.dispose();
+    },
+  };
+}

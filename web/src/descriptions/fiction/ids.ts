@@ -42,7 +42,19 @@ export type FictionAboutKey =
   | 'giedi-prime'
   | 'installation-04'
   | 'reach'
-  | 'gargantua';
+  | 'gargantua'
+  | 'talos-i'
+  | 'pytheas'
+  | 'charon-relay'
+  | 'themis'
+  | 'gundam-sides'
+  | 'solomon'
+  | 'a-baoa-qu'
+  | 'bfg-10000'
+  | 'tau-volantis'
+  | 'imperial-fists-battle-barge'
+  | 'pride-of-the-omnissiah';
+// The Expanse, left out for now (core/fiction.ts): | 'ceres-station' | 'the-ring'
 
 /** The records with a page of their own, by the same name. */
 const OWN_PAGES: ReadonlySet<string> = new Set([
@@ -72,6 +84,17 @@ const OWN_PAGES: ReadonlySet<string> = new Set([
   'installation-04',
   'reach',
   'gargantua',
+  // The Expanse, left out for now: 'ceres-station', 'the-ring',
+  'talos-i',
+  'pytheas',
+  'charon-relay',
+  'themis',
+  'solomon',
+  'a-baoa-qu',
+  'bfg-10000',
+  'tau-volantis',
+  'imperial-fists-battle-barge',
+  'pride-of-the-omnissiah',
 ]);
 
 /** Systems with one page for the star and its worlds: Star Wars', Halo's; and ships that share one. */
@@ -93,9 +116,20 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   basis: 'installation-04',
   turul: 'reach',
   csodaszarvas: 'reach',
+  'brethren-moon': 'tau-volantis',
+  'imperial-fists-strike-cruiser': 'imperial-fists-battle-barge',
+  'firestorm-frigate': 'pride-of-the-omnissiah',
+  'baleful-edict': 'imperial-fists-battle-barge',
   miller: 'gargantua',
   mann: 'gargantua',
   edmunds: 'gargantua',
+  'gundam-side-1': 'gundam-sides',
+  'gundam-side-2': 'gundam-sides',
+  'gundam-side-3': 'gundam-sides',
+  'gundam-side-4': 'gundam-sides',
+  'gundam-side-5': 'gundam-sides',
+  'gundam-side-6': 'gundam-sides',
+  'gundam-side-7': 'gundam-sides',
 };
 
 /** What each page is called on the way into it ("Read about …"). */
@@ -130,6 +164,18 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   'installation-04': 'Installation 04',
   reach: 'Reach',
   gargantua: 'Gargantua',
+  // The Expanse, left out for now: 'ceres-station': 'Ceres Station', 'the-ring': 'the Ring',
+  'talos-i': 'Talos I',
+  pytheas: 'Pytheas',
+  'charon-relay': 'the Charon Relay',
+  themis: 'Themis',
+  'gundam-sides': 'the Sides',
+  solomon: 'Solomon',
+  'a-baoa-qu': 'A Baoa Qu',
+  'bfg-10000': 'the BFG-10000',
+  'tau-volantis': 'Tau Volantis',
+  'imperial-fists-battle-barge': 'the Space Marines in the Solar System',
+  'pride-of-the-omnissiah': 'Mars, the Mechanicus’s forge world',
 };
 
 /**

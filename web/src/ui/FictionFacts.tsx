@@ -291,13 +291,20 @@ function shipKind(ship: FictionShipRecord): string {
   if (ship.look.kind === 'monolith') return 'artefact';
   if (ship.look.kind === 'wormhole') return 'wormhole';
   if (ship.look.kind === 'ring') return 'ring world';
+  if (ship.look.kind === 'gate') return 'gate';
+  if (ship.look.kind === 'pyramid') return 'base';
+  if (ship.look.kind === 'ship' && ship.look.design === 'talos-i') return 'station';
+  if (ship.look.kind === 'ship' && ship.look.design === 'bfg-10000') return 'cannon';
+  if (ship.look.kind === 'ship' && ship.look.design === 'brethren-moon') return 'moon';
+  if (ship.look.kind === 'ship' && (ship.look.design === 'colony-open' || ship.look.design === 'colony-closed')) return 'colony';
+  if (ship.look.kind === 'ship' && (ship.look.design === 'solomon' || ship.look.design === 'a-baoa-qu')) return 'fortress';
   return ship.station !== undefined && ship.look.kind === 'ship' && isDeathStarLook(ship.look) ? 'station' : 'ship';
 }
 
 /** What its size is: a monolith's height, a sphere's diameter, a ship's length. */
 function sizeLabel(ship: FictionShipRecord): string {
-  if (ship.look.kind === 'monolith') return 'Height';
-  if (ship.look.kind === 'wormhole' || ship.look.kind === 'ring' || isDeathStarLook(ship.look)) return 'Diameter';
+  if (ship.look.kind === 'monolith' || ship.look.kind === 'pyramid') return 'Height';
+  if (ship.look.kind === 'wormhole' || ship.look.kind === 'ring' || ship.look.kind === 'gate' || isDeathStarLook(ship.look)) return 'Diameter';
   return 'Length';
 }
 
@@ -306,7 +313,7 @@ function degrees(value: number, positive: string, negative: string): string {
   return `${Math.abs(value).toFixed(1)}° ${value >= 0 ? positive : negative}`;
 }
 
-/** Where a placed thing is (core/fictionPlacement.ts): on the ground, at a Lagrange point, on a conic. */
+/** Where a placed thing is (core/fictionPlacement.ts): on the ground, at a Lagrange point, on a conic, held still. */
 function PlacementRows({
   store,
   focus,
@@ -336,7 +343,7 @@ function PlacementRows({
     return (
       <>
         <Row label="Now">{`at ${planet}–${moon} L${placement.point}`}</Row>
-        <Row label={`From ${moon}`} note={{ text: 'the Hill radius, (μ/3)^⅓ of the moon’s distance', kind: 'computed' }}>
+        <Row label={`From ${moon}`} note={{ text: 'the point solved for the two masses', kind: 'computed' }}>
           {fromMoon === null ? '--' : formatDistance(fromMoon)}
         </Row>
         <Row label={`From ${planet}`}>{fromPlanet === null ? '--' : formatDistance(fromPlanet)}</Row>
@@ -346,14 +353,31 @@ function PlacementRows({
       </>
     );
   }
+  if (placement.kind === 'fixed') {
+    const fromUranus = store.distanceBetween(focus, 'uranus', jd);
+    return (
+      <>
+        <Row label="Now">held still against the Sun, on no orbit</Row>
+        <ValueRow label="From the Sun" value={placement.distanceAu} format={(au) => `${au} AU`} />
+        <ValueRow label="Ecliptic longitude" value={placement.longitudeDeg} format={(v) => `${v.toFixed(1)}°`} />
+        <ValueRow label="Ecliptic latitude" value={placement.latitudeDeg} format={(v) => `${v.toFixed(1)}°`} />
+        <Row label="From Uranus" note={{ text: 'computed · Uranus where it is now', kind: 'computed' }}>
+          {fromUranus === null ? '--' : formatDistance(fromUranus)}
+        </Row>
+      </>
+    );
+  }
   const state = store.stateRelativeTo(focus, 'sun', jd);
   const speed = state === null ? null : Math.hypot(state.velocity.x, state.velocity.y, state.velocity.z);
   const perihelion = valueOf(placement.perihelionJd);
+  const bound = (valueOf(placement.eccentricity) ?? 1.1) < 1;
   return (
     <>
-      <Row label="Now">{perihelion === null ? 'passing the Sun' : jd < perihelion ? 'falling toward the Sun' : 'leaving the Sun'}</Row>
+      <Row label="Now">
+        {bound ? 'on its orbit about the Sun' : perihelion === null ? 'passing the Sun' : jd < perihelion ? 'falling toward the Sun' : 'leaving the Sun'}
+      </Row>
       {speed !== null && (
-        <Row label="Speed" note={{ text: 'computed · its hyperbola about the Sun', kind: 'computed' }}>
+        <Row label="Speed" note={{ text: `computed · its ${bound ? 'orbit' : 'hyperbola'} about the Sun`, kind: 'computed' }}>
           {`${speed.toFixed(1)} km/s`}
         </Row>
       )}
@@ -530,11 +554,13 @@ export function FictionOverlaySection({ record }: { record: FictionRecord }) {
       </div>
       <div style={{ marginTop: '0.35rem', fontSize: '0.72rem', color: '#c4c4c4' }}>{workLine(record.work)}</div>
       <div style={{ marginTop: '0.2rem', fontSize: '0.68rem', color: '#8a8a8a' }}>
-        Orbit, size and period above are the real candidate’s, not the fiction’s.
+        {record.look.kind === 'real'
+          ? 'Orbit, size, spin and surface above are the real body’s, drawn as it is, not as the fiction has it.'
+          : 'Orbit, size and period above are the real candidate’s, not the fiction’s.'}
       </div>
       {about !== null && <ReadMore name={FICTION_ABOUT_NAMES[about]} about={fictionReadingId(record.id)} />}
       <dl style={{ margin: '0.7rem 0 0', display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '0.28rem 0.7rem' }}>
-        <ValueRow label="Mass" value={record.massEarth} format={(m) => `${m} Earths`} />
+        {!('silent' in record.massEarth) && <ValueRow label="Mass" value={record.massEarth} format={(m) => `${m} Earths`} />}
         {record.facts.map((fact) => (
           <ValueRow
             key={fact.label}

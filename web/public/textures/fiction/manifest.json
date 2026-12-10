@@ -369,6 +369,26 @@
         }
       ]
     },
+    "tau-volantis": {
+      "id": "tau-volantis",
+      "key": "815aa4f525c45b39",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "themis": {
+      "id": "themis",
+      "key": "1ae4432d875ffb79",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "threshold": {
       "id": "threshold",
       "key": "8dc79e122b64c32e",

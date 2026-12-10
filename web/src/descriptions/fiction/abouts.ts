@@ -126,6 +126,8 @@ const ALIEN_STUDIO = '© 1979 20th Century Studios';
 const PROMETHEUS_STUDIO = '© 2012 Twentieth Century Fox Film Corporation';
 const INTERSTELLAR_STUDIO = '© Paramount Pictures and Warner Bros. Entertainment Inc.';
 const HALO_STUDIO = '© Microsoft Corporation';
+/** The Expanse's own notice, as its listings give it: “© 2015 - 2022 Alcon Television Group, LLC”. */
+// The Expanse's, left out for now: const EXPANSE_STUDIO = '© Alcon Television Group, LLC';
 
 /** Avatar's official site, its encyclopedia. */
 const PANDORAPEDIA = { studio: AVATAR_STUDIO, name: 'avatar.com, Pandorapedia' } as const;
@@ -1431,6 +1433,563 @@ const GARGANTUA: FictionAbout = {
 };
 
 /** Each page by its key (ids.ts). */
+/*
+The Expanse, left out for now (Maxi, 2026-12-07; core/fiction.ts): its two pages, kept to put back.
+
+const CERES_STATION: FictionAbout = {
+  kind: 'Dwarf planet · the real Ceres',
+  photos: [
+    officialStill(
+      'ceres-holdens-message',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'A street on Ceres, as The Expanse shows it',
+      'A crowded street under Ceres’s arched ceiling of sky screens, balconies stacked high on one side, where Holden’s message plays on a big screen — from the first season’s third episode, “Remember the Cant”.',
+      'https://www.syfy.com/the-expanse/photos/remember-the-cant-season-1-episode-3',
+    ),
+    officialStill(
+      'ceres-riot',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'Belters gathering on Ceres, as The Expanse shows them',
+      'Belters crowding a street on Ceres with clubs and placards — “Our water, our air”, “OPA for life” — as tension builds towards the riot, in the first season’s third episode, “Remember the Cant”.',
+      'https://www.syfy.com/the-expanse/photos/remember-the-cant-season-1-episode-3',
+    ),
+    officialStill(
+      'ceres-administrative-plaza',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'The Administrative Plaza of Ceres, as The Expanse shows it',
+      'Miller, in his hat, and Havelock with a station official in the white offices of Ceres’s Administrative Plaza — the Ceres Station emblem on the wall, a UN flag, gardens through the window. From the first season’s second episode, “The Big Empty”.',
+      'https://www.syfy.com/the-expanse/photos/the-big-empty-season-1-episode-2',
+    ),
+    officialStill(
+      'ceres-dockmasters-office',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'The docks of Ceres, as The Expanse shows them',
+      'Miller with the dock master in his office on Ceres’s docks, its long windows onto the dock behind them and a screen showing a globe — from the first season’s second episode, “The Big Empty”.',
+      'https://www.syfy.com/the-expanse/photos/the-big-empty-season-1-episode-2',
+    ),
+  ],
+  story: [
+    'Leviathan Wakes (2011), the first of James S. A. Corey’s nine Expanse novels, and the series made from them (Syfy 2015–2018, Amazon 2019–2022) open on Ceres, a few centuries on: hollowed out and spun, the busiest port of the Belt, where food from Ganymede, water from Saturn’s rings and metal from the asteroids change hands. Detective Miller works its tunnels, and the search he is sent on for a missing girl, Julie Mao, sets the rest going.',
+  ],
+  canon: [
+    'From the novel, its own words as readers’ ebook highlights reproduce them, shown unverified until read in print: spinning it up to 0.3 g took Tycho Manufacturing half a generation; the station keeps a 24-hour day of light; the curve of its inner levels is close enough to see. Its six million people, and a million more passing through, are the plot summaries’ and fan wikis’, which cite no page. The series, on Syfy’s own pages, has it spun by engines at its poles.',
+  ],
+  invented: [
+    'Nothing is drawn over Ceres: it keeps its own orbit, size, spin and the surface Dawn mapped, and the fiction adds its name, its panel and this page. The turn that would give 0.3 g at its surface, once in about 42 minutes, is worked out here and not drawn — the novel gives no figure, and the place where its 0.3 g is felt, deep inside or near the surface, is not said.',
+  ],
+  reality: [
+    'Ceres is real: 939 km across, the largest body in the Belt and a third of its mass, with ice under its dark crust and bright salts in Occator crater, mapped by NASA’s Dawn from 2015 to 2018. It turns once in 9 hours; anything much faster than 2¼ hours would throw its own surface off, so a Ceres spun for 0.3 g would have to be held together by what was built in it.',
+  ],
+};
+
+const THE_RING: FictionAbout = {
+  kind: 'Gate',
+  photos: [
+    officialStill(
+      'the-ring',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'The Ring, as The Expanse shows it',
+      'The Ring, a thin circle of the protomolecule’s making, alone among the stars beyond Uranus — from the third season’s seventh episode, “Delta-V”.',
+      'https://www.syfy.com/the-expanse/photos/delta-v-season-3-episode-7',
+    ),
+    officialStill(
+      'the-ring-slow-zone',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'Inside the Ring, as The Expanse shows it',
+      'The Thomas Prince through the gate and inside the slow zone, in its blue-green haze, the Ring’s rim below — from the third season’s tenth episode, “Dandelion Sky”.',
+      'https://www.syfy.com/the-expanse/photos/dandelion-sky-season-3-episode-10',
+    ),
+    officialStill(
+      'the-ring-station',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'The Station in the slow zone, as The Expanse shows it',
+      'A ball of blue-white light in the slow zone, where a nuclear blast set off at the Station is held within its field, part of a ship at the left — from the third season’s twelfth episode, “Congregation”.',
+      'https://www.syfy.com/the-expanse/photos/congregation-season-3-episode-12',
+    ),
+    officialStill(
+      'the-ring-gates',
+      { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+      'The gates beyond the Ring, as The Expanse shows them',
+      'Round openings onto other stars, row on row in the slow zone’s blue — the gates, as the third season shows them in “Dandelion Sky”; SYFY’s recap does not name them.',
+      'https://www.syfy.com/the-expanse/photos/dandelion-sky-season-3-episode-10',
+    ),
+  ],
+  story: [
+    'At the end of Caliban’s War (2012) the protomolecule that came down on Venus at the end of Leviathan Wakes leaves it as a structure and flies out past the planets, to stop beyond the orbit of Uranus. Abaddon’s Gate (2013) — and the series’ third season — is about what it is: a ring, a gate to a starless “slow zone” and, through it, to some thirteen hundred other stars. Later novels are set on the worlds beyond.',
+  ],
+  canon: [
+    'From Abaddon’s Gate, its own words as readers’ highlights reproduce them: an artificially sustained Einstein–Rosen bridge. The rest is the plot summaries’ and fan wikis’, no page cited, and shown unverified: a thousand kilometres across (one summary says miles, which looks like a slip); two AU beyond Uranus’s orbit; behind it a starless sphere about a million kilometres across, with a station at its centre about 5 km across, where anything moving faster than 600 m/s is caught and stopped; and, round that sphere’s edge, 1,373 gates.',
+  ],
+  invented: [
+    'Which way it lies from the Sun: the canon gives only how far, so its direction is seeded from its name, in the plane of the planets. Held still there, as the fan wikis say it is, and not on an orbit; its face toward the Sun. Its band, 15 km wide and 12 km deep, grey and grainy, is the drawing’s, after the series’ thin hoop; open, the stars showing through it, as the series shows it from outside. The slow zone, its station and the other gates are not drawn.',
+  ],
+  reality: [
+    'An Einstein–Rosen bridge is a real solution of Einstein’s equations, from 1935, but it pinches shut faster than light could cross it; held open, as Thorne and Morris showed in 1988, it would need matter of negative energy, which nobody has found in any amount that would do. Nothing can stay still 21 AU from the Sun either: let go there, it falls in in about 17 years.',
+  ],
+};
+*/
+
+const PREY_STUDIO = '© 2017 Bethesda Softworks LLC, a ZeniMax Media company';
+const MOONCRASH_STUDIO = '© 2018 Bethesda Softworks LLC, a ZeniMax Media company';
+const PREY_TOUR = 'https://bethesda.net/en/news/prey-guided-tour-of-talos-i';
+const PREY_STEAM = 'https://store.steampowered.com/app/480490/Prey/';
+const MOONCRASH_STEAM = 'https://store.steampowered.com/app/865670/';
+
+const TALOS_I_PAGE: FictionAbout = {
+  kind: 'Space station',
+  photos: [
+    officialStill(
+      'talos-i-scale',
+      { studio: PREY_STUDIO, name: 'bethesda.net, Prey', width: 480, height: 640 },
+      'Talos I to scale, as Bethesda’s infographic draws it',
+      'The whole station, 720 m long, a tower crossed by long arms, beside the International Space Station, the Empire State Building, the Titanic and others drawn to the same scale.',
+      PREY_TOUR,
+    ),
+    officialStill(
+      'talos-i-blueprint',
+      { studio: PREY_STUDIO, name: 'bethesda.net, Prey', width: 534, height: 640 },
+      'Talos I’s blueprint, as Bethesda published it',
+      'The station cut away in an in-world engineering drawing, its sectors labelled from the Arboretum under the dome at the top down to the reactor at its foot.',
+      PREY_TOUR,
+    ),
+    officialStill(
+      'talos-i-eva',
+      { studio: PREY_STUDIO, name: 'prey.bethesda.net, Prey', width: 640, height: 360 },
+      'Outside Talos I, as Prey shows it',
+      'Morgan Yu floating in a spacesuit outside the station’s gold-ribbed hull, TranStar’s name along it, a dark globe far below.',
+      'https://web.archive.org/web/20160824154131/https://prey.bethesda.net/assets/images/features/f3-2.jpg',
+    ),
+    publishedStill(
+      'talos-i-lobby-earth',
+      { studio: PREY_STUDIO, site: 'the game’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Talos I’s lobby, Earth beyond it, as Prey shows them',
+      'Morgan Yu in the station’s Art Deco lobby, Earth hanging beyond its tall windows — the publisher’s screenshot, its logo in the corner.',
+      PREY_STEAM,
+    ),
+    officialStill(
+      'talos-i-lobby',
+      { studio: PREY_STUDIO, name: 'bethesda.net, Prey', width: 640, height: 360 },
+      'Talos I’s lobby, as Prey shows it',
+      'The lobby’s brass rails, gilded statues and glowing TranStar sign: the station’s look, a future in the style of the 1930s.',
+      PREY_TOUR,
+    ),
+    publishedStill(
+      'talos-i-guts',
+      { studio: PREY_STUDIO, site: 'the game’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Inside the GUTS, as Prey shows them',
+      'The station’s weightless utility tunnels, signs pointing to the Magnetosphere and the cargo tunnel.',
+      PREY_STEAM,
+    ),
+    officialStill(
+      'talos-i-kletka-unit',
+      { studio: PREY_STUDIO, name: 'bethesda.net, Prey', width: 297, height: 192 },
+      'Kletka’s unit, as the blueprint draws it',
+      'The containment unit at the station’s core, left from the old Kletka, 23 m across and 40 m long — a detail of the blueprint.',
+      PREY_TOUR,
+    ),
+  ],
+  story: [
+    'Talos I is the station of Prey (Arkane Studios, 2017), set in a history where Kennedy survived and the space race never ended. Begun in 1963 as Kletka, a secret Soviet–American station built to hold an alien caught in orbit, it was bought by the TranStar Corporation and grown into a research station near the Moon. Morgan Yu wakes on it in 2032, among the shape-shifting Typhon that got loose.',
+  ],
+  canon: [
+    'The publisher’s own pages: it orbits the Moon (its Steam page); it is TranStar’s (bethesda.net, 2016); 720 metres long, in Bethesda’s infographic beside the ISS’s 109 — its blueprint says 921 by 505 by 326 m, and also not to scale. The lobby’s own exhibit, as IGN’s screenshots show it: Kletka of 1963 gave it its skeleton, and it has been in full use since 2030. A TranScribe, as the Prey wiki transcribes it, has it drift at “the LaGrange point”, naming none; a loading screen calls it home to hundreds. Those two shown unverified.',
+  ],
+  invented: [
+    'Which point it is at: the Earth–Moon L1 point, between the two, about 58,000 km from the Moon. The game says only that it orbits the Moon, and a TranScribe that it drifts at a Lagrange point; from L1 Earth shows through its windows, as the publisher’s pictures show it, where from L2 the Moon would hide it. Gundam’s Side 5 is drawn at that point too, so Talos I is drawn 15,000 km behind it along the Moon’s motion. Its model is DozzaBB’s “Talos One - 2022” (Thingiverse, CC BY-SA), a print kit he remodelled from the game’s station; the bronze and gold are painted here, the kit having no colours.',
+  ],
+  reality: [
+    'The largest thing built in space is the International Space Station, 109 m across; Talos I would be nearly seven times longer. The Earth–Moon L1 point is real, and spacecraft have flown about such points, but it is unstable: a station there would drift off within weeks without firing its engines.',
+  ],
+};
+
+const PYTHEAS_PAGE: FictionAbout = {
+  kind: 'Moon base',
+  photos: [
+    publishedStill(
+      'pytheas-labs-earth',
+      { studio: MOONCRASH_STUDIO, site: 'the game’s Steam page', width: 640, height: 337, note: 'Image from the franchise' },
+      'Pytheas Labs, Earth beyond, as Prey: Mooncrash shows them',
+      'The angular, pyramid-shaped Pytheas Labs on the grey lunar ground, Earth’s night side in the black sky.',
+      MOONCRASH_STEAM,
+    ),
+    publishedStill(
+      'pytheas-crater',
+      { studio: MOONCRASH_STUDIO, site: 'the game’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Under Pytheas’s dome, as Prey: Mooncrash shows it',
+      'Inside the crater base under its dome, a sign pointing to Pytheas Labs, the Crew Annex and MoonWorks.',
+      MOONCRASH_STEAM,
+    ),
+    publishedStill(
+      'pytheas-interior',
+      { studio: MOONCRASH_STUDIO, site: 'the game’s Steam page', width: 640, height: 337, note: 'Image from the franchise' },
+      'Inside Pytheas, as Prey: Mooncrash shows it',
+      'A plant-filled atrium with a sweeping staircase, signs to the escape pods and the labs.',
+      MOONCRASH_STEAM,
+    ),
+  ],
+  story: [
+    'Pytheas is TranStar’s base on the Moon in Prey: Mooncrash (Arkane Studios, 2018), the expansion to Prey. Something has gone wrong there too, and a hacker in orbit relives, again and again, the last hours of five of its people trying to get off the Moon.',
+  ],
+  canon: [
+    'From the game’s own text, an in-game book as IGN’s screenshots show it: it lies deep in a crater at the lunar pole, in permanent shadow, among ice, and helium-3, hydrogen and platinum are mined beneath it. Its Steam page calls it a secret TranStar moon base.',
+  ],
+  invented: [
+    'Which pole and which crater: the game names neither, so it is put at the centre of Shackleton, the south pole’s best-known crater, mostly in permanent shadow. What is drawn is one building, Pytheas Labs, a white pyramid 40 m high as the game shows it — the height, and the shape as this app’s own, are not the game’s.',
+  ],
+  reality: [
+    'Shackleton is real, 21 km across and 4.2 km deep at the Moon’s south pole, its floor never lit by the Sun; ice is thought to lie in such craters, and NASA’s Artemis program plans to land near them for it. Helium-3 is in the Moon’s soil too, a few parts per billion, brought by the solar wind; mining it is an idea, not yet a plan anyone has funded.',
+  ],
+};
+
+const CHARON_RELAY: FictionAbout = {
+  kind: 'Mass relay',
+  photos: [],
+  story: [
+    'Mass Effect (BioWare, 2007–2012) is set in the 2180s, among relays left across the galaxy by a vanished people, each throwing ships to another light years off in moments. Humanity finds its first in 2149: Charon, Pluto’s moon, was one all along, under a shell of ice. Through it humans reach Arcturus, and from there the galaxy.',
+  ],
+  canon: [
+    'From the games, as the Fextralife wikis and PC Gamer’s timeline quote them — the Codex itself was not read here, so all is shown unverified: Charon was a relay once encased in ice and taken for a moon; Pluto is the “gravitational anchor” of the relay to Arcturus; it was found in 2149 from the Prothean data dug up on Mars in 2148; and freeing it made Pluto’s orbit round, in 2157. No source looked at gives a relay’s size.',
+  ],
+  invented: [
+    'Nothing drawn is the game’s: this is the real Charon, as it is, with its name and its page — today, in the game’s history, it would still be in its ice, taken for a moon.',
+  ],
+  reality: [
+    'Charon is real, 1,212 km across, half Pluto’s width, so large the two go round a point between them. New Horizons flew past in 2015 and saw canyons, smooth plains and a reddish cap at its pole; nothing under its ice but more ice and rock.',
+  ],
+};
+
+const THEMIS: FictionAbout = {
+  kind: 'Gas giant',
+  photos: [],
+  story: [
+    'In Mass Effect the relay at Charon leads to Arcturus, and there, at the L5 point of the gas giant Themis, humanity builds Arcturus Station, the capital of its Systems Alliance and its fleet’s home. In Mass Effect 3 (2012) the Reapers destroy it.',
+  ],
+  canon: [
+    'From Mass Effect 3’s galaxy map, as the Fextralife wiki gives it, so shown unverified: Themis is a gas giant of hydrogen and helium, 3.5 AU from Arcturus, its day 14.1 hours; the station is at its L5 point, and 45,000 people died with it.',
+  ],
+  invented: [
+    'Themis’s size and mass, Jupiter’s; its orbit’s plane, seeded; its colours, this app’s. Arcturus Station is not drawn: no picture of it, nor any size or shape, was found in the games’ pages or the art books’ previews, and one made up here would be nobody’s.',
+  ],
+  reality: [
+    'Arcturus is real, the brightest star of the northern sky: a red giant 37 light years away, 25 times the Sun’s width and some 170 times its light, older than the Sun and passing through our neighbourhood fast. No planet is known about it. At 3.5 AU a planet would get 14 times the sunlight Earth does.',
+  ],
+};
+
+const SUNRISE = '© Sotsu · Sunrise';
+const ORIGIN_SITE = 'gundam-the-origin.net, Mobile Suit Gundam THE ORIGIN';
+const GUNDAM_OFFICIAL = 'gundam-official.com, Mobile Suit Gundam';
+const BANDAI_CHANNEL = 'Bandai Channel, Sunrise’s streaming site';
+const NGR = (id: string): string =>
+  `https://gundam-official.com/news/i/special-series/native-gundam-remastered/special-series_native-gundam-remastered_${id}`;
+
+const GUNDAM_SIDES: FictionAbout = {
+  kind: 'Space colonies',
+  photos: [
+    officialStill(
+      'gundam-earth-sphere-map',
+      { studio: SUNRISE, name: ORIGIN_SITE, width: 640, height: 364 },
+      'The Earth Sphere, as THE ORIGIN maps it',
+      'Earth, the Moon and their five Lagrange points, the seven Sides in their orbits about them — Solomon by Sides 1 and 4, Luna II by Side 7.',
+      'https://www.gundam-the-origin.net/en/world/orientation02.html',
+    ),
+    officialStill(
+      'gundam-colony-interior',
+      { studio: SUNRISE, name: ORIGIN_SITE, width: 640, height: 360 },
+      'Inside a colony, as THE ORIGIN shows it',
+      'A city of towers and domes on a colony’s land strip, under its cloudy sky, the far side of the cylinder overhead.',
+      'https://www.gundam-the-origin.net/en/world/orientation01.html',
+    ),
+    officialStill(
+      'gundam-colony-drop',
+      { studio: SUNRISE, name: GUNDAM_OFFICIAL, width: 200, height: 153 },
+      'A colony falling on Earth, as Mobile Suit Gundam opens',
+      'A colony torn open, dropped on a city by Zeon at the start of the war — a frame from the first episode.',
+      NGR('20070717_10p'),
+    ),
+  ],
+  story: [
+    'Mobile Suit Gundam (Sunrise, 1979) is set in the Universal Century, the calendar humanity starts when it begins moving its people off Earth into colonies in space. By U.C. 0079 half of it lives in them, in seven clusters, the Sides, at the Earth–Moon Lagrange points; Side 3, the farthest, declares itself the Principality of Zeon and goes to war with the Earth Federation — the One Year War.',
+  ],
+  canon: [
+    'From THE ORIGIN’s official site, read: Side 1, Zahn, and Side 4, Moore, in a stable orbit about L5; Side 2, Hatte, and Side 6, Riah, about L4; Side 3, Munzo, in a halo orbit about L2; Side 5, Loum, about L1; Side 7, Noa, the last built, at L3. Its colonies are of O’Neill’s Island Three type, 6.4 km across and 36.0 km long, three land strips and three windows, each with a mirror to light it; Side 3’s are closed, without windows, lit by solar plants floating about them. The 1979 setting notes, as Japanese Wikipedia cites them, give 36 to 40 colonies a Side and 1.3 billion people.',
+  ],
+  invented: [
+    'Each Side is drawn as one of its colonies, alone: the thirty-odd of a Side would spread over thousands of kilometres. Where two share a point, each is drawn 15,000 km from it along the Moon’s motion; which way a colony points is not given, and here its axis is toward the Moon. Its model is Hagia’s “Space Colony - O’Neill Cylinder” (Sketchfab, CC BY 4.0), a fan’s build after Gundam’s colonies: slimmer than THE ORIGIN’s, so at 36 km long it is 5.2 km across, and inside it a map of Earth stands for the land; Side 3’s are drawn as it without its mirrors, keeping its windows. THE ORIGIN’s site once puts Side 1 at L4, in a passage read in order; its own table and map put it at L5, as drawn.',
+  ],
+  reality: [
+    'The colonies are Gerard O’Neill’s: in 1974–76 he and NASA’s summer studies drew up cylinders like these, Island Three, 8 km across and 32 km long, spun to Earth’s gravity, lit by hinged mirrors, and proposed L4 and L5 for them, where a thing stays without firing its engines. None has been built.',
+  ],
+};
+
+const SOLOMON_PAGE: FictionAbout = {
+  kind: 'Fortress',
+  photos: [
+    officialStill(
+      'solomon-assault',
+      { studio: SUNRISE, name: GUNDAM_OFFICIAL, width: 400, height: 300 },
+      'Solomon under attack, as Mobile Suit Gundam shows it',
+      'The fortress’s great star-shaped rock lit by gunfire and explosions as the Federation fleet attacks — a frame from episode 35.',
+      NGR('20080318_168p'),
+    ),
+    officialStill(
+      'solomon-solar-system',
+      { studio: SUNRISE, name: GUNDAM_OFFICIAL, width: 180, height: 135 },
+      'The Solar System over Solomon, as Mobile Suit Gundam shows it',
+      'The Federation’s grid of mirrors, the Solar System, focusing a blinding spot of sunlight on Solomon’s rock — a frame from episode 35.',
+      NGR('20080318_168p'),
+    ),
+    officialStill(
+      'solomon-map-l5',
+      { studio: SUNRISE, name: ORIGIN_SITE, width: 300, height: 180 },
+      'Solomon at L5, as THE ORIGIN maps it',
+      'Solomon marked beside Sides 1 and 4 at L5 on the Earth Sphere map — a detail of it.',
+      'https://www.gundam-the-origin.net/en/world/orientation02.html',
+    ),
+  ],
+  story: [
+    'In Mobile Suit Gundam, Solomon is Zeon’s fortress at L5, an asteroid hollowed and armed to shield Side 3. The Federation takes it in December 0079, burning its defences with a field of mirrors, the Solar System; renamed Konpei Island, it is the Federation’s base after the war.',
+  ],
+  canon: [
+    'THE ORIGIN’s official map puts it at L5, beside Sides 1 and 4; Tomino’s novels, as Gundam Unofficial translates them, in the space Side 1 had been. Gundam Officials (2001), as Japanese Wikipedia cites it, has it an asteroid brought from the belt to be mined. No official page gives its size: some 20 km across is a fan site’s, MechaBay’s, and shown unverified. The day it falls is given as the 24th, 25th or 27th of December.',
+  ],
+  invented: [
+    'Drawn at the L5 point itself, Sides 1 and 4 drawn 15,000 km either side; its shape this app’s, a flat rock with four points as episode 35 shows it, olive-grey, its ports lit — not the studio’s model.',
+  ],
+  reality: [
+    'Asteroids that size are real — Eros is 34 km long — and bringing one to the Moon’s orbit has been studied: NASA’s Asteroid Redirect Mission meant to bring a boulder of a few metres, and was cancelled in 2017.',
+  ],
+};
+
+const A_BAOA_QU_PAGE: FictionAbout = {
+  kind: 'Fortress',
+  photos: [
+    officialStill(
+      'a-baoa-qu-igloo',
+      { studio: SUNRISE, name: BANDAI_CHANNEL, width: 640, height: 360 },
+      'A Baoa Qu, as MS IGLOO draws it',
+      'The fortress, a broad disc over a cone dotted with lights, the Moon beside it and swarms of craft about — from Mobile Suit Gundam MS IGLOO: Apocalypse 0079, episode 2.',
+      'https://www.b-ch.com/titles/924/002',
+    ),
+    officialStill(
+      'a-baoa-qu-fleet',
+      { studio: SUNRISE, name: GUNDAM_OFFICIAL, width: 180, height: 135 },
+      'A Baoa Qu and the fleets, as Mobile Suit Gundam shows it',
+      'The fortress with warships about it before the last battle — a frame from episode 42.',
+      NGR('20080506_197p'),
+    ),
+    officialStill(
+      'a-baoa-qu-interior',
+      { studio: SUNRISE, name: BANDAI_CHANNEL, width: 640, height: 480 },
+      'Inside A Baoa Qu, as Mobile Suit Gundam shows it',
+      'The Gundam firing its beam rifle upward in a rock-walled passage of the fortress — a frame from episode 43, the series’ last.',
+      'https://www.b-ch.com/titles/929/043',
+    ),
+  ],
+  story: [
+    'A Baoa Qu is Zeon’s last fortress in Mobile Suit Gundam, guarding Side 3 at L2. The war’s last battle is fought there, from 31 December 0079 to the ceasefire on 1 January 0080; the series ends inside it.',
+  ],
+  canon: [
+    'Gundam Officials (2001), as Japanese Wikipedia cites it: settled in L2’s orbit, two asteroids brought as colony material. The novel Gundam II (1987, p. 53): a disc-shaped “umbrella” over a cone; the Gundam Archive (1999) adds a tower. gundam-official.com’s commentary on episode 42, read: a cross seen face on, its N and S fields. No official page gives its size: some 13.5 km by 9 km is a fan site’s, MechaBay’s, shown unverified.',
+  ],
+  invented: [
+    'Drawn 15,000 km behind the L2 point along the Moon’s motion, Side 3 at the point: the books put it on Earth’s side of Side 3, which is not drawn. Its axis toward the Moon, the disc that way; its shape this app’s, after MS IGLOO’s, not the studio’s model.',
+  ],
+  reality: [
+    'L2 is real, some 64,000 km beyond the Moon; China’s Queqiao relay went there in 2018 to pass signals from the Moon’s far side. It is not stable: anything there must fire its engines to stay.',
+  ],
+};
+
+/** Doom Eternal's own copyright line: id Software's game, Bethesda's to publish. */
+const DOOM_STUDIO = '© 2020 Bethesda Softworks LLC, a ZeniMax Media company';
+
+const BFG_10000_PAGE: FictionAbout = {
+  kind: 'Cannon',
+  photos: [
+    publishedStill(
+      'bfg-10000-mars',
+      { studio: DOOM_STUDIO, site: 'DoomWiki', width: 640, height: 360, note: 'Image from the franchise' },
+      'The BFG-10000 on Phobos, Mars beyond, as Doom Eternal shows it',
+      'The great green-lit gun on its turret in Stickney, raised toward Mars, which fills half the sky.',
+      'https://doomwiki.org/wiki/File:BFG10000.jpg',
+    ),
+    publishedStill(
+      'bfg-10000-stickney',
+      { studio: DOOM_STUDIO, site: 'DoomWiki', width: 640, height: 268, note: 'Image from the franchise' },
+      'The BFG-10000 and its outpost, as Doom Eternal shows them',
+      'The cannon on its ringed base among the UAC outpost’s walkways and domes on the grey ground of Phobos, Mars huge behind.',
+      'https://doomwiki.org/wiki/File:Mars_core.jpg',
+    ),
+    publishedStill(
+      'bfg-10000-mars-core',
+      { studio: DOOM_STUDIO, site: 'DoomWiki', width: 640, height: 360, note: 'Image from the franchise' },
+      'Inside the hole the BFG-10000 blasts into Mars, as Doom Eternal shows it',
+      'At the end of the shaft the cannon opened, the glowing green and orange way down toward the core of Mars, the Slayer’s gun in view.',
+      'https://doomwiki.org/wiki/File:Mars_Core_aftermath.jpg',
+    ),
+  ],
+  story: [
+    'The BFG-10000 is the great gun on Phobos in Doom Eternal (id Software, 2020). With Mars overrun by Hell and no way down to the Argent energy at its core, the Slayer goes to Phobos, fights his way through the cannon’s outpost and fires it into Mars, blasting a hole to the core — then takes the BFG-9000 that powered it.',
+  ],
+  canon: [
+    'From the game itself, its seventh mission, “Mars Core”: the cannon stands on Phobos, an orbital defence gun, and is fired at Mars to open the way to its core; at its heart is a BFG-9000. That it stands in Stickney, Phobos’s great crater, on an old UAC mining and relay outpost, is known here only as DoomWiki gives it from the game, and shown unverified.',
+  ],
+  invented: [
+    'Its size: the game gives none, so it is drawn 1.5 km from breech to muzzle, a sixth of Stickney’s width. It stands at the crater’s centre, 1° N, 49° W, its barrel turned east toward the face of Phobos that always looks at Mars. Its shape is GameHorizons’ model, made for a Space Engineers mod after the game’s and not the game’s own.',
+  ],
+  reality: [
+    'Stickney is real, 9 km across on a moon only 27 km long; the blow that made it nearly broke Phobos apart. Phobos goes round Mars every 7 h 39 min, 6,000 km above it, closer than any other moon to its planet, and is slowly spiralling in: in some 50 million years it will break up or strike Mars.',
+  ],
+};
+
+/** Dead Space 3's publisher, as its pages credit the game. */
+const DEAD_SPACE_STUDIO = '© 2013 Electronic Arts Inc.';
+
+const TAU_VOLANTIS_PAGE: FictionAbout = {
+  kind: 'Ice world',
+  photos: [
+    publishedStill(
+      'tau-volantis-planet',
+      { studio: DEAD_SPACE_STUDIO, site: 'the Dead Space Wiki', width: 640, height: 301, note: 'Image from the franchise' },
+      'Tau Volantis from space, in Dead Space 3’s art',
+      'The planet whole, white under its storms, a cyclone turning on its face.',
+      'https://deadspace.fandom.com/wiki/File:Tauvolantis_001.jpg',
+    ),
+    publishedStill(
+      'brethren-moon-overview',
+      { studio: DEAD_SPACE_STUDIO, site: 'the Dead Space Wiki', width: 640, height: 555, note: 'Image from the franchise' },
+      'A Brethren Moon, as Dead Space 3’s art shows it',
+      'The moon whole: a shell of rock, and out of it its head and its tentacles.',
+      'https://deadspace.fandom.com/wiki/File:Brethren_moon_overview.png',
+    ),
+    publishedStill(
+      'brethren-moon-free',
+      { studio: DEAD_SPACE_STUDIO, site: 'the Dead Space Wiki', width: 640, height: 360, note: 'Image from the franchise' },
+      'Tau Volantis’s moon set free, in Dead Space 3',
+      'The moon wakes at the game’s end, its tentacles uncoiling in a red haze.',
+      'https://deadspace.fandom.com/wiki/File:DS3_Moon_Free.jpg',
+    ),
+    publishedStill(
+      'brethren-moon-art',
+      { studio: DEAD_SPACE_STUDIO, site: 'the Dead Space Wiki', width: 640, height: 495, note: 'Image from the franchise' },
+      'A Brethren Moon, in Dead Space 3’s art',
+      'Its head out of the shell, its mouth open and its eyes lit.',
+      'https://deadspace.fandom.com/wiki/File:Bloodymoon_art.png',
+    ),
+    publishedStill(
+      'tau-volantis-surface',
+      { studio: DEAD_SPACE_STUDIO, site: 'the Dead Space Wiki', width: 640, height: 284, note: 'Image from the franchise' },
+      'On Tau Volantis, in Dead Space 3’s art',
+      'Its frozen ground, spires of rock standing out of the ice.',
+      'https://deadspace.fandom.com/wiki/File:Tauvolantis_002.jpg',
+    ),
+    publishedStill(
+      'tau-volantis-orbit',
+      { studio: DEAD_SPACE_STUDIO, site: 'the game’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Over Tau Volantis, as Dead Space 3 shows it',
+      'Wrecks of the old fleet in orbit, the white, cloud-wrapped planet below.',
+      'https://store.steampowered.com/app/1238060/Dead_Space_3/',
+    ),
+  ],
+  story: [
+    'Tau Volantis is the frozen world of Dead Space 3 (Visceral Games, 2013). Isaac Clarke follows a trail of old signals there, to where an expedition two centuries before found the source of the Markers and was lost. Under its ice is the machine that holds the planet’s moon still: the moon is a Brethren Moon, a Necromorph the size of a world, and at the game’s end it wakes.',
+  ],
+  canon: [
+    'EA’s own page for the game calls it an icy planet. The game shows the moon above it, a Brethren Moon held still by the alien machine until Isaac shuts it down. Prima’s official guide to the game puts it about the real star HR 8799 and makes it three-quarters of Earth across — known here only as search results quote the guide, and shown unverified.',
+  ],
+  invented: [
+    'Its orbit: 4.5 AU from HR 8799, where the star’s five suns of light give it a quarter of Earth’s sunlight, cold enough for its ice; in about the plane of the star’s real planets. Its mass is Earth’s density at its size. The Brethren Moon goes round it 60,000 km out, drawn 5,000 km from head to tentacles, awake as at the game’s end — its size and its orbit are not the game’s. Its shape is Christian Day’s sculpture of it, not the game’s model.',
+  ],
+  reality: [
+    'HR 8799 is real, a young white star about 130 light years away in Pegasus, and one of the first whose planets were photographed, in 2008: four giants, five to ten times Jupiter’s mass, 15 to 70 AU out, still warm from forming. Between them and the star lies a belt of dust, and another beyond them. No rocky planet is known there, frozen or otherwise.',
+  ],
+};
+
+/** Warhammer 40,000's ships, as Games Workshop's licensed game Battlefleet Gothic: Armada shows them. */
+const FISTS_FLEET_PAGE: FictionAbout = {
+  kind: 'Fleet',
+  photos: [
+    publishedStill(
+      'battle-barge-fists',
+      { studio: '© 2016 Games Workshop Limited', site: 'the Space Marines expansion’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'An Imperial Fists battle barge, in Battlefleet Gothic: Armada',
+      'Broadside on, gold, the chapter’s fist on its prow, firing its lance.',
+      'https://store.steampowered.com/app/462260/',
+    ),
+    publishedStill(
+      'battle-barge-planet',
+      { studio: '© 2016 Games Workshop Limited', site: 'the Space Marines expansion’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Battle barges over a world, in Battlefleet Gothic: Armada',
+      'Space Marine battle barges and a strike cruiser in orbit, a blue world below.',
+      'https://store.steampowered.com/app/462260/',
+    ),
+    publishedStill(
+      'battle-barge-fleet',
+      { studio: '© 2016 Games Workshop Limited', site: 'the Space Marines expansion’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'A Space Marine fleet, in Battlefleet Gothic: Armada',
+      'A battle barge and its strike cruisers among a station’s towers.',
+      'https://store.steampowered.com/app/462260/',
+    ),
+    publishedStill(
+      'battle-barge-ultramarines',
+      { studio: '© 2016 Games Workshop Limited', site: 'the Space Marines expansion’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'An Ultramarines battle barge, in Battlefleet Gothic: Armada',
+      'Blue and gold, its engines lit, in a field of rock.',
+      'https://store.steampowered.com/app/462260/',
+    ),
+  ],
+  story: [
+    'In the forty-first millennium of Warhammer 40,000 (Games Workshop, 1987), the Imperium of Man holds a million worlds from Terra, and its Space Marines — superhuman soldiers in chapters of a thousand — go to war in their own fleets. The battle barge is their largest warship, carrying up to three companies to a world and bombarding it from orbit; the strike cruiser is their fast one, for raids and boarding. The Imperial Fists, whose chapter built Terra’s defences, keep watch over the throneworld. Out at Saturn, over Titan, is the Baleful Edict, the battle barge of the Grey Knights, the Imperium’s daemon hunters, whose fortress is on that moon.',
+  ],
+  canon: [
+    'The Lexicanum, the setting’s fan encyclopedia, gives a battle barge as five to seven and a half miles long and carrying three companies, the Imperial Fists as Terra’s defenders, their fortress the Phalanx in the Solar System, and the Grey Knights’ fortress on Titan and their flagship the Baleful Edict — all known here only as search results quote it, shown unverified. Battlefleet Gothic, the tabletop game of the setting’s fleets, classes the battle barge a battleship and the strike cruiser a cruiser.',
+  ],
+  invented: [
+    'Where they are: on a circle about Earth 100,000 km from its centre — no book puts a ship anywhere so exact. The Imperial Fists’ strike cruiser is 30 km ahead of their barge. The Baleful Edict 10,000 km from Titan’s centre. The barges 10 km long, the middle of their range; the strike cruiser 4 km. Their shapes are jimjimjimmyjim’s, shared on Thingiverse — the Baleful Edict, drawn for the Imperial Fists’ barge too, and a strike cruiser — which by their files’ names look taken from Battlefleet Gothic: Armada’s own models rather than made anew. They come without colours: they are painted here as Armada paints the Imperial Fists’ ships — a pale sand gold, bronze towers, gun decks near black — and the Grey Knights in Games Workshop’s colours for them.',
+  ],
+  reality: [
+    'Nothing of the kind exists. The largest thing in orbit, the ISS, is 109 m across; a ship ten kilometres long, built as warships are, would weigh some billions of tonnes — more than everything ever launched, many million times over.',
+  ],
+};
+
+const NAVY_AT_MARS_PAGE: FictionAbout = {
+  kind: 'Fleet',
+  photos: [
+    publishedStill(
+      'imperial-cruiser-orks',
+      { studio: '© 2016 Games Workshop Limited', site: 'the game’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'An Imperial cruiser, in Battlefleet Gothic: Armada',
+      'An Imperial Navy cruiser, its prow a gilded eagle, closing with Ork ships above a blue world.',
+      'https://store.steampowered.com/app/363680/',
+    ),
+    publishedStill(
+      'imperial-cruiser-battle',
+      { studio: '© 2016 Games Workshop Limited', site: 'the game’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Imperial cruisers in battle, in Battlefleet Gothic: Armada',
+      'Cruisers trading fire among asteroids, a cathedral-spired hull in the foreground.',
+      'https://store.steampowered.com/app/363680/',
+    ),
+    publishedStill(
+      'imperial-cruiser-line',
+      { studio: '© 2019 Games Workshop Limited', site: 'Battlefleet Gothic: Armada 2’s Steam page', width: 640, height: 360, note: 'Image from the franchise' },
+      'Imperial capital ships, in Battlefleet Gothic: Armada 2',
+      'A line of gothic hulls, gun decks along their flanks, under fire.',
+      'https://store.steampowered.com/app/573100/',
+    ),
+  ],
+  story: [
+    'Mars is the first forge world of the Adeptus Mechanicus, the tech-priests who worship the Machine God, the Omnissiah, and build the Imperium’s ships. The Imperial Navy’s cruisers, kilometres long and built like cathedrals, come from the Ring of Iron, the yards that go round the planet; the Mechanicus keeps its own warships too.',
+  ],
+  canon: [
+    'The Lexicanum gives the Ring of Iron as Mars’s orbital shipyards about its equator and the largest man-made structure in the galaxy — known here only as search results quote it, shown unverified. Battlefleet Gothic gives the Firestorm as an escort frigate.',
+  ],
+  invented: [
+    'The Mechanicus’s ship and its name: MrMetalhorrore’s own design, a year’s work shared on Sketchfab — not a ship from the books. Where they are: on Mars’s areostationary circle, 20,428 km from its centre, where the Ring of Iron would keep over its equator, the Firestorm 15 km behind the Mechanicus’s ship. Their lengths: 6 km, about a battleship’s, and 1.5 km, about what fan sources give an escort. The Ring itself is not drawn. The Firestorm’s shape is jimjimjimmyjim’s, by its detail and his other files likely taken from Battlefleet Gothic: Armada’s own models. Neither comes with colours: the Mechanicus’s ship is painted in its red, black and bronze; the Firestorm as Armada 2 paints the Navy’s line — a near-black hull, crimson walls, gilt towers and prow.',
+  ],
+  reality: [
+    'Mars has two small moons and a few orbiters a few metres across; nothing is built there. Phobos, the larger moon, is 27 km long — the Ring of Iron, if it went round Mars at this height, would be 128,000 km around.',
+  ],
+};
+
 export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   pandora: PANDORA,
   polyphemus: POLYPHEMUS,
@@ -1462,4 +2021,16 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   'installation-04': INSTALLATION_04,
   reach: REACH,
   gargantua: GARGANTUA,
+  // The Expanse, left out for now (core/fiction.ts): 'ceres-station': CERES_STATION, 'the-ring': THE_RING,
+  'talos-i': TALOS_I_PAGE,
+  pytheas: PYTHEAS_PAGE,
+  'charon-relay': CHARON_RELAY,
+  themis: THEMIS,
+  'gundam-sides': GUNDAM_SIDES,
+  solomon: SOLOMON_PAGE,
+  'a-baoa-qu': A_BAOA_QU_PAGE,
+  'bfg-10000': BFG_10000_PAGE,
+  'tau-volantis': TAU_VOLANTIS_PAGE,
+  'imperial-fists-battle-barge': FISTS_FLEET_PAGE,
+  'pride-of-the-omnissiah': NAVY_AT_MARS_PAGE,
 };

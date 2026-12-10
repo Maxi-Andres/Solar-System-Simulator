@@ -63,6 +63,18 @@ export type FictionLook =
    */
   | { readonly kind: 'ring'; readonly widthOverDiameter: number }
   /**
+   * A gate, The Expanse's Ring: a thin open hoop of rectangular section, `widthOverDiameter` along
+   * its axis and `depthOverDiameter` from its inner face to its outer. Diameter 1, its axis along +y,
+   * the up it is posed with.
+   */
+  | { readonly kind: 'gate'; readonly widthOverDiameter: number; readonly depthOverDiameter: number }
+  /**
+   * The real body a fiction is laid over, drawn as it is: Ceres for Ceres Station. Only for an
+   * overlay (fiction.ts FictionAnchor 'overlay'), whose label and panel the fiction adds and whose
+   * surface stays the real one.
+   */
+  | { readonly kind: 'real' }
+  /**
    * A ship, our own design from what its canon describes. Length 1 along local +z (+z the bow,
    * the direction it accelerates), centred on its centre of mass.
    */
@@ -78,5 +90,22 @@ export type FictionLook =
         | 'endurance'
         | 'ranger'
         | 'lander'
-        | 'discovery';
-    };
+        | 'discovery'
+        | 'talos-i'
+        | 'colony-open'
+        | 'colony-closed'
+        | 'solomon'
+        | 'a-baoa-qu'
+        | 'bfg-10000'
+        | 'brethren-moon'
+        | 'battle-barge'
+        | 'strike-cruiser'
+        | 'baleful-edict'
+        | 'omnissiah'
+        | 'firestorm';
+    }
+  /**
+   * A square pyramid, a building on the ground (Prey: Mooncrash's Pytheas Labs). Height 1 along +y,
+   * its base 1.4 across, centred on its middle.
+   */
+  | { readonly kind: 'pyramid' };

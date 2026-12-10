@@ -6,8 +6,17 @@ import { idSeed, seededRandom } from './seeded.ts';
 import { ALIEN_SHIPS, ALIEN_WORLDS, ZETA_RETICULI_ANCHOR } from './alien.ts';
 import { CLARKE_SHIPS } from './clarke.ts';
 import { CANOPUS_ANCHOR, DELTA_PAVONIS_ANCHOR, DUNE_WORLDS, OPHIUCHI_36_ANCHOR } from './dune.ts';
+// The Expanse (expanse.ts: Ceres Station, the Ring) is left out for now (Maxi, 2026-12-07): its
+// records, pages and photos are kept, unregistered -- put these back to show them.
+// import { EXPANSE_OVERLAYS, EXPANSE_SHIPS } from './expanse.ts';
 import { HALO_SHIPS, HALO_STARS, HALO_WORLDS } from './halo.ts';
 import { INTERSTELLAR_SHIPS, INTERSTELLAR_STARS, INTERSTELLAR_WORLDS } from './interstellar.ts';
+import { ARCTURUS_ANCHOR, MASS_EFFECT_OVERLAYS, MASS_EFFECT_WORLDS } from './massEffect.ts';
+import { PREY_SHIPS } from './prey.ts';
+import { DOOM_SHIPS } from './doom.ts';
+import { DEAD_SPACE_SHIPS, DEAD_SPACE_WORLDS, HR_8799_ANCHOR } from './deadSpace.ts';
+import { WARHAMMER_SHIPS } from './warhammer.ts';
+import { GUNDAM_SHIPS } from './gundam.ts';
 import { STAR_TREK_KELVIN_SHIPS } from './starTrekKelvin.ts';
 import { THREE_BODY_WORLDS } from './threeBody.ts';
 import { STAR_WARS_GALAXY, STAR_WARS_STARS, STAR_WARS_STATIONS, STAR_WARS_WORLDS } from './starWars.ts';
@@ -114,6 +123,8 @@ export interface FictionWork {
   readonly creator: string;
   readonly year: number;
   readonly medium: 'film' | 'novel' | 'series' | 'book' | 'game';
+  /** The series of works it is one of, where its title does not say so: "The Expanse". */
+  readonly series?: string;
 }
 
 /**
@@ -738,6 +749,8 @@ export const FICTION_ANCHOR_STARS: readonly FictionAnchorStar[] = [
   CANOPUS_ANCHOR,
   DELTA_PAVONIS_ANCHOR,
   OPHIUCHI_36_ANCHOR,
+  ARCTURUS_ANCHOR,
+  HR_8799_ANCHOR,
 ];
 
 const AU = 149_597_870.7;
@@ -890,13 +903,15 @@ export const FICTION: readonly FictionRecord[] = [
   ...DUNE_WORLDS,
   ...HALO_WORLDS,
   ...INTERSTELLAR_WORLDS,
+  ...MASS_EFFECT_WORLDS,
+  ...DEAD_SPACE_WORLDS,
 ];
 
 /** The fiction's own stars (FictionStarRecord): Star Wars', whose galaxy is not ours; Halo's Soell, in ours. */
 export const FICTION_STARS: readonly FictionStarRecord[] = [...STAR_WARS_STARS, ...HALO_STARS, ...INTERSTELLAR_STARS];
 
 /** The worlds drawn over real bodies (FictionAnchor 'overlay'). */
-export const FICTION_OVERLAYS: readonly FictionRecord[] = [ADRIAN];
+export const FICTION_OVERLAYS: readonly FictionRecord[] = [ADRIAN, ...MASS_EFFECT_OVERLAYS /* , ...EXPANSE_OVERLAYS */];
 
 /** A ship's voyage, at constant proper acceleration, turning over at the midpoint (hailMary.ts). */
 export interface FictionVoyage {
@@ -959,8 +974,8 @@ export interface FictionStation {
 
 /**
  * Where a fictional thing is when it is not on an orbit of its own about a fictional world
- * (fictionPlacement.ts): on the ground of a real body, at a Lagrange point of a real moon, or on a
- * conic about the Sun.
+ * (fictionPlacement.ts): on the ground of a real body, at a Lagrange point of a real moon, on a
+ * conic about the Sun, or held still against it.
  */
 export type FictionPlacement =
   | {
@@ -975,7 +990,8 @@ export type FictionPlacement =
       readonly kind: 'lagrange';
       readonly planet: BodyId;
       readonly moon: BodyId;
-      readonly point: 1 | 2;
+      /** L1 and L2 either side of the moon, L3 opposite it, L4 ahead of it on its orbit, L5 behind. */
+      readonly point: 1 | 2 | 3 | 4 | 5;
       /** How far from the point along the moon's motion, km: a ship beside what is there (Discovery by Big Brother). */
       readonly aheadKm?: FictionValue;
     }
@@ -988,10 +1004,20 @@ export type FictionPlacement =
       readonly periArgDeg: FictionValue;
       /** TDB Julian day. */
       readonly perihelionJd: FictionValue;
+    }
+  | {
+      /**
+       * Held still against the Sun, on no orbit -- The Expanse's Ring, which the canon has stop
+       * beyond Uranus and stay -- at a distance and an ecliptic direction (J2000), its axis to the Sun.
+       */
+      readonly kind: 'fixed';
+      readonly distanceAu: FictionValue;
+      readonly longitudeDeg: FictionValue;
+      readonly latitudeDeg: FictionValue;
     };
 
-/** What a "ship" may be drawn as: a model, or one of the simple shapes (a monolith, Rama, a wormhole, Halo's ring). */
-export type FictionShipLook = Extract<FictionLook, { kind: 'ship' | 'monolith' | 'cylinder' | 'wormhole' | 'ring' }>;
+/** What a "ship" may be drawn as: a model, or one of the simple shapes (a monolith, Rama, a wormhole, Halo's ring, The Expanse's gate). */
+export type FictionShipLook = Extract<FictionLook, { kind: 'ship' | 'monolith' | 'cylinder' | 'wormhole' | 'ring' | 'gate' | 'pyramid' }>;
 
 /** Whether a look is one of the Death Stars: their weapon, their panel's wording. */
 export function isDeathStarLook(look: FictionShipLook): boolean {
@@ -1111,6 +1137,12 @@ export const FICTION_SHIPS: readonly FictionShipRecord[] = [
   ...CLARKE_SHIPS,
   ...INTERSTELLAR_SHIPS,
   ...HALO_SHIPS,
+  // ...EXPANSE_SHIPS,
+  ...PREY_SHIPS,
+  ...GUNDAM_SHIPS,
+  ...DOOM_SHIPS,
+  ...DEAD_SPACE_SHIPS,
+  ...WARHAMMER_SHIPS,
 ];
 
 /**
@@ -1200,7 +1232,11 @@ export function valuesOfEntry(entry: FictionEntry): FictionValue<unknown>[] {
           ? [p.latitudeDeg, p.longitudeDeg, p.headingDeg]
           : p.kind === 'conic'
             ? [p.perihelionAu, p.eccentricity, p.inclinationDeg, p.nodeDeg, p.periArgDeg, p.perihelionJd]
-            : [];
+            : p.kind === 'fixed'
+              ? [p.distanceAu, p.longitudeDeg, p.latitudeDeg]
+              : p.aheadKm === undefined
+                ? []
+                : [p.aheadKm];
       return [entry.lengthM, ...own, ...facts];
     }
     if (station !== undefined) {
@@ -1408,9 +1444,9 @@ export function fictionTag(record: Pick<FictionBase, 'position'>): string {
   return record.position === 'invented' ? 'FICTION · POSITION INVENTED' : 'FICTION';
 }
 
-/** "Avatar (James Cameron, 2009)". */
+/** "Avatar (James Cameron, 2009)"; "The Expanse: Leviathan Wakes (James S. A. Corey, 2011)". */
 export function workLine(work: FictionWork): string {
-  return `${work.title} (${work.creator}, ${work.year})`;
+  return `${work.series === undefined ? '' : `${work.series}: `}${work.title} (${work.creator}, ${work.year})`;
 }
 
 /**
@@ -1429,7 +1465,7 @@ export function searchFiction<T extends FictionBase = FictionEntry>(
   for (const record of records) {
     const names = [record.name, ...record.aliases].map(normalizeName);
     const nameWords = names.flatMap((name) => name.split(' '));
-    const elsewhere = normalizeName(`${record.work.title} ${record.work.creator} fiction`);
+    const elsewhere = normalizeName(`${record.work.title} ${record.work.series ?? ''} ${record.work.creator} fiction`);
     // A name typed whole first: "Polyphemus V" is Pandora, before Polyphemus VI.
     let score = names.includes(typed) ? -10 : 0;
     let matched = true;

@@ -1,0 +1,207 @@
+// The Expanse (Syfy 2015–2018, seasons 1–3; Amazon Prime Video 2019–2022, seasons 4–6).
+// EXPANSE_STUDIO: the series' copyright holder, as its listings read it:
+//   const EXPANSE_STUDIO = '© Alcon Television Group, LLC';
+// syfy.com was the series' official site for seasons 1–3 (episode galleries, the concept-art
+// gallery, the Tycho blog), so its images go through officialStill.
+
+// ---- CERES_STATION (4) ----
+officialStill(
+  'ceres-holdens-message',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'A street on Ceres, as The Expanse shows it',
+  'A crowded street under Ceres’s arched ceiling of sky screens, balconies stacked high on one side, where Holden’s message plays on a big screen — from the first season’s third episode, “Remember the Cant”.',
+  'https://www.syfy.com/the-expanse/photos/remember-the-cant-season-1-episode-3',
+),
+officialStill(
+  'ceres-riot',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'Belters gathering on Ceres, as The Expanse shows them',
+  'Belters crowding a street on Ceres with clubs and placards — “Our water, our air”, “OPA for life” — as tension builds towards the riot, in the first season’s third episode, “Remember the Cant”.',
+  'https://www.syfy.com/the-expanse/photos/remember-the-cant-season-1-episode-3',
+),
+officialStill(
+  'ceres-administrative-plaza',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Administrative Plaza of Ceres, as The Expanse shows it',
+  'Miller, in his hat, and Havelock with a station official in the white offices of Ceres’s Administrative Plaza — the Ceres Station emblem on the wall, a UN flag, gardens through the window. From the first season’s second episode, “The Big Empty”.',
+  'https://www.syfy.com/the-expanse/photos/the-big-empty-season-1-episode-2',
+),
+officialStill(
+  'ceres-dockmasters-office',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The docks of Ceres, as The Expanse shows them',
+  'Miller with the dock master in his office on Ceres’s docks, its long windows onto the dock behind them and a screen showing a globe — from the first season’s second episode, “The Big Empty”.',
+  'https://www.syfy.com/the-expanse/photos/the-big-empty-season-1-episode-2',
+),
+
+// ---- EROS (5) ----
+officialStill(
+  'eros-and-venus',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'Eros falling towards Venus, as The Expanse shows it',
+  'Eros, a dark, lumpy asteroid, closing on a yellow Venus as it steers itself into the planet — the end of the second season’s fifth episode, “Home”.',
+  'https://www.syfy.com/the-expanse/photos/home-season-2-episode-5',
+),
+officialStill(
+  'eros-on-venus',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'Eros on Venus, as The Expanse shows it',
+  'The crashed Eros on Venus, remade into a sphere of structure lit blue from within, rising beside the crater it made — from the third season’s sixth episode, “Immolation”.',
+  'https://www.syfy.com/the-expanse/photos/immolation-season-3-episode-6',
+),
+officialStill(
+  'eros-protomolecule-corridor',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'Inside Eros, as The Expanse shows it',
+  'A corridor of Eros Station overgrown by the protomolecule, blue threads and points of light across its walls and ceiling — from the first season’s finale.',
+  'https://www.syfy.com/the-expanse/photos/critical-massleviathan-wakes-season-1-episode-9',
+),
+publishedStill(
+  'eros-protomolecule-hall',
+  { studio: EXPANSE_STUDIO, site: 'Spin VFX, the series’ visual-effects house', width: 640, height: 360, note: 'Image from the series' },
+  'The protomolecule in Eros, as The Expanse shows it',
+  'A vast round chamber overgrown with the protomolecule’s glowing blue growth — from Spin VFX’s first-season work, which built Eros and the protomolecule; the page does not caption it.',
+  'https://www.spinvfx.com/2016/03/the-expanse/',
+),
+officialStill(
+  'eros-dock-rocinante',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'A dock of Eros Station, as The Expanse shows it',
+  'The Rocinante pulling away through the octagonal mouth of an Eros dock, “EROS” on its walls, leaving behind the gas hauler’s tanks it wore as a disguise — from the first season’s finale.',
+  'https://www.syfy.com/the-expanse/photos/critical-massleviathan-wakes-season-1-episode-9',
+),
+
+// ---- TYCHO_STATION (4) ----
+officialStill(
+  'tycho-station-and-nauvoo',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com', width: 640, height: 360 },
+  'Tycho Station and the Nauvoo, as The Expanse shows them',
+  'Tycho Station, at the right, with the Nauvoo — the long hull in a red frame at the left — being built beside it: the image heading SYFY’s page on the station.',
+  'https://www.syfy.com/blogs/the-expanse-explore-the-solar-systems-biggest-space-station',
+),
+officialStill(
+  'tycho-station-ring',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 416 },
+  'Tycho Station, as The Expanse shows it',
+  'Tycho Station close: its great ring with a lit window, red trusses about it and a ship docked above — from SYFY’s gallery of the series’ designs. A strip at the bottom carrying the gallery’s logo is cropped.',
+  'https://www.syfy.com/the-expanse/photos/the-expanse-concept-art',
+),
+officialStill(
+  'tycho-nauvoo-construction',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Nauvoo being built at Tycho Station, as The Expanse shows it',
+  'The Nauvoo under construction at Tycho Station, its lit hull inside the red scaffold — from the first season’s fourth episode, “CQB”.',
+  'https://www.syfy.com/the-expanse/photos/cqb-season-1-episode-4',
+),
+officialStill(
+  'tycho-nauvoo-departs',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Nauvoo leaving Tycho Station, as The Expanse shows it',
+  'The Nauvoo’s drives burning blue as it is unmoored from Tycho Station, the station’s red scaffold beside it — from the second season’s fourth episode, “Godspeed”.',
+  'https://www.syfy.com/the-expanse/photos/godspeed-season-2-episode-4',
+),
+
+// ---- THE_RING (4) ----
+officialStill(
+  'the-ring',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Ring, as The Expanse shows it',
+  'The Ring, a thin circle of the protomolecule’s making, alone among the stars beyond Uranus — from the third season’s seventh episode, “Delta-V”.',
+  'https://www.syfy.com/the-expanse/photos/delta-v-season-3-episode-7',
+),
+officialStill(
+  'the-ring-slow-zone',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'Inside the Ring, as The Expanse shows it',
+  'The Thomas Prince through the gate and inside the slow zone, in its blue-green haze, the Ring’s rim below — from the third season’s tenth episode, “Dandelion Sky”.',
+  'https://www.syfy.com/the-expanse/photos/dandelion-sky-season-3-episode-10',
+),
+officialStill(
+  'the-ring-station',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Station in the slow zone, as The Expanse shows it',
+  'A ball of blue-white light in the slow zone, where a nuclear blast set off at the Station is held within its field, part of a ship at the left — from the third season’s twelfth episode, “Congregation”.',
+  'https://www.syfy.com/the-expanse/photos/congregation-season-3-episode-12',
+),
+officialStill(
+  'the-ring-gates',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The gates beyond the Ring, as The Expanse shows them',
+  'Round openings onto other stars, row on row in the slow zone’s blue — the gates, as the third season shows them in “Dandelion Sky”; SYFY’s recap does not name them.',
+  'https://www.syfy.com/the-expanse/photos/dandelion-sky-season-3-episode-10',
+),
+
+// ---- ROCINANTE (5) ----
+publishedStill(
+  'rocinante-in-flight',
+  { studio: EXPANSE_STUDIO, site: 'Maxon, on Rocket Science VFX’s work for the series', width: 640, height: 360, note: 'Image from the series' },
+  'The Rocinante, as The Expanse shows it',
+  'The Rocinante high above a planet’s clouds, red stripes along its dark hull — Rocket Science VFX’s work; the page does not name the planet.',
+  'https://www.maxon.net/en/article/using-redshift-for-the-expanse',
+),
+publishedStill(
+  'rocinante-landed',
+  { studio: EXPANSE_STUDIO, site: 'Maxon, on Rocket Science VFX’s work for the series', width: 640, height: 360, note: 'Image from the series' },
+  'The Rocinante landed, as The Expanse shows it',
+  'The Rocinante standing on its tail on a dark, rocky shore beneath a cliff, a gangway run to it from the clifftop — Rocket Science VFX’s work; the page does not caption it.',
+  'https://www.maxon.net/en/article/using-redshift-for-the-expanse',
+),
+publishedStill(
+  'rocinante-refit',
+  { studio: EXPANSE_STUDIO, site: 'Space.com', width: 640, height: 350, note: 'Image from the series' },
+  'The Rocinante in dry dock, as The Expanse shows it',
+  'The Rocinante held in a dry dock’s yellow gantries for its refit in the fifth season — a frame of a GIF of the series.',
+  'https://www.space.com/the-expanse-season-6-first-teaser-nycc',
+),
+officialStill(
+  'rocinante-ops-deck',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'Aboard the Rocinante, as The Expanse shows it',
+  'Naomi, Amos, Holden and Alex on a deck of the Rocinante, by the ladder between its decks — a first-season publicity still.',
+  'https://www.syfy.com/the-expanse/photos/fun-facts-season-1-episode-1',
+),
+officialStill(
+  'rocinante-disguised',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Rocinante in disguise, as The Expanse shows it',
+  'The Rocinante disguised as a gas freighter, its hull hung with tanks, beside a station’s structure — from the first season’s sixth episode, “Rock Bottom”.',
+  'https://www.syfy.com/the-expanse/photos/rock-bottom-season-1-episode-6',
+),
+
+// ---- CANTERBURY (4) ----
+officialStill(
+  'canterbury-and-scopuli',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Canterbury, as The Expanse shows it',
+  'The Canterbury, a long, dark ice hauler, in the dead of space as it approaches the wounded Scopuli — from the first episode, “Dulcinea”.',
+  'https://www.syfy.com/the-expanse/photos/dulcinea-season-1-episode-1',
+),
+officialStill(
+  'canterbury-destroyed',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Canterbury destroyed, as The Expanse shows it',
+  'The Canterbury blown apart in a blue-white blast by a stealth ship’s torpedoes — the end of the first episode, “Dulcinea”.',
+  'https://www.syfy.com/the-expanse/photos/dulcinea-season-1-episode-1',
+),
+officialStill(
+  'canterbury-debris',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Canterbury’s debris, as The Expanse shows it',
+  'The Knight, the Canterbury’s shuttle, in the streaking debris of the destroyed ice hauler — from the first season’s second episode, “The Big Empty”.',
+  'https://www.syfy.com/the-expanse/photos/the-big-empty-season-1-episode-2',
+),
+officialStill(
+  'canterbury-drive',
+  { studio: EXPANSE_STUDIO, name: 'syfy.com, The Expanse', width: 640, height: 360 },
+  'The Canterbury’s drive, as The Expanse shows it',
+  'Drive cones burning blue across the stern of a ship — SYFY’s science gallery for the first episode sets it with the Canterbury’s “flip and burn”.',
+  'https://www.syfy.com/the-expanse/photos/the-science-of-the-expanse-season-1-episode-1',
+),
+
+// ==== Still missing
+// CERES_STATION: Ceres from space, the asteroid and its docks from outside — none found on syfy.com, Spin VFX, Rocket Science VFX or Amazon-credited pages.
+// EROS: Eros Station from space before the protomolecule.
+// TYCHO_STATION: — (an interior, the main corridor or Fred Johnson's office, would round it out).
+// THE_RING: the Ring beside Uranus, or the gates seen from outside the slow zone.
+// ROCINANTE: the cockpit with Alex at the controls.
+// CANTERBURY: the Canterbury whole and well lit (both frames of it are dark); the drive frame is identified only by SYFY's gallery text.

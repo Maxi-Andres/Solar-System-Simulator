@@ -44,5 +44,25 @@ Kept up to date with each fiction step: what each page has, and what it still la
 | Installation 04 (with Soell, Threshold and Basis) | 4 | the whole ring from space with Threshold, from the 2001 game |
 | Reach (with Turul and Csodaszarvas) | 3 | Reach from space; Csodaszarvas named in its sky |
 | Gargantua (with Miller's, Mann's and Edmunds' planets) | 5 | Brand's camp on Edmunds' planet; Mann's planet from its surface |
+| Talos I (Prey) | 7 | the whole station from outside, larger than the infographic |
+| Pytheas (Prey: Mooncrash) | 3 | the base from above, in its crater |
+| The Charon Relay (Mass Effect) | 0 | any official image of a mass relay: none among Steam's, the Xbox Store's, EA's or BioWare's old site's screenshots; press galleries refuse or lost their images |
+| Themis, with Arcturus Station (Mass Effect) | 0 | Themis or Arcturus Station from any official source: none found |
+| The Sides (Gundam) | 3 | a large official exterior of an Island Three colony; the only exterior, the colony drop, is 200 px (gundam-official.com) |
+| Solomon (Gundam) | 3 | a large official exterior of the rock; two of the three are 180–400 px frames from gundam-official.com's strips |
+| A Baoa Qu (Gundam) | 3 | a larger frame from the 1979 series; its episode 42 frame is 180 px |
+| The Space Marines in the Solar System (Warhammer 40,000) | 4 | the Grey Knights’ Baleful Edict by name (Battlefleet Gothic: Armada, Space Marines expansion, Steam) |
+| Mars, the Mechanicus’s forge world (Warhammer 40,000) | 3 (Imperial Navy cruisers) | the Mechanicus’s ship (a modeller’s own design: none can exist); the Ring of Iron; a Firestorm by name |
+| Tau Volantis, with the Brethren Moon (Dead Space 3) | 6 | — (the planet from space, the moon whole, awake and in art, from the Dead Space Wiki's file pages) |
+| The BFG-10000 (Doom Eternal) | 3 | an official image: these are the game’s frames as DoomWiki published them; Steam’s and bethesda.net’s screenshots are all fights and rooms |
+
+The Expanse is set aside (Maxi, 2026-12-07). Its 26 photos, each checked, are kept in
+`models-source/the-expanse/photos/`: Ceres Station 4, the Ring 4, Eros 5, Tycho Station 4, the Rocinante 5
+and the Canterbury 4. Still wanted: Ceres from space; the Ring beside Uranus; Eros Station before the
+protomolecule; the Rocinante's cockpit.
+
+Mass Effect's Normandy and Citadel are waiting for their models (Sketchfab, Maxi to download): their six
+photos, each checked, are kept in `models-source/mass-effect/photos/` until then (its README) -- three of the SR-1 from BioWare's old
+site (no SR-2 found) and three of the Citadel (no view of it from space found).
 
 Downloads need Maxi's yes; he gave it for the fiction pages' photos (2026-12-02, 2026-12-07).

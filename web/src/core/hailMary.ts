@@ -221,6 +221,9 @@ export class Voyage {
 const IN_ORBIT = { centrifuge: true } as const;
 const UNDER_THRUST = { centrifuge: false } as const;
 
+/** Ships about a world framed broadside rather than from their star (StationBody.framing): Warhammer 40,000's. */
+const BROADSIDE: ReadonlySet<string> = new Set(['battle-barge', 'strike-cruiser', 'baleful-edict', 'omnissiah', 'firestorm']);
+
 /**
  * A ship parked on a voyaging one's orbit (fiction.ts FictionParking): the Blip-A, a few hundred
  * metres ahead of where the Hail Mary will be, on the same circle about Adrian -- from 46 years
@@ -376,6 +379,16 @@ export class Station {
       const side = normalize(cross(sun, bow));
       const d = normalize(add(add(scale(bow, 0.65), scale(sun, 0.45)), scale(side, 0.6)));
       return { km: 6 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
+    }
+    const design = this.record.look.kind === 'ship' ? this.record.look.design : null;
+    if (this.mode === 'orbit' && design !== null && BROADSIDE.has(design)) {
+      // A long warship: from a front three-quarter on its star's side, its length across the view and
+      // its lit flank seen -- from the star alone it could be end-on, its stern to the camera.
+      const bow = normalize(this.offset(this.#lastJd).velocity);
+      const across = subtract(sun, scale(bow, dot(sun, bow)));
+      const flank = length(across) > 1e-6 ? normalize(across) : normalize(cross(pole, bow));
+      const d = normalize(add(add(scale(flank, 0.8), scale(bow, 0.45)), scale(pole, 0.3)));
+      return { km: 3 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
     }
     const side = normalize(cross(pole, sun));
     const turn = ((this.mode === 'hold' ? 70 : 35) * Math.PI) / 180;

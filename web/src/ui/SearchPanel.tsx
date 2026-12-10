@@ -1013,7 +1013,21 @@ function describeResult(
                   ? 'Wormhole'
                   : record.look.kind === 'ring'
                     ? 'Ring world'
-                    : 'Starship'
+                    : record.look.kind === 'gate'
+                      ? 'Gate'
+                      : record.look.kind === 'pyramid'
+                        ? 'Base'
+                        : record.look.kind === 'ship' && record.look.design === 'talos-i'
+                          ? 'Space station'
+                          : record.look.kind === 'ship' && (record.look.design === 'colony-open' || record.look.design === 'colony-closed')
+                            ? 'Space colony'
+                            : record.look.kind === 'ship' && (record.look.design === 'solomon' || record.look.design === 'a-baoa-qu')
+                              ? 'Fortress'
+                              : record.look.kind === 'ship' && record.look.design === 'bfg-10000'
+                                ? 'Cannon'
+                                : record.look.kind === 'ship' && record.look.design === 'brethren-moon'
+                                  ? 'Living moon'
+                                  : 'Starship'
             : record.kind === 'star'
               ? record.blackHole === undefined
                 ? 'Star'
@@ -1025,7 +1039,7 @@ function describeResult(
                   : record.anchor.kind === 'overlay'
                     ? record.anchorLine
                     : 'Planet',
-        `${record.work.title} (${record.work.year})`,
+        `${record.work.series === undefined ? '' : `${record.work.series}: `}${record.work.title} (${record.work.year})`,
       ].join(' · '),
       fiction: record,
     };

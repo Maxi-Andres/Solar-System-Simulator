@@ -26,6 +26,9 @@ import type { Planetshine } from './shipMaterial.ts';
  * Interstellar"), and 2001's Discovery (uperesito's "Discovery 1"), all CC BY 4.0:
  * models-source/endurance, ranger, lander, discovery.
  *
+ * Prey's Talos I (DozzaBB's "Talos One - 2022", Thingiverse, CC BY-SA): a print kit joined into one
+ * model and painted, its STLs having no maps -- models-source/talos-i.
+ *
  * **Drawn with their own textures, lit by their own star.** The scene's one light is a point at the
  * Sun with no falloff (SolarSystem.tsx), right for the Solar System and wrong 480 million light
  * years away. So each of the model's materials becomes a small shader of ours reading the same
@@ -47,7 +50,17 @@ export type TexturedDesign =
   | 'endurance'
   | 'ranger'
   | 'lander'
-  | 'discovery';
+  | 'discovery'
+  | 'talos-i'
+  | 'bfg-10000'
+  | 'brethren-moon'
+  | 'battle-barge'
+  | 'strike-cruiser'
+  | 'baleful-edict'
+  | 'omnissiah'
+  | 'firestorm'
+  | 'colony-open'
+  | 'colony-closed';
 
 interface ModelFrame {
   readonly file: string;
@@ -82,7 +95,38 @@ interface ModelFrame {
   readonly baseFloor: number;
   /** Nodes of the file left out by name (prefix): parts that draw wrong here and nowhere else matter. */
   readonly hide?: readonly string[];
+  /**
+   * A model painted by hand (models-source/warhammer/build.mjs), its paint in its vertices: the
+   * shader adds its plating's panels and lit windows where the paint's alpha is 1, and its engines'
+   * glow where it is a half, each in the model's own units and axes (forward, up).
+   */
+  readonly painted?: true;
+  /**
+   * A model painted by kind (models-source/warhammer/build.mjs): each kind's colour, linear RGB, in
+   * the build's order -- flank, deck, keel, band, recess, gilt, prow, ram, engine. One file, painted
+   * in each ship's own colours.
+   */
+  readonly palette?: Palette;
 }
+
+type Rgb = readonly [number, number, number];
+type Palette = readonly [Rgb, Rgb, Rgb, Rgb, Rgb, Rgb, Rgb, Rgb, Rgb];
+
+const ENGINE: Rgb = [0.55, 0.75, 1.0];
+const GOLD: Rgb = [0.5, 0.3, 0.09];
+const BRONZE: Rgb = [0.2, 0.1, 0.045];
+/**
+ * The Warhammer 40,000 ships' paints, linear RGB albedo. The Imperial Fists' and the Navy's measured
+ * off Battlefleet Gothic: Armada's own stills (the photos on their about pages) and brought down from
+ * lit, tonemapped values to a paint's; the Grey Knights' and the Mechanicus's
+ * in Games Workshop's colours for them. Each: flank, deck, keel, band, recess, gilt, prow, ram, engine.
+ */
+const PALETTES = {
+  imperialFists: [[0.38, 0.25, 0.085], [0.45, 0.31, 0.11], [0.12, 0.08, 0.05], [0.38, 0.25, 0.085], [0.02, 0.015, 0.012], BRONZE, [0.38, 0.25, 0.085], BRONZE, ENGINE],
+  greyKnights: [[0.3, 0.32, 0.34], [0.36, 0.38, 0.4], [0.06, 0.06, 0.07], [0.3, 0.32, 0.34], [0.02, 0.02, 0.025], GOLD, [0.3, 0.32, 0.34], GOLD, ENGINE],
+  navy: [[0.038, 0.037, 0.043], [0.047, 0.046, 0.053], [0.015, 0.015, 0.018], [0.2, 0.01, 0.006], [0.012, 0.012, 0.014], GOLD, [0.2, 0.01, 0.006], GOLD, ENGINE],
+  mechanicus: [[0.22, 0.012, 0.008], [0.26, 0.015, 0.01], [0.03, 0.025, 0.025], [0.05, 0.045, 0.04], [0.015, 0.012, 0.01], [0.35, 0.18, 0.06], [0.22, 0.012, 0.008], [0.35, 0.18, 0.06], ENGINE],
+} satisfies Record<string, Palette>;
 
 const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
   // A sphere of radius 50 at the origin, its pole along +y; the dish (the mesh "misa", Polish for
@@ -184,6 +228,132 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
     emissiveGain: 0.6,
     baseFloor: 0,
   },
+  // Bounds (-4.179, -1.955, -3.995) to (1.031, 1.253, 4.927): the tower 8.922 long along z, the
+  // Arboretum's crown at +z, the labs' arms along x. Its broad face, -y, turned to look along +z --
+  // the way the scene turns a thing at a Lagrange point, to the moon -- and the tower stood up (+y).
+  // Painted, not textured: the kit's STLs carry no maps (models-source/talos-i/build.mjs).
+  'talos-i': {
+    file: 'fiction/talos-i.glb',
+    centre: new THREE.Vector3(-1.574, -0.351, 0.466),
+    size: 8.922,
+    forward: new THREE.Vector3(0, -1, 0),
+    up: new THREE.Vector3(0, 0, 1),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
+  // Hagia's colony (Sketchfab, CC BY 4.0): the cylinder along x, 1023 long (-511.5 to 511.5) and 147
+  // across, its centre at the origin; the docking port and the mirrors' hinges at +x, the farm ring
+  // (983 across) at -x; one mirror above (+y). The dock end turned to lead (+z), the mirror kept up.
+  // Inside, its own emissive map of Earth's land and seas, seen through the windows. Measured from the file.
+  'colony-open': {
+    file: 'fiction/gundam-colony.glb',
+    centre: new THREE.Vector3(0, 0, 0),
+    size: 1023.06,
+    forward: new THREE.Vector3(1, 0, 0),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    // The land inside (its own strength 1.6) seen through the glass, and the farm pods' lamps.
+    glowGain: 4,
+    baseFloor: 0,
+  },
+  // Side 3's closed type, the same model without its mirrors: THE ORIGIN's closed colonies have none,
+  // lit by solar plants about them instead. Its windows stay: the model has no closed hull.
+  'colony-closed': {
+    file: 'fiction/gundam-colony.glb',
+    centre: new THREE.Vector3(0, 0, 0),
+    size: 1023.06,
+    forward: new THREE.Vector3(1, 0, 0),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    glowGain: 4,
+    baseFloor: 0,
+    // three's loader drops the dots from node names (PropertyBinding.sanitizeNodeName).
+    hide: ['Cylinder034', 'Cylinder035', 'Cylinder036'],
+  },
+  // GameHorizons' BFG-10000 (Sketchfab, CC BY): bounds (-759.7, -626.3, -977.6) to (566.0, 580.9,
+  // 1302.0), its barrel 2279.6 long along z, the muzzle at +z, its turret's foot at -y. Measured
+  // from the file. A thing on the ground stands with its middle half its length up (fictionPlacement.ts):
+  // its centre is set that far above its foot, -626.3 + 2279.6 / 2, so it stands on the ground.
+  'bfg-10000': {
+    file: 'fiction/bfg-10000.glb',
+    centre: new THREE.Vector3(-96.9, 513.5, 162.2),
+    size: 2279.56,
+    forward: new THREE.Vector3(0, 0, 1),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 1,
+    baseFloor: 0,
+  },
+  // Christian Day's Brethren Moon (Sketchfab, CC BY), sculpted in Nomad: bounds (-1.45, -0.99, -0.70) to
+  // (0.50, 0.67, 0.44), 1.95 long along x -- its head at +x, its tentacles trailing to -x. Its
+  // colours in its vertices, no maps. The head turned to lead (+z). Measured from the file.
+  'brethren-moon': {
+    file: 'fiction/brethren-moon.glb',
+    centre: new THREE.Vector3(-0.475, -0.16, -0.13),
+    size: 1.95,
+    forward: new THREE.Vector3(1, 0, 0),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
+  // The Warhammer 40,000 ships (models-source/warhammer/SOURCE.md), painted by kind in each ship's
+  // own colours (PALETTES): bounds from the built files, each up along z. The battle barge is
+  // jimjimjimmyjim's Baleful Edict, for the Imperial Fists' barge as for the Grey Knights' own; the
+  // strike cruiser is his; the Firestorm his; the Mechanicus ship MrMetalhorrore's.
+  'battle-barge': {
+    painted: true,
+    palette: PALETTES.imperialFists,
+    file: 'fiction/battle-barge.glb',
+    centre: new THREE.Vector3(0, -0.142, 0.042),
+    size: 1.082,
+    forward: new THREE.Vector3(0, -1, 0),
+    up: new THREE.Vector3(0, 0, 1),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
+  'baleful-edict': {
+    painted: true,
+    palette: PALETTES.greyKnights,
+    file: 'fiction/battle-barge.glb',
+    centre: new THREE.Vector3(0, -0.142, 0.042),
+    size: 1.082,
+    forward: new THREE.Vector3(0, -1, 0),
+    up: new THREE.Vector3(0, 0, 1),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
+  'strike-cruiser': {
+    painted: true,
+    palette: PALETTES.imperialFists,
+    file: 'fiction/strike-cruiser.glb',
+    centre: new THREE.Vector3(94272.7, 5157.5, 60551.1),
+    size: 1113255.7,
+    forward: new THREE.Vector3(-1, 0, 0),
+    up: new THREE.Vector3(0, 0, 1),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
+  'firestorm': {
+    painted: true,
+    palette: PALETTES.navy,
+    file: 'fiction/firestorm.glb',
+    centre: new THREE.Vector3(0, -0.825, 12.04),
+    size: 55,
+    forward: new THREE.Vector3(0, -1, 0),
+    up: new THREE.Vector3(0, 0, 1),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
+  'omnissiah': {
+    painted: true,
+    palette: PALETTES.mechanicus,
+    file: 'fiction/omnissiah.glb',
+    centre: new THREE.Vector3(248.5, 351, -103.5),
+    size: 6335,
+    forward: new THREE.Vector3(1, 0, 0),
+    up: new THREE.Vector3(0, 0, 1),
+    emissiveGain: 0,
+    baseFloor: 0,
+  },
 };
 
 const VERTEX_SHADER = /* glsl */ `
@@ -195,8 +365,29 @@ const VERTEX_SHADER = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vViewPosition;
   varying vec3 vNormal;
+  #ifdef USE_COLOR
+    varying vec3 vColor;
+  #endif
+  #ifdef PAINTED
+    varying vec3 vObject;
+    varying vec3 vObjectNormal;
+    varying float vMark;
+  #endif
   void main() {
     vUv = (uUvTransform * vec3(uv, 1.0)).xy;
+    #ifdef PAINTED
+      vObject = position;
+      vObjectNormal = normal;
+      #ifdef USE_COLOR_ALPHA
+        vMark = color.a;
+      #else
+        vMark = 0.0;
+      #endif
+    #endif
+    #ifdef USE_COLOR
+      // Its colour's red, green and blue, whether it carries an alpha too (USE_COLOR_ALPHA) or not.
+      vColor = color.rgb;
+    #endif
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
     vViewPosition = mvPosition.xyz;
     vNormal = normalize(normalMatrix * normal);
@@ -229,6 +420,36 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying vec2 vUv;
   varying vec3 vViewPosition;
   varying vec3 vNormal;
+  #ifdef USE_COLOR
+    varying vec3 vColor;
+  #endif
+  #ifdef PALETTE
+    uniform vec3 uPalette[9];
+  #endif
+  #ifdef PAINTED
+    uniform vec3 uUpObject;
+    uniform vec3 uForwardObject;
+    uniform float uCell;
+    varying vec3 vObject;
+    varying vec3 vObjectNormal;
+    varying float vMark;
+    float hash2(vec2 p) {
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+    }
+    float hash3(vec3 p) {
+      return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+    }
+    // Value noise, 0 to 1, smooth between the lattice's points.
+    float noise3(vec3 p) {
+      vec3 i = floor(p);
+      vec3 f = fract(p);
+      f = f * f * (3.0 - 2.0 * f);
+      return mix(
+        mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y),
+        mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y),
+        f.z);
+    }
+  #endif
 
   // A tangent-space normal map applied without tangents (Mikkelsen 2010, as three's
   // perturbNormal2Arb): the frame from the derivatives of position and texture coordinates.
@@ -250,8 +471,38 @@ const FRAGMENT_SHADER = /* glsl */ `
     #include <logdepthbuf_fragment>
     vec4 base = uBaseColor;
     if (uHas.x > 0.5) base *= texture2D(uMap, vUv);
+    #ifdef USE_COLOR
+      #ifdef PALETTE
+        // The build's kind of paint (red, as k / 15) in this ship's colours, by its occlusion (green).
+        base.rgb *= uPalette[int(floor(vColor.r * 15.0 + 0.5))] * vColor.g;
+      #else
+        base.rgb *= vColor;
+      #endif
+    #endif
     if (base.a < uAlphaTest) discard;
     vec3 albedo = base.rgb;
+    #ifdef PAINTED
+      // Where on the hull, in its own units: along its length, up its height, and across.
+      vec3 side = cross(uUpObject, uForwardObject);
+      vec3 on = vec3(dot(vObject, uForwardObject), dot(vObject, uUpObject), dot(vObject, side));
+      vec3 nObj = normalize(vObjectNormal);
+      // The face's two axes: a side face runs along and up; a deck or keel along and across.
+      bool flank = abs(dot(nObj, side)) > 0.6;
+      bool deck = abs(dot(nObj, uUpObject)) > 0.6;
+      vec2 face = flank ? on.xy : deck ? on.xz : on.zy;
+      // Plates a few windows across, barely apart in shade, with fine seams between.
+      vec2 plate = face / (uCell * vec2(4.0, 2.0));
+      float shade = 0.94 + 0.1 * hash2(floor(plate));
+      vec2 seam = abs(fract(plate) - 0.5);
+      // Seams and windows fade out as they shrink below a few pixels: drawn smaller, they glitter.
+      float plateSize = max(fwidth(plate.x), fwidth(plate.y));
+      float line = smoothstep(0.485, 0.5, max(seam.x, seam.y)) * (1.0 - smoothstep(0.02, 0.06, plateSize));
+      // Grime: soot and wear at two scales, and streaks drawn out along the hull as from its engines.
+      vec3 q = on / uCell;
+      float grime = 0.55 * noise3(q * 0.06) + 0.3 * noise3(q * 0.25) + 0.15 * noise3(q * 1.1);
+      float streak = noise3(vec3(q.x * 0.015, q.y * 0.5, q.z * 0.5));
+      albedo *= shade * (1.0 - 0.3 * line) * (0.5 + 0.7 * grime) * (0.75 + 0.35 * streak);
+    #endif
 
     vec3 n = normalize(vNormal);
     if (!gl_FrontFacing) n = -n;
@@ -306,6 +557,20 @@ const FRAGMENT_SHADER = /* glsl */ `
       gain = mix(uEmissiveGain, uColourGlowGain, smoothstep(0.15, 0.45, chroma / max(top, 1e-4)));
     }
     radiance += emissive * gain * 0.25;
+    #ifdef PAINTED
+      if (vMark > 0.75 && flank) {
+        // Rows of lit windows down its flanks, warm, a few in each row dark.
+        vec2 cell = face / uCell;
+        vec2 inCell = fract(cell);
+        float lit = step(hash2(floor(cell) + 7.0), 0.42) * step(0.5, fract(floor(cell.y) * 0.5));
+        float pane = step(0.3, inCell.x) * step(inCell.x, 0.7) * step(0.25, inCell.y) * step(inCell.y, 0.75);
+        float cellSize = max(fwidth(cell.x), fwidth(cell.y));
+        radiance += vec3(1.0, 0.72, 0.38) * lit * pane * 0.6 * (1.0 - smoothstep(0.12, 0.3, cellSize));
+      } else if (vMark > 0.25 && vMark < 0.75) {
+        // Its engines' glow, in the paint's own colour.
+        radiance += base.rgb * 2.5;
+      }
+    #endif
 
     gl_FragColor = vec4(radiance, uBlend > 0.5 ? base.a : 1.0);
     #include <tonemapping_fragment>
@@ -319,6 +584,8 @@ export function stationMaterial(
   emissiveGain: number,
   baseFloor: number,
   colourGlowGain = 0,
+  painted: { readonly up: THREE.Vector3; readonly forward: THREE.Vector3; readonly size: number } | null = null,
+  palette: Palette | null = null,
 ): THREE.ShaderMaterial {
   const lift = (f: number): number => baseFloor + (1 - baseFloor) * f;
   // One transform for all of a material's maps: the quantiser gives each of them the same.
@@ -329,10 +596,18 @@ export function stationMaterial(
     vertexShader: VERTEX_SHADER,
     fragmentShader: FRAGMENT_SHADER,
     side: source.side,
+    // Each vertex's own colour, where the source asks for it (a rock's ground: gundam.ts).
+    vertexColors: source.vertexColors,
     // Glass and the like (alpha BLEND), drawn over what is behind it.
     transparent: source.transparent,
     depthWrite: !source.transparent,
+    defines: { ...(painted === null ? {} : { PAINTED: '' }), ...(palette === null ? {} : { PALETTE: '' }) },
     uniforms: {
+      // A hand-painted model's axes and its window's size, a three-hundredth of its length.
+      uUpObject: { value: painted?.up.clone().normalize() ?? new THREE.Vector3(0, 0, 1) },
+      uForwardObject: { value: painted?.forward.clone().normalize() ?? new THREE.Vector3(1, 0, 0) },
+      uCell: { value: painted === null ? 1 : painted.size / 300 },
+      uPalette: { value: (palette ?? PALETTES.navy).map(([r, g, b]) => new THREE.Vector3(r, g, b)) },
       uMap: { value: source.map },
       uNormalMap: { value: source.normalMap },
       // glTF packs roughness in green and metalness in blue of one texture.
@@ -431,7 +706,19 @@ export function createTexturedShip(design: TexturedDesign): FictionObject {
           const source = mesh.material as THREE.MeshStandardMaterial;
           const glows = source.emissiveIntensity > 1 || (source.transparent && source.emissiveMap !== null);
           const gain = glows ? (frame.glowGain ?? frame.emissiveGain) : frame.emissiveGain;
-          const material = stationMaterial(source, gain, frame.baseFloor, glows ? 0 : (frame.colourGlowGain ?? 0));
+          const material = stationMaterial(
+            source,
+            gain,
+            frame.baseFloor,
+            glows ? 0 : (frame.colourGlowGain ?? 0),
+            // Its plates and windows in the file's own units: a quantised mesh's positions are integers,
+            // brought to the model's units by its node's scale.
+            frame.painted === true ? { up: frame.up ?? Z_AXIS, forward: frame.forward, size: frame.size / mesh.scale.x } : null,
+            frame.palette ?? null,
+          );
+          // A sculpt exported without normals (the Brethren Moon): smooth ones from its faces, or
+          // every light would read a zero normal and it would be black in its own star's light.
+          if (mesh.geometry.getAttribute('normal') === undefined) mesh.geometry.computeVertexNormals();
           materials.push(material);
           geometries.push(mesh.geometry);
           mesh.material = material;

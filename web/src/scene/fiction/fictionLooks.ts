@@ -7,7 +7,8 @@ import { AMMONIA_HAZE, AMMONIA_HAZE_AIR } from './looks/ammoniaHaze.ts';
 import { ARID, ARID_AIR } from './looks/arid.ts';
 import { createBlipA } from './looks/blipA.ts';
 import { createTexturedShip } from './looks/texturedShip.ts';
-import { createHaloRing, createMonolith, createRama, createWormhole } from './looks/simpleShapes.ts';
+import { createGate, createHaloRing, createMonolith, createPyramid, createRama, createWormhole } from './looks/simpleShapes.ts';
+import { createABaoaQu, createSolomon } from './looks/gundam.ts';
 import { DENSE_HAZE, DENSE_HAZE_AIR } from './looks/denseHaze.ts';
 import { DESERT, DESERT_AIR } from './looks/desert.ts';
 import { SCORCHED, SCORCHED_AIR } from './looks/scorched.ts';
@@ -157,14 +158,18 @@ export function createFictionWorldExtras(look: WorldLook, material: THREE.Materi
   };
 }
 
-/** A fictional object that is not a world: a monolith, Rama, a wormhole's mouth, Halo's ring. */
-export function createFictionObject(look: Exclude<FictionLook, { kind: 'world' }>): FictionObject {
+/** A fictional object that is not a world: a monolith, Rama, a wormhole's mouth, Halo's ring, The Expanse's gate. */
+export function createFictionObject(look: Exclude<FictionLook, { kind: 'world' | 'real' }>): FictionObject {
   if (look.kind === 'ship') {
+    if (look.design === 'solomon') return createSolomon();
+    if (look.design === 'a-baoa-qu') return createABaoaQu();
     if (look.design !== 'hail-mary' && look.design !== 'blip-a') return createTexturedShip(look.design);
     return look.design === 'blip-a' ? createBlipA() : createHailMary();
   }
   if (look.kind === 'monolith') return createMonolith();
   if (look.kind === 'cylinder') return createRama(look.lengthOverDiameter);
   if (look.kind === 'ring') return createHaloRing(look.widthOverDiameter);
+  if (look.kind === 'gate') return createGate(look.widthOverDiameter, look.depthOverDiameter);
+  if (look.kind === 'pyramid') return createPyramid();
   return createWormhole();
 }

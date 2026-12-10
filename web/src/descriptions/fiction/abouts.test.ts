@@ -61,7 +61,7 @@ describe('fiction’s abouts', () => {
           expect(existsSync(join(publicDir, file)), file).toBe(true);
         }
         expect(photo.credit, photo.file).toMatch(
-          /^© (.*Studios|Lucasfilm Ltd\.|Turner Entertainment Co\.|Netflix|.*Warner Bros\. Entertainment Inc\.|\d{4} Twentieth Century Fox Film Corporation|Microsoft Corporation)$/,
+          /^© (.*Studios|Lucasfilm Ltd\.|Turner Entertainment Co\.|Netflix|.*Warner Bros\. Entertainment Inc\.|\d{4} Twentieth Century Fox Film Corporation|Microsoft Corporation|Alcon Television Group, LLC|\d{4} Bethesda Softworks LLC, a ZeniMax Media company|Sotsu · Sunrise|\d{4} Electronic Arts Inc\.|\d{4} Games Workshop Limited)$/,
         );
         // A page it is from, or the author's own supply, said so.
         if (photo.sourceUrl !== SUPPLIED_BY_AUTHOR) expect(photo.sourceUrl, photo.file).toMatch(/^https:\/\//);
@@ -82,8 +82,9 @@ describe('fiction’s abouts', () => {
 
   it('show three images or more each, but where no more were found (Maxi, 2026-12-07)', () => {
     // Rama was never filmed, and its books' covers are illustrators' own; Adrian's and Big
-    // Brother's other frames are the same shots again or too small (docs/reference/fiction-photos.md).
-    const fewer: Partial<Record<keyof typeof FICTION_ABOUTS, number>> = { rama: 0, adrian: 2, 'big-brother': 2 };
+    // Brother's other frames are the same shots again or too small; no official picture of a
+    // Mass Effect relay or of Arcturus Station was found (docs/reference/fiction-photos.md).
+    const fewer: Partial<Record<keyof typeof FICTION_ABOUTS, number>> = { rama: 0, adrian: 2, 'big-brother': 2, 'charon-relay': 0, themis: 0 };
     for (const key of Object.keys(FICTION_ABOUTS) as (keyof typeof FICTION_ABOUTS)[]) {
       const count = FICTION_ABOUTS[key].photos.length;
       if (key in fewer) expect(count, key).toBe(fewer[key]);

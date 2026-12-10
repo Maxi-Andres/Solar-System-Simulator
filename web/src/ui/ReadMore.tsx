@@ -34,8 +34,11 @@ const WITH_THE: ReadonlySet<string> = new Set([
 const THE_BY_ENDING =
   /(Nebula|Cloud|Clouds|Cluster|Supercluster|Void|Wall|Stream|Bubble|Bubbles|Superbubble|Loop|Arc|Ring|Wave|Bridge|Arm|Sheet|Group|Galaxy|Observatory|Telescope|Station|Belt|system|Coalsack|Hyades|Pleiades|ids|ds)$/;
 
+/** Names whose ending would take "the" but that are said without it: The Expanse's stations. */
+const WITHOUT_THE: ReadonlySet<string> = new Set(['Ceres Station', 'Tycho Station', 'Eros Station']);
+
 export function spokenName(name: string): string {
-  if (/^the/i.test(name)) return name;
+  if (/^the\b/i.test(name) || WITHOUT_THE.has(name)) return name;
   return WITH_THE.has(name) || THE_BY_ENDING.test(name) ? `the ${name}` : name;
 }
 
