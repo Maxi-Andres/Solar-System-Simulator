@@ -3,7 +3,8 @@ import type { CanonSource, FictionShipRecord, FictionValue, FictionWork } from '
 /**
  * Mobile Suit Gundam's Universal Century (Phase F), as Sunrise's series (1979) and its own site for
  * Mobile Suit Gundam THE ORIGIN put it: the seven Sides, the clusters of colonies at the Earth–Moon
- * Lagrange points; and the two asteroid fortresses of the One Year War, Solomon and A Baoa Qu.
+ * Lagrange points; the two asteroid fortresses of the One Year War, Solomon and A Baoa Qu; and two
+ * of its mobile suits, the RX-78-2 Gundam and a Zaku II, by Side 7, where the series begins.
  *
  * **What is the work's and what is not.**
  * - **Read at the source:** THE ORIGIN's site, "Introduction to the Universal Century I" (Sunrise):
@@ -202,4 +203,76 @@ const A_BAOA_QU: FictionShipRecord = {
     'L2 is real, beyond the Moon; China’s Queqiao relays signals from a halo orbit about it to the Moon’s far side. It is unstable, so a fortress there would have to fire its engines to stay.',
 };
 
-export const GUNDAM_SHIPS: readonly FictionShipRecord[] = [...SIDES.map(sideRecord), SOLOMON, A_BAOA_QU];
+/** How far from Side 7's colony the mobile suits are drawn, km, ahead along the Moon's motion: clear of its mirrors. */
+const SIDE_7_SUITS_KM = 30;
+
+const GUNDAM_UNOFFICIAL: CanonSource = {
+  short: 'Gundam Unofficial',
+  full: 'Gundam Unofficial (fan site), its specifications for the 1979 series, from the setting notes',
+  unverified: true,
+};
+const EPISODE_1: CanonSource = {
+  short: 'Mobile Suit Gundam, ep. 1',
+  full: 'Mobile Suit Gundam (Sunrise, 1979), episode 1, “Gundam Rises”, and gundam-official.com’s commentary on it',
+};
+
+/** The mobile suits stand facing their star: what faces the camera is lit (fictionPlacement.ts). */
+const RX_78_2: FictionShipRecord = {
+  id: 'rx-78-2-gundam',
+  name: 'RX-78-2 Gundam',
+  aliases: ['Gundam', 'RX-78', 'RX-78-2', 'Amuro’s Gundam', 'mobile suit', 'Gundam mobile suit'],
+  work: GUNDAM,
+  kind: 'ship',
+  anchorLine: 'Beside Side 7, where it is first taken out, at the Earth–Moon L3 point',
+  position: 'invented',
+  look: { kind: 'ship', design: 'rx-78-2' },
+  lengthM: { value: 18, source: GUNDAM_UNOFFICIAL, basis: 'its height to the top of its head, 18.0 m' },
+  placement: {
+    kind: 'lagrange',
+    planet: 'earth',
+    moon: 'moon',
+    point: 3,
+    aheadKm: invented(
+      SIDE_7_SUITS_KM,
+      `Episode 1 has it at Side 7, inside the colony: drawn ${SIDE_7_SUITS_KM} km from the point along the Moon’s motion, outside it, so it can be found. Which way it faces, this app’s: toward the Sun.`,
+    ),
+  },
+  facts: [
+    { label: 'Is', value: { value: 'the Federation’s prototype mobile suit, of Operation V', source: EPISODE_1 } },
+    { label: 'Pilot', value: { value: 'Amuro Ray, who takes it at Side 7', source: EPISODE_1 } },
+    { label: 'Height', value: { value: '18.0 m to the top of its head', source: GUNDAM_UNOFFICIAL } },
+  ],
+  realityCheck:
+    'Bandai has built it life-size: an 18 m RX-78-2 stood in Odaiba, Tokyo, from 2009, and one that moves stood at Yamashita Pier in Yokohama from 2020 to 2024. Neither could leave the ground; in space a machine that size would have no ground to stand on, and no use for legs.',
+};
+
+const ZAKU_II: FictionShipRecord = {
+  id: 'zaku-ii',
+  name: 'Zaku II',
+  aliases: ['Zaku', 'MS-06', 'MS-06F', 'Zeon mobile suit'],
+  work: GUNDAM,
+  kind: 'ship',
+  anchorLine: 'Beside Side 7, which Zeon’s Zakus get into, at the Earth–Moon L3 point',
+  position: 'invented',
+  look: { kind: 'ship', design: 'zaku-ii' },
+  lengthM: { value: 17.5, source: GUNDAM_UNOFFICIAL, basis: 'its height to the top of its head, 17.5 m' },
+  placement: {
+    kind: 'lagrange',
+    planet: 'earth',
+    moon: 'moon',
+    point: 3,
+    aheadKm: invented(
+      SIDE_7_SUITS_KM + 0.3,
+      'Episode 1 has three Zakus get into Side 7: one drawn 300 m beyond the Gundam, so each can be found. Which way it faces, this app’s: toward the Sun.',
+    ),
+  },
+  facts: [
+    { label: 'Is', value: { value: 'Zeon’s mobile suit, the one most of its army flies', source: EPISODE_1 } },
+    { label: 'At Side 7', value: { value: 'three get in, and one is the Gundam’s first kill', source: EPISODE_1 } },
+    { label: 'Height', value: { value: '17.5 m to the top of its head', source: GUNDAM_UNOFFICIAL } },
+  ],
+  realityCheck:
+    'Nothing like it has been built to walk: the largest walking machines are a few metres tall, and a body eighteen metres tall would weigh hundreds of tonnes on legs that could not carry it.',
+};
+
+export const GUNDAM_SHIPS: readonly FictionShipRecord[] = [...SIDES.map(sideRecord), SOLOMON, A_BAOA_QU, RX_78_2, ZAKU_II];

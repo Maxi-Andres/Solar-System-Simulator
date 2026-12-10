@@ -52,6 +52,8 @@ export type TexturedDesign =
   | 'lander'
   | 'discovery'
   | 'talos-i'
+  | 'rx-78-2'
+  | 'zaku-ii'
   | 'bfg-10000'
   | 'brethren-moon'
   | 'battle-barge'
@@ -239,6 +241,32 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
     forward: new THREE.Vector3(0, -1, 0),
     up: new THREE.Vector3(0, 0, 1),
     emissiveGain: 0,
+    baseFloor: 0,
+  },
+  // Gundam's mobile suits (models-source/gundam-mobile-suits/SOURCE.md), each stood up (+y) and
+  // facing the way it leads (+z): the scene turns a mobile suit to its star. Measured from the built
+  // files. Davix's RX-78 (CC BY 4.0): bounds (-2.081, -6.892, -4.618) to (5.264, 7.122, 5.122), 14.01
+  // high to the top of the sabres on its back, its shield and rifle out to the sides; turned on
+  // Sketchfab's turntable, so it faces (0.784, 0, 0.621), as seen in the app.
+  'rx-78-2': {
+    file: 'fiction/rx-78-2.glb',
+    centre: new THREE.Vector3(1.591, 0.115, 0.252),
+    size: 14.01,
+    forward: new THREE.Vector3(0.784, 0, 0.621),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
+    baseFloor: 0,
+  },
+  // Kanin Pungeen's MS-06F (artoriusmodel, CC BY 4.0), its rig baked into the pose it stands in:
+  // bounds (11.293, 1.387, -4.246) to (21.538, 19.170, 4.429), 17.78 high, its shield on its right
+  // shoulder and its machine gun at its side; it faces (0.44, 0, 0.9), as seen in the app.
+  'zaku-ii': {
+    file: 'fiction/zaku-ii.glb',
+    centre: new THREE.Vector3(16.415, 10.279, 0.092),
+    size: 17.78,
+    forward: new THREE.Vector3(0.44, 0, 0.9),
+    up: new THREE.Vector3(0, 1, 0),
+    emissiveGain: 0.6,
     baseFloor: 0,
   },
   // Hagia's colony (Sketchfab, CC BY 4.0): the cylinder along x, 1023 long (-511.5 to 511.5) and 147

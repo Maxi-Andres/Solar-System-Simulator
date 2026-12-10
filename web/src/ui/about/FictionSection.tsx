@@ -110,7 +110,9 @@ export const fictionSection: AboutSection = {
         (Thingiverse, CC BY-SA), a print kit remodelled from the game’s station: its parts joined and simplified, its thick
         printing shields left out, painted bronze and gold — the adapted file under the same licence. Gundam’s
         colonies are Hagia’s “Space Colony - O’Neill Cylinder” (Sketchfab, CC BY 4.0), its textures re-encoded and
-        its geometry compressed, nothing removed; Side 3’s drawn without its mirrors. Doom Eternal’s BFG-10000 is
+        its geometry compressed, nothing removed; Side 3’s drawn without its mirrors. Its mobile suits are Davix’s
+        “Gundam RX-78” and Kanin Pungeen’s “MS-06F Zaku II” (Sketchfab, CC BY 4.0), the Zaku’s rig set in the pose it
+        stands in, their materials made metal-rough, textures re-encoded, nothing removed. Doom Eternal’s BFG-10000 is
         GameHorizons’ “BFG 10000 (Doom Eternal, Custom Mesh)” (Sketchfab, CC BY 4.0), a model of the author’s own
         and not the game’s, re-encoded and compressed, nothing removed; and Dead Space 3’s Brethren Moon, Christian Day’s
         “Brethren Moons - Dead Space!” (Sketchfab, CC BY 4.0), sculpted by him, compressed the same way. Warhammer 40,000’s ships are players’ shared models, every triangle kept,

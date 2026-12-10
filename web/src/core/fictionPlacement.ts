@@ -23,6 +23,9 @@ const AU_KM = 149_597_870.7;
 const GM_SUN_KM3_S2 = 1.32712440018e11;
 const Y: Vec3 = { x: 0, y: 1, z: 0 };
 
+/** Gundam's mobile suits: figures that stand, turned to face their star and seen from in front of it. */
+const MOBILE_SUITS: ReadonlySet<string> = new Set(['rx-78-2', 'zaku-ii']);
+
 /** The star a body goes round in the end: up its parents to the first star -- the Sun, or Soell. */
 function starOf(store: EphemerisStore, id: BodyId): BodyId {
   let at = id;
@@ -164,6 +167,13 @@ export class Placed {
         const toMoon = add(moon.position, scale(lagrangeState(moon, mu, p.point).position, -1));
         bow = normalize(toMoon);
         this.#up = normalize(cross(moon.position, moon.velocity));
+        // A mobile suit stands facing its star, across the moon's orbital pole: its face lit.
+        const design = this.record.look.kind === 'ship' ? this.record.look.design : null;
+        const sun = design !== null && MOBILE_SUITS.has(design) ? this.store.stateRelativeTo(starOf(this.store, p.planet), p.planet, jd) : null;
+        if (sun !== null) {
+          const level = add(sun.position, scale(this.#up, -dot(sun.position, this.#up)));
+          if (Math.hypot(level.x, level.y, level.z) > 1e-6) bow = normalize(level);
+        }
       }
     } else if (p.kind === 'fixed') {
       // Its axis to the Sun, and what leads across it toward the ecliptic's north.
@@ -211,8 +221,9 @@ export class Placed {
     // colony's mirrors and farm ring reach past its cylinder, the ring nearly as wide as it is long.
     const design = this.record.look.kind === 'ship' ? this.record.look.design : null;
     const upright = ship && (design === 'talos-i' || design === 'solomon' || design === 'a-baoa-qu');
+    const suit = design !== null && MOBILE_SUITS.has(design);
     const colony = design === 'colony-open' || design === 'colony-closed';
-    const km = (design === 'talos-i' ? 6 : colony ? 4 : upright ? 4 : ship ? 2.5 : ring ? 5.5 : fixed ? 2.6 : 6) * this.#halfKm;
+    const km = (suit ? 6 : design === 'talos-i' ? 6 : colony ? 4 : upright ? 4 : ship ? 2.5 : ring ? 5.5 : fixed ? 2.6 : 6) * this.#halfKm;
     let d: Vec3;
     if (fixed) {
       // From its sunward face, 35° off its axis, toward its lead: an open ellipse, lit on the face seen.
@@ -235,7 +246,11 @@ export class Placed {
       // Across its axis, on its star's side: what faces the camera is lit, not seen against the light.
       const side = cross(up, bow);
       const across = sun !== null && dot(sun.position, side) < 0 ? scale(side, -1) : side;
-      d = design === 'a-baoa-qu'
+      d = suit
+        ? // A mobile suit from a front three-quarter, a little above its eyes: it faces its star, so
+          // what is seen is lit.
+          normalize(add(add(scale(bow, 0.8), scale(cross(up, bow), 0.5)), scale(up, 0.2)))
+        : design === 'a-baoa-qu'
         ? // A Baoa Qu, its axis along the line from Earth to Side 3 beyond the Moon: from its side,
           // the star's, where it shows as the cross its fields are named for (gundam.ts).
           normalize(add(add(scale(across, 0.94), scale(toward, 0.25)), scale(up, 0.2)))

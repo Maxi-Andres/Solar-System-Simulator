@@ -1760,6 +1760,52 @@ const SOLOMON_PAGE: FictionAbout = {
   ],
 };
 
+const MOBILE_SUITS_PAGE: FictionAbout = {
+  kind: 'Mobile suits',
+  photos: [
+    officialStill(
+      'mobile-suits-ep04',
+      { studio: SUNRISE, name: BANDAI_CHANNEL, width: 640, height: 480 },
+      'The Gundam and Char’s Zaku, as Mobile Suit Gundam shows them',
+      'Char’s red Zaku swinging its heat hawk at the Gundam, its shield up, among the stars — a frame from episode 4.',
+      'https://www.b-ch.com/titles/929/004',
+    ),
+    officialStill(
+      'mobile-suits-ep18',
+      { studio: SUNRISE, name: BANDAI_CHANNEL, width: 640, height: 480 },
+      'The Gundam, as Mobile Suit Gundam shows it',
+      'The Gundam swinging its beam javelin, a burst of light at its tip — a frame from episode 18.',
+      'https://www.b-ch.com/titles/929/018',
+    ),
+    officialStill(
+      'mobile-suits-ep21',
+      { studio: SUNRISE, name: BANDAI_CHANNEL, width: 640, height: 480 },
+      'A Zaku beside its soldiers, as Mobile Suit Gundam shows it',
+      'A green Zaku standing behind a line of Zeon soldiers in the desert — a frame from episode 21.',
+      'https://www.b-ch.com/titles/929/021',
+    ),
+    officialStill(
+      'mobile-suits-ep15',
+      { studio: SUNRISE, name: BANDAI_CHANNEL, width: 640, height: 480 },
+      'A Zaku, as Mobile Suit Gundam shows it',
+      'A green Zaku with its machine gun, its single eye lit, over a jungle — a frame from episode 15.',
+      'https://www.b-ch.com/titles/929/015',
+    ),
+  ],
+  story: [
+    'Mobile Suit Gundam’s war is fought in mobile suits, humanoid machines some eighteen metres tall, piloted from a cockpit in the chest. Zeon’s Zaku II is the one most of its army flies; the Federation answers with Operation V, whose prototype, the RX-78-2 Gundam, is being tested at Side 7 when Zeon’s Zakus get in. Amuro Ray, a boy who lives there, climbs into it and fights them off — the series’ first episode.',
+  ],
+  canon: [
+    'The first episode, and gundam-official.com’s commentary on it: the Gundam at Side 7, three Zakus getting in, Amuro taking the Gundam. Their heights — 18.0 m for the Gundam to the top of its head, 17.5 m for the Zaku — are the 1979 setting’s as Gundam Unofficial, a fan site, gives them, shown unverified.',
+  ],
+  invented: [
+    'Where they are: outside Side 7, 30 km from its colony along the Moon’s motion, the Zaku 300 m beyond the Gundam — the episode has them inside it. Both turned to face the Sun, so they are seen lit. Their shapes: Davix’s “Gundam RX-78”, his own take after many references, and Kanin Pungeen’s “MS-06F Zaku II”, its rig set in the pose it stands in (both Sketchfab, CC BY 4.0) — fans’ models, not the studio’s.',
+  ],
+  reality: [
+    'An 18 m RX-78-2 was built life-size by Bandai: one stood in Odaiba, Tokyo, from 2009, and one that could move its arms, legs and head stood at Yamashita Pier in Yokohama from 2020 to 2024, 25 tonnes on a frame it could not walk off.',
+  ],
+};
+
 const A_BAOA_QU_PAGE: FictionAbout = {
   kind: 'Fortress',
   photos: [
@@ -2029,6 +2075,7 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   'gundam-sides': GUNDAM_SIDES,
   solomon: SOLOMON_PAGE,
   'a-baoa-qu': A_BAOA_QU_PAGE,
+  'gundam-mobile-suits': MOBILE_SUITS_PAGE,
   'bfg-10000': BFG_10000_PAGE,
   'tau-volantis': TAU_VOLANTIS_PAGE,
   'imperial-fists-battle-barge': FISTS_FLEET_PAGE,

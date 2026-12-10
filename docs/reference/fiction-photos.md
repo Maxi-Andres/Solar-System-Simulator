@@ -50,6 +50,7 @@ Kept up to date with each fiction step: what each page has, and what it still la
 | Themis, with Arcturus Station (Mass Effect) | 0 | Themis or Arcturus Station from any official source: none found |
 | The Sides (Gundam) | 3 | a large official exterior of an Island Three colony; the only exterior, the colony drop, is 200 px (gundam-official.com) |
 | Solomon (Gundam) | 3 | a large official exterior of the rock; two of the three are 180–400 px frames from gundam-official.com's strips |
+| The Gundam and the Zaku (Gundam) | 4 | the two in space as drawn here, beside a colony: no single official frame shows it |
 | A Baoa Qu (Gundam) | 3 | a larger frame from the 1979 series; its episode 42 frame is 180 px |
 | The Space Marines in the Solar System (Warhammer 40,000) | 4 | the Grey Knights’ Baleful Edict by name (Battlefleet Gothic: Armada, Space Marines expansion, Steam) |
 | Mars, the Mechanicus’s forge world (Warhammer 40,000) | 3 (Imperial Navy cruisers) | the Mechanicus’s ship (a modeller’s own design: none can exist); the Ring of Iron; a Firestorm by name |

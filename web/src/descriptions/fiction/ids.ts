@@ -50,6 +50,7 @@ export type FictionAboutKey =
   | 'gundam-sides'
   | 'solomon'
   | 'a-baoa-qu'
+  | 'gundam-mobile-suits'
   | 'bfg-10000'
   | 'tau-volantis'
   | 'imperial-fists-battle-barge'
@@ -130,6 +131,8 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   'gundam-side-5': 'gundam-sides',
   'gundam-side-6': 'gundam-sides',
   'gundam-side-7': 'gundam-sides',
+  'rx-78-2-gundam': 'gundam-mobile-suits',
+  'zaku-ii': 'gundam-mobile-suits',
 };
 
 /** What each page is called on the way into it ("Read about …"). */
@@ -172,6 +175,7 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   'gundam-sides': 'the Sides',
   solomon: 'Solomon',
   'a-baoa-qu': 'A Baoa Qu',
+  'gundam-mobile-suits': 'the Gundam and the Zaku',
   'bfg-10000': 'the BFG-10000',
   'tau-volantis': 'Tau Volantis',
   'imperial-fists-battle-barge': 'the Space Marines in the Solar System',

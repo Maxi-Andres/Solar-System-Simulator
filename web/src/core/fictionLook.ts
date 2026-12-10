@@ -92,6 +92,8 @@ export type FictionLook =
         | 'lander'
         | 'discovery'
         | 'talos-i'
+        | 'rx-78-2'
+        | 'zaku-ii'
         | 'colony-open'
         | 'colony-closed'
         | 'solomon'
