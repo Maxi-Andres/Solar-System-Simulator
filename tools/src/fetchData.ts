@@ -123,7 +123,7 @@ import { describeLaniakea } from './laniakea/laniakea.ts';
 import { describePulsars } from './pulsars/buildPulsars.ts';
 import { loadPulsars } from './pulsars/fetchPulsars.ts';
 import { loadSatellites } from './satellites/fetchSatellites.ts';
-import { fetchTraverse, fixedTrack, parseTraverse, traverseTrack } from './surface.ts';
+import { fetchTraverse, fixedTrack, flightTrack, parseFlights, parseTraverse, traverseTrack } from './surface.ts';
 import { describeSky, loadSky, loadStars3d } from './stars/fetchStars.ts';
 import { useTapCache } from './stars/tap.ts';
 import type {
@@ -495,7 +495,7 @@ interface SurfaceResult {
  * lander. See surface.ts.
  *
  * It is drawn from touchdown, or from the window's start. A lander cannot move, so it is
- * known to the window's end; a rover only up to this run, standing where its last
+ * known to the window's end, and so is a helicopter that can no longer fly; a rover only up to this run, standing where its last
  * reported drive ended. Every stop is kept, those before the window too: they are the
  * way it came, and the app draws that.
  */
@@ -507,7 +507,9 @@ async function fetchSurfaceCraft(body: BodyDefinition, epoch: Date): Promise<Sur
   const track =
     site.kind === 'traverse'
       ? traverseTrack(body.id, site, parseTraverse(await fetchTraverse(site.traverseUrl, body.name)))
-      : fixedTrack(body.id, site);
+      : site.kind === 'flights'
+        ? flightTrack(body.id, site, parseFlights(await fetchTraverse(site.flightsUrl, body.name)))
+        : fixedTrack(body.id, site);
 
   const window = windowFor('full', epoch);
   const startJd = Math.max(track.t[0]!, toJulianDay(window.start));

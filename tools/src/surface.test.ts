@@ -3,9 +3,12 @@ import { describe, expect, it } from 'vitest';
 import { CATALOG } from './catalog.ts';
 import {
   fixedTrack,
+  flightTrack,
   localMeanSolarHours,
   marsSolDate,
+  parseFlights,
   parseTraverse,
+  solEndJdTt,
   traverseTrack,
   utcToJdTt,
 } from './surface.ts';
@@ -89,11 +92,59 @@ describe('a traverse', () => {
   });
 });
 
+const flightLine = (flight: number, sol: number, path: number[][]) => ({
+  type: 'Feature',
+  properties: { Flight: flight, Sol: sol },
+  geometry: { type: 'LineString', coordinates: path },
+});
+
+describe('a helicopter’s flights', () => {
+  const file = {
+    type: 'FeatureCollection',
+    features: [
+      flightLine(2, 61, [[77.4510, 18.4449], [77.4512, 18.4450]]),
+      flightLine(1, 58, [[77.4510, 18.4449], [77.4510, 18.4449]]),
+    ],
+  };
+  const site = {
+    kind: 'flights',
+    host: 'mars',
+    landingUtc: '2021-02-18T20:43:38Z',
+    deployedSol: 43,
+    flightsUrl: 'unused',
+  } as const;
+
+  it('reads each flight’s take-off and landing, in flight order', () => {
+    const flights = parseFlights(file);
+    expect(flights.map((f) => [f.flight, f.sol])).toEqual([[1, 58], [2, 61]]);
+    expect([flights[1]!.latitudeDeg, flights[1]!.longitudeDeg]).toEqual([18.445, 77.4512]);
+  });
+
+  it('stands where it first took off from its deployment sol, then where each flight landed', () => {
+    const track = flightTrack('ingenuity', site, parseFlights(file));
+    expect(track.sol).toEqual([43, 58, 61]);
+    expect([track.latitudeDeg[0], track.longitudeDeg[0]]).toEqual([18.4449, 77.451]);
+    expect([track.latitudeDeg[2], track.longitudeDeg[2]]).toEqual([18.445, 77.4512]);
+    expect(track.headingDeg).toEqual([null, null, null]);
+    // Each stop begins at the end of a sol: the deployment's at the end of sol 42.
+    expect(track.t[0]).toBeLessThan(track.t[1]!);
+    expect(track.t[1]! - track.t[0]!).toBeCloseTo(16 * 1.0274912517, 3);
+    // Deployed on 3 April 2021 (JD 2459307.5 at its start, UTC).
+    expect(track.t[0]).toBeGreaterThan(2459307.5);
+    expect(track.t[0]).toBeLessThan(2459308.5);
+    expect(solEndJdTt).toBeTypeOf('function');
+  });
+
+  it('refuses a file without flights', () => {
+    expect(() => parseFlights({ features: [] })).toThrow();
+  });
+});
+
 describe('the surface craft in the catalog', () => {
   const surface = CATALOG.filter((body) => body.vectorWindow === 'surface');
 
   it('are on Mars, each with a site, and no Horizons table asked for', () => {
-    expect(surface.map((body) => body.id).sort()).toEqual(['curiosity', 'insight', 'perseverance']);
+    expect(surface.map((body) => body.id).sort()).toEqual(['curiosity', 'ingenuity', 'insight', 'perseverance']);
     for (const body of surface) {
       expect(body.parent).toBe('mars');
       expect(body.mission?.site?.host).toBe('mars');

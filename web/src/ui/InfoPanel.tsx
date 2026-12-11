@@ -301,7 +301,7 @@ function CraftFacts({
                   : `${Math.round(stop.track.headingDeg[stop.index]!)}° from north (NASA)`}
               </Row>
               {stop.index > 0 && (
-                <Row label="Last drive">
+                <Row label={site.kind === 'flights' ? 'Last flight' : 'Last drive'}>
                   {`Sol ${stop.track.sol[stop.index]!}, ended by ${formatTdbDate(stop.track.t[stop.index]!)}`}
                 </Row>
               )}

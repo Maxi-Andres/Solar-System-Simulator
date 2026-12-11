@@ -22,6 +22,7 @@ import {
   shapeVisible,
 } from './craftModels.ts';
 import { MARKER_FULL_PX, MESH_FADE_START_PX } from './scale.ts';
+import { LANDING_SITES, siteModel } from '../core/landingSites.ts';
 
 /**
  * The loader, for the one test that loads through `loadCraftModel`: a scene of a box, a
@@ -68,7 +69,13 @@ const satelliteShapes = NAMED_SATELLITES.flatMap((entry) =>
   entry.look === null ? [] : [{ id: `sat-${entry.id}`, shape: entry.look.shape as CraftShape }],
 );
 
-const shapes = [...craftShapes, ...satelliteShapes];
+// The landing sites with a model on them (landingSites.ts): Spirit, Opportunity, the Vikings.
+const siteShapes = LANDING_SITES.flatMap((site) => {
+  const model = siteModel(site.id);
+  return model === null ? [] : [{ id: site.id, shape: model.shape }];
+});
+
+const shapes = [...craftShapes, ...satelliteShapes, ...siteShapes];
 
 /**
  * Each model's extent, x by y by z in metres, as measured on NASA's original file before
@@ -106,6 +113,9 @@ const SOURCE_EXTENTS: Record<string, readonly [number, number, number]> = {
   // Posed, mast raised: NASA's file stands 1.85 m tall with it stowed.
   'perseverance.glb': [2.71, 2.23, 3.11],
   'insight.glb': [6.14, 2.19, 4.35],
+  'ingenuity.glb': [0.99, 0.56, 1.11],
+  'mer.glb': [2.28, 1.58, 1.65],
+  'viking-lander.glb': [16.74, 8.97, 12.55], // in its own units: 0.2035 m each
   'juice.glb': [16.6, 13.63, 26.76],
   'solar-orbiter.glb': [674.1, 1406.6, 1790.8],
   'bepicolombo.glb': [2998.5, 837.8, 616.5],
@@ -404,8 +414,15 @@ async function forEachVertex(
 describe('the spacecraft models', () => {
   it('gives every craft but two a shape: a model, or a box of positive size', () => {
     // Aditya-L1 has no three published dimensions, and keeps its marker; nor has SOLAR-1
-    // (SWFO-L1) any. Carruthers's box, from Horizons' 1.72 x 1.08 x 0.97 m, made it 54.
-    expect(craftShapes).toHaveLength(54);
+    // (SWFO-L1) any. Carruthers's box, from Horizons' 1.72 x 1.08 x 0.97 m, made it 54, and
+    // Ingenuity 55.
+    expect(craftShapes).toHaveLength(55);
+    expect(siteShapes.map(({ id }) => id).sort()).toEqual([
+      'site-opportunity',
+      'site-spirit',
+      'site-viking-1',
+      'site-viking-2',
+    ]);
     for (const { shape } of shapes) {
       if (shape.model === null) {
         expect(shape.boxM).not.toBeNull();
@@ -472,7 +489,7 @@ describe('the spacecraft models', () => {
     }
   });
 
-  it.each(['curiosity.glb', 'perseverance.glb', 'insight.glb'])(
+  it.each(['curiosity.glb', 'perseverance.glb', 'insight.glb', 'ingenuity.glb', 'mer.glb', 'viking-lander.glb'])(
     '%s stands on its origin, which is placed on the ground',
     async (file) => {
       // Wheels or feet at y = 0, give or take InSight's 2.8 cm of seismometer below them.

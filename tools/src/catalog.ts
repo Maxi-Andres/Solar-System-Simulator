@@ -2396,7 +2396,7 @@ const CLOSE_ORBITERS: readonly BodyDefinition[] = [
 ];
 
 /**
- * The craft on the surface of Mars, step A5d: two rovers and a lander. See surface.ts
+ * The craft on the surface of Mars, step A5d: two rovers, a helicopter and a lander. See surface.ts
  * for where they stand and from when.
  *
  * **Models**, NASA/JPL-Caltech (credit as JPL asks), every one in metres, +y up and
@@ -2407,6 +2407,11 @@ const CLOSE_ORBITERS: readonly BodyDefinition[] = [
  *                                                           the arm" (NASA mission page)
  *   Perseverance   3.11 x 2.71 x 2.23, mast raised          3 x 2.7 x 2.2 m (NASA)
  *   InSight        6.14 m across the arrays                 6 m "wingspan" (NASA)
+ *   Ingenuity      1.22 m across the rotors, 0.56 m tall    1.2 m rotor span, 0.49 m tall
+ *                                                           (NASA's Ingenuity fact sheet)
+ *
+ * Ingenuity's is NASA 3D Resources' "Ingenuity Mars Helicopter", its rotors stowed as in the
+ * file, its feet at its origin.
  *
  * Curiosity's is science.nasa.gov's Curiosity_static; no GLB of it is in NASA 3D
  * Resources. Perseverance's ships with its mast stowed and an animation that raises it,
@@ -2431,6 +2436,15 @@ const SURFACE_SHAPES = {
   },
   perseverance: {
     model: 'perseverance.glb',
+    metresPerUnit: 1,
+    boxM: null,
+    pointsAt: 'zenith',
+    pointingPart: 'deck',
+    pointingAxis: [0, 1, 0],
+    rollAxis: [0, 0, 1],
+  },
+  ingenuity: {
+    model: 'ingenuity.glb',
     metresPerUnit: 1,
     boxM: null,
     pointsAt: 'zenith',
@@ -2470,6 +2484,13 @@ const MMGIS = 'https://mars.nasa.gov/mmgis-maps';
  *                 press kit; NASA states no seconds for it.
  *   InSight       19:44:52 UTC, the Horizons object summary; 19:52:59 received less
  *                 8 min 7 s, as JPL gives both.
+ *
+ * Ingenuity counts Perseverance's sols, from Perseverance's touchdown: it was set down on
+ * sol 43 (3 April 2021), where its first flight took off, and it flew 72 times, the last on
+ * sol 1036 (18 January 2024), which broke its rotors. Where each flight landed is the end of
+ * that flight's line in the mission map's flight-path file. It cannot fly again, so it is
+ * known to the window's end, as a lander is. It has no Horizons object of its own -- JPL's
+ * -168 is Perseverance with it aboard -- so no Horizons id.
  *
  * InSight's site is the HiRISE fix, 4.502384 N 135.623447 E (Golombek et al. 2020,
  * Nature Communications 11:1014). Its mission ended with last contact on 2022-12-15;
@@ -2512,6 +2533,26 @@ const SURFACE_CRAFT: readonly BodyDefinition[] = [
       host: 'mars',
       landingUtc: '2021-02-18T20:43:38Z',
       traverseUrl: `${MMGIS}/M20/Layers/json/M20_waypoints.json`,
+    },
+  }),
+  surfaceCraft({
+    id: 'ingenuity',
+    shape: SURFACE_SHAPES.ingenuity,
+    name: 'Ingenuity',
+    horizonsId: '',
+    parent: 'mars',
+    parentHorizonsId: '499',
+    stepDays: 1,
+    spanM: 1.2,
+    launchUtc: '2020-07-30T11:50:00Z',
+    operator: 'NASA',
+    color: '#d8d0c0',
+    site: {
+      kind: 'flights',
+      host: 'mars',
+      landingUtc: '2021-02-18T20:43:38Z',
+      deployedSol: 43,
+      flightsUrl: `${MMGIS}/M20/Layers/json/m20_heli_flight_path.json`,
     },
   }),
   surfaceCraft({

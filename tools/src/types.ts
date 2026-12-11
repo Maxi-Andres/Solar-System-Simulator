@@ -490,6 +490,20 @@ export type SurfaceSite =
       readonly longitudeDeg: number;
       /** Which way its front faces, degrees clockwise from north; null where unpublished. */
       readonly headingDeg: number | null;
+    }
+  | {
+      /**
+       * A helicopter: NASA's flight-path file, one line per flight with the sol it flew on.
+       * Its sols are the rover's that carried it, counted from that rover's touchdown.
+       */
+      readonly kind: 'flights';
+      readonly host: BodyId;
+      /** The carrying rover's touchdown, ISO 8601 UTC: sol 0 is the local day it falls in. */
+      readonly landingUtc: string;
+      /** The sol it was set down on the ground, from which it stands on its own. */
+      readonly deployedSol: number;
+      /** NASA's flight-path file: GeoJSON, one LineString per flight. */
+      readonly flightsUrl: string;
     };
 
 /**

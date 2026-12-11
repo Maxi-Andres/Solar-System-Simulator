@@ -2,7 +2,8 @@ import type { Description } from './types.ts';
 
 /**
  * The Nancy Grace Roman Space Telescope. Every number here is from the source it cites; it
- * launched on 30 August 2026 and is still being commissioned, so what it has done is dated.
+ * launched on 30 August 2026, released its first images on 7 December 2026 and is still being
+ * commissioned, so what it has done is dated.
  * What the app draws of it is read off its catalog entry (generated.ts), which hangs it from
  * Earth.
  */
@@ -12,7 +13,7 @@ export const ROMAN: Description = {
     'About two thirds of everything the universe holds is something no one has seen or understood: something that seems to push its expansion ever faster, named dark energy long before anyone could say what it is. The Nancy Grace Roman Space Telescope was built to measure it, and to count the planets of our galaxy — including worlds drifting alone between the stars, with no sun at all. It carries the name of a woman discouraged from astronomy since childhood, who became NASA’s first Chief of Astronomy and won the approval of the telescope that became Hubble, which is why she is called its mother.',
     'It is a NASA infrared observatory with a mirror 2.4 metres across, as large as Hubble’s but less than a quarter of its weight. What sets it apart is how much sky it takes in at once: a field of view at least a hundred times Hubble’s, onto a 300-megapixel camera of 18 detectors. NASA puts it at surveying the sky a thousand times faster than Hubble. Its second instrument, a coronagraph, is a test of the technology for photographing planets around other stars directly: it blocks a star’s glare to see the planets beside it, billions of times fainter.',
     'Its main surveys will measure the shapes and distances of hundreds of millions of galaxies, whose images are bent slightly by the matter between them and us, to pin down dark energy about ten times more precisely than before. Toward the crowded centre of the galaxy it will watch some 200 million stars for the brief brightening when a planet passes in front of one — microlensing, which finds planets by their gravity rather than their light, even planets with no star at all.',
-    'It was finished at NASA’s Goddard Space Flight Center in November 2025 and launched on a Falcon Heavy from Kennedy Space Center on 30 August 2026, ahead of schedule and on budget. Like Webb, it is bound for the Sun–Earth L2 point, about 1.5 million kilometres beyond Earth, on a three-month journey. Its first images are to be released on 7 December 2026. The panel gives where it is now.',
+    'It was finished at NASA’s Goddard Space Flight Center in November 2025 and launched on a Falcon Heavy from Kennedy Space Center on 30 August 2026, ahead of schedule and on budget. Like Webb, it is bound for the Sun–Earth L2 point, about 1.5 million kilometres beyond Earth, on a three-month journey. Its first images were released on 7 December 2026, and are on this page. The panel gives where it is now.',
   ],
   photos: [
     {
@@ -127,9 +128,104 @@ export const ROMAN: Description = {
       date: '2026-08-30',
       sourceUrl: 'https://images.nasa.gov/details/NHQ202608300015-2',
     },
+    {
+      file: 'photos/roman/first-milky-way-core-2026.webp',
+      largeFile: 'photos/roman/first-milky-way-core-2026-large.webp',
+      width: 640,
+      height: 708,
+      title: 'First images: the Milky Way’s core',
+      caption:
+        'About 300 million stars toward the centre of our galaxy, 28 of its fields of view stitched together, taken on 7–8, 12 and 19–20 October 2026. Its Galactic Bulge Time-Domain Survey will come back to part of this region again and again, watching for the flickers that give away planets.',
+      colour: 'false',
+      credit:
+        'NASA, STScI, Caltech/IPAC; image processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)',
+      licence: 'NASA media, not copyrighted',
+      date: '2026-10',
+      sourceUrl: 'https://science.nasa.gov/asset/roman/galactic-center/',
+    },
+    {
+      file: 'photos/roman/first-carina-2026.webp',
+      largeFile: 'photos/roman/first-carina-2026-large.webp',
+      width: 640,
+      height: 397,
+      title: 'First images: the Carina Nebula Complex',
+      caption:
+        'A billion-pixel mosaic made in 9 hours on 23 October 2026, about 19,000 square light-years, most of it never seen at this resolution. Its infrared sees through dust that hides the nebula from visible light; the massive stars near the middle have blown the bubble called Gum 31.',
+      colour: 'false',
+      credit:
+        'NASA, STScI, Caltech/IPAC; image processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)',
+      licence: 'NASA media, not copyrighted',
+      date: '2026-10-23',
+      sourceUrl: 'https://science.nasa.gov/asset/roman/carina-nebula-complex/',
+    },
+    {
+      file: 'photos/roman/first-orion-2026.webp',
+      largeFile: 'photos/roman/first-orion-2026-large.webp',
+      width: 640,
+      height: 669,
+      title: 'First images: the Orion Nebula',
+      caption:
+        'Eight fields of view taken in 10 hours on 8 October 2026, in a gap in the commissioning schedule: the whole nebula at the detail space telescopes had only ever had in small patches, down to the discs of gas and dust round some of its youngest stars.',
+      colour: 'false',
+      credit:
+        'NASA, STScI, Caltech/IPAC; image processing: Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)',
+      licence: 'NASA media, not copyrighted',
+      date: '2026-10-08',
+      sourceUrl: 'https://science.nasa.gov/asset/roman/orion-nebula/',
+    },
+    {
+      file: 'photos/roman/first-lmc-2026.webp',
+      largeFile: 'photos/roman/first-lmc-2026-large.webp',
+      width: 640,
+      height: 382,
+      title: 'First images: the Large Magellanic Cloud’s bar',
+      caption:
+        'Observed again and again to calibrate the camera, then for longer to show the galaxy’s dense bar: about 28 hours through all eight filters, 2.5 terabytes of data and 10 to 15 million stars.',
+      colour: 'false',
+      credit:
+        'NASA, STScI, Caltech/IPAC; image processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA Goddard)',
+      licence: 'NASA media, not copyrighted',
+      date: '2026-12-07',
+      sourceUrl: 'https://science.nasa.gov/asset/roman/large-magellanic-cloud/',
+    },
+    {
+      file: 'photos/roman/first-fornax-a-2026.webp',
+      largeFile: 'photos/roman/first-fornax-a-2026-large.webp',
+      width: 640,
+      height: 422,
+      title: 'First images: Fornax A',
+      caption:
+        'The lenticular galaxy NGC 1316, Fornax A, in the middle, and the spiral NGC 1317 beside it, about 65 million light-years away, taken on 10 November 2026. The shells of stars round Fornax A are what is left of a merger that began about 3 billion years ago.',
+      colour: 'false',
+      credit:
+        'NASA, STScI, Caltech/IPAC; image processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)',
+      licence: 'NASA media, not copyrighted',
+      date: '2026-11-10',
+      sourceUrl: 'https://science.nasa.gov/asset/roman/fornax-a/',
+    },
+    {
+      file: 'photos/roman/first-abell-3128-2026.webp',
+      largeFile: 'photos/roman/first-abell-3128-2026-large.webp',
+      width: 640,
+      height: 433,
+      title: 'First images: the galaxy cluster Abell 3128',
+      caption:
+        'A cluster of a few hundred galaxies about 800 million light-years away, taken on 26–27 October 2026, with hundreds of thousands of galaxies behind it. The stars with spikes are in our own galaxy. It is the only one of the first images taken with spectra too.',
+      colour: 'false',
+      credit:
+        'NASA, Caltech/IPAC, STScI; image processing: Robert Hurt (Caltech/IPAC), Alyssa Pagan (STScI), Joseph DePasquale (STScI), Dario Fadda (STScI), Vihang Mehta (Caltech/IPAC), Maxime Rizzo (NASA-GSFC)',
+      licence: 'NASA media, not copyrighted',
+      date: '2026-10',
+      sourceUrl: 'https://science.nasa.gov/asset/roman/abell-3128/',
+    },
   ],
   drawnHere: [],
   measured: [
+    {
+      title: 'Its first images',
+      text: 'Released on 7 December 2026: six taken with its Wide Field Instrument — the Milky Way’s core, 300 million stars in a mosaic of more than 10 billion pixels; the Carina Nebula Complex; the Orion Nebula; the bar of the Large Magellanic Cloud; Fornax A; and the galaxy cluster Abell 3128 — and a film from its coronagraph, dimming the star Beta Carinae, 113 light-years away, to show it can hide a star’s light from the planets beside it. The Carina mosaic took 9 hours, where earlier telescopes would have needed more than a month; Orion took 10. Commissioning goes on; full science is to begin by 1 January 2027.',
+      cite: ['romanfirstimages', 'romanfirstpage'],
+    },
     {
       title: 'Launch',
       text: 'On 30 August 2026 at 7:26 a.m. EDT, on a SpaceX Falcon Heavy from Launch Complex 39A at Kennedy Space Center. It separated from the rocket 31 minutes into the flight, and its solar panels and lower sun shade were deployed 1 hour 23 minutes after launch. It weighed 8,056 kg at launch, well under the 9,800 kg it had been planned around.',
@@ -174,11 +270,6 @@ export const ROMAN: Description = {
     },
   ],
   missing: [
-    {
-      title: 'Its first images',
-      text: 'None released yet: it is still in its commissioning, testing and aligning its instruments. NASA is to release its first images on 7 December 2026.',
-      cite: ['romanalign', 'romanfirst'],
-    },
     {
       title: 'What it is looking at',
       text: 'Not drawn: it turns from field to field on a survey plan no data here carry. It is drawn with its solar array sun shield to the Sun, which is how it must fly; its pointing beyond that is not known here.',
@@ -243,14 +334,14 @@ export const ROMAN: Description = {
       url: 'https://science.nasa.gov/blogs/roman/2026/09/30/nasa-checks-roman-guidance-system-takes-first-coronagraph-observation/',
     },
     {
-      key: 'romanalign',
-      text: 'NASA Science 2026, Instruments on NASA’s Roman Space Telescope Get in Sync for Science (Roman blog, 13 November 2026)',
-      url: 'https://science.nasa.gov/blogs/roman/2026/11/13/instruments-on-nasas-roman-space-telescope-get-in-sync-for-science/',
+      key: 'romanfirstimages',
+      text: 'NASA 2026, NASA Releases First Images From Nancy Grace Roman Space Telescope (news release 26-101, 7 December 2026)',
+      url: 'https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/',
     },
     {
-      key: 'romanfirst',
-      text: 'NASA 2026, NASA Invites Media, Public to View Roman Telescope’s First Images (media advisory M26-088, 17 November 2026)',
-      url: 'https://www.nasa.gov/news-release/nasa-invites-media-public-to-view-roman-telescopes-first-images/',
+      key: 'romanfirstpage',
+      text: 'NASA Science 2026, Roman’s First Images (mission page, with each image’s dates and filters)',
+      url: 'https://science.nasa.gov/mission/roman-space-telescope/first-images/',
     },
     {
       key: 'romanhlwas',

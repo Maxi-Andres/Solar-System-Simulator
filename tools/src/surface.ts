@@ -161,6 +161,98 @@ export function traverseTrack(
   };
 }
 
+/** One flight's end, as NASA's flight-path file records it. */
+export interface Flight {
+  readonly flight: number;
+  readonly sol: number;
+  /** Where it took off. */
+  readonly startLatitudeDeg: number;
+  readonly startLongitudeDeg: number;
+  /** Where it landed. */
+  readonly latitudeDeg: number;
+  readonly longitudeDeg: number;
+}
+
+/**
+ * The flights of an MMGIS flight-path file, in flight order: each a LineString of
+ * [east longitude, latitude] points, its properties the flight's number and sol.
+ */
+export function parseFlights(geojson: unknown): Flight[] {
+  const features = (geojson as { features?: unknown }).features;
+  if (!Array.isArray(features) || features.length === 0) {
+    throw new Error('Flight-path file has no features.');
+  }
+  const flights = (features as { properties?: Record<string, unknown>; geometry?: { coordinates?: unknown } }[]).map(
+    (feature) => {
+      const p = feature.properties ?? {};
+      const points = feature.geometry?.coordinates;
+      const flight = Number(p.Flight);
+      const sol = Number(p.Sol);
+      if (!Array.isArray(points) || points.length === 0 || ![flight, sol].every(Number.isFinite)) {
+        throw new Error(`Flight without number, sol or path: ${JSON.stringify(p)}`);
+      }
+      const first = points[0] as number[];
+      const last = points.at(-1) as number[];
+      const values = [first[0], first[1], last[0], last[1]].map(Number);
+      if (!values.every(Number.isFinite)) {
+        throw new Error(`Flight ${flight}: a point without longitude or latitude.`);
+      }
+      return {
+        flight,
+        sol,
+        startLongitudeDeg: values[0]!,
+        startLatitudeDeg: values[1]!,
+        longitudeDeg: values[2]!,
+        latitudeDeg: values[3]!,
+      };
+    },
+  );
+  return flights.sort((a, b) => a.flight - b.flight);
+}
+
+/**
+ * A helicopter's track: set down where its first flight took off, from the sol it was
+ * deployed, then where each flight landed, from the end of that flight's sol -- the file
+ * gives the sol, not the hour, as a rover's does. Its heading is not published.
+ */
+export function flightTrack(
+  id: BodyId,
+  site: Extract<SurfaceSite, { kind: 'flights' }>,
+  flights: readonly Flight[],
+): SurfaceTrack {
+  requireMars(site.host);
+  const first = flights[0];
+  if (first === undefined) {
+    throw new Error(`${id} has no flights.`);
+  }
+  const solZero = localDay(utcToJdTt(site.landingUtc), first.startLongitudeDeg);
+  const stops = [
+    {
+      // The start of its deployment sol: the end of the sol before.
+      t: solEndJdTt(solZero, site.deployedSol - 1, first.startLongitudeDeg),
+      latitudeDeg: first.startLatitudeDeg,
+      longitudeDeg: first.startLongitudeDeg,
+      sol: site.deployedSol,
+    },
+    ...flights.map((flight) => ({
+      t: solEndJdTt(solZero, flight.sol, flight.longitudeDeg),
+      latitudeDeg: flight.latitudeDeg,
+      longitudeDeg: flight.longitudeDeg,
+      sol: flight.sol,
+    })),
+  ];
+  return {
+    id,
+    host: site.host,
+    count: stops.length,
+    t: stops.map((stop) => stop.t),
+    latitudeDeg: stops.map((stop) => stop.latitudeDeg),
+    longitudeDeg: stops.map((stop) => stop.longitudeDeg),
+    headingDeg: stops.map(() => null),
+    sol: stops.map((stop) => stop.sol),
+  };
+}
+
 /** A lander's track: one stop, from touchdown on. */
 export function fixedTrack(id: BodyId, site: Extract<SurfaceSite, { kind: 'fixed' }>): SurfaceTrack {
   requireMars(site.host);
@@ -177,7 +269,7 @@ export function fixedTrack(id: BodyId, site: Extract<SurfaceSite, { kind: 'fixed
 }
 
 /**
- * NASA's traverse file, with the same retries and backoff as every other request here.
+ * NASA's traverse file -- or a helicopter's flight paths -- with the same retries and backoff as every other request here.
  *
  * Network faults and 5xx answers are retried; a 4xx is not -- the file has moved, and
  * waiting will not bring it back.

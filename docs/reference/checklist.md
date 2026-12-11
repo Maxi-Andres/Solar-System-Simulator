@@ -406,7 +406,7 @@ What the map does not show but a realism-first simulator should. These are unche
 
 ### Inner Solar System
 - [ ] The Sun's layers and its Alfvén surface; the zodiacal dust cloud; the heliospheric current sheet
-- [ ] Mars orbiters and rovers: MRO, MAVEN, Mars Express, Odyssey, TGO, Hope, Tianwen-1, Perseverance, Curiosity, Zhurong, ESCAPADE
+- [~] Mars orbiters and rovers: MRO, MAVEN, Mars Express, Odyssey, TGO, Hope and ESCAPADE are bodies with models; Curiosity and Perseverance on NASA's traverses, Ingenuity on its 72 flights, InSight at its site; Spirit, Opportunity and the two Vikings drawn with NASA's models at their landing sites, Pathfinder, Phoenix and Tianwen-1's lander marked there. Not yet: Tianwen-1's orbiter, whose Horizons path stops at its arrival in 2021; Zhurong, whose last stop is not published as coordinates; a model for Pathfinder and Sojourner, Phoenix or Zhurong, none of which NASA or CNSA publishes.
 - [~] Craft on the way: Psyche, Europa Clipper, JUICE, Hera, OSIRIS-APEX, Hayabusa2#, BepiColombo (into Mercury orbit 2026-11-21; Horizons' MPO trajectory runs to 2027-04-10) are bodies. Not yet: Tianwen-2 (not in Horizons, rechecked 2026-11-17)
 - [ ] Asteroids: Bennu, Ryugu, Didymos–Dimorphos, 2024 YR4, Toutatis, Phaethon, 16 Psyche, Dinkinesh–Selam, Donaldjohanson, Ida–Dactyl, Gaspra, Lutetia, Šteins, Mathilde; the Kirkwood gaps and the Hildas
 - [ ] Lucy's Trojan targets: Eurybates, Polymele, Leucus, Orus, Patroclus–Menoetius

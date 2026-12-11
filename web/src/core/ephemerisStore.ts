@@ -613,6 +613,15 @@ export class EphemerisStore {
     return null;
   }
 
+  /**
+   * Stops made here rather than fetched: a landing site with a model on it stands at its one
+   * published place (landingSites.ts), which no file need carry. Replaces any it had.
+   */
+  addSurfaceTrack(track: SurfaceTrack): void {
+    this.#surfaces.set(track.id, track);
+    this.#bump();
+  }
+
   /** Asks for a surface craft's stops, once; resolves when they have arrived or failed. */
   requestSurface(id: BodyId): Promise<void> {
     const load = this.#data.loadSurface ?? null;

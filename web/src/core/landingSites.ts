@@ -1,4 +1,4 @@
-import type { BodyId } from '@sss/tools/types';
+import type { BodyDefinition, BodyId, CraftShape } from '@sss/tools/types';
 
 import type { FramingRequest } from '../state/store.ts';
 import { angularRadiusPixels } from '../scene/scale.ts';
@@ -27,9 +27,16 @@ import { distance, dot, length, subtract, type StateVector, type Vec3 } from './
  * Nothing models terrain, so a site in a crater is drawn on the ellipsoid above its floor. A
  * site exists from its landing on, as a craft does from its launch.
  *
- * **What is not here.** Curiosity, Perseverance and InSight are craft in the catalog, on
- * NASA's traverses (tools/src/surface.ts), and are not repeated. A rover that stopped is
- * marked where it stopped; a moving one is not a site.
+ * **What is not here.** Curiosity, Perseverance, Ingenuity and InSight are craft in the
+ * catalog, on NASA's traverses (tools/src/surface.ts), and are not repeated. A rover that
+ * stopped is marked where it stopped; a moving one is not a site.
+ *
+ * **Drawn** where NASA publishes a model of what stands there: Spirit and Opportunity
+ * (JPL's Mars Exploration Rover) and the two Viking landers (NASA 3D Resources). The site
+ * is given the model as a craft on the ground is (SITE_MODELS): deck to the zenith, facing
+ * north, since none of their headings is given here, on the patch of true ellipsoid the
+ * rovers stand on. Pathfinder and Sojourner, Phoenix and Tianwen-1's lander have no model
+ * NASA or their operators publish, and stay marks.
  *
  * **Shown** only while the body it is on is large on the screen -- its radius past
  * SHOWN_FROM_PX -- and only on the side turned to the camera: thirteen names on a Moon a few
@@ -37,6 +44,67 @@ import { distance, dot, length, subtract, type StateVector, type Vec3 } from './
  */
 
 export type LandingHost = 'moon' | 'mars';
+
+/** What is drawn at a site, and its size: see SITE_MODELS. */
+export interface SiteModel {
+  readonly shape: CraftShape;
+  /** Its largest dimension, metres, as published: what the camera frames it by. */
+  readonly spanM: number;
+}
+
+/**
+ * The models on the sites, each in metres or measured to them, +y up:
+ *
+ *   model          measured in the file                  published
+ *   MER            2.28 x 1.58 x 1.65 m (w x h x l)       2.3 m wide, 1.5 m tall, 1.6 m long
+ *                                                         (NASA, Mars Exploration Rovers)
+ *   Viking lander  footpads 10.86 units apart             2.21 m apart, the corners of an
+ *                                                         equilateral triangle (NASA, Viking
+ *                                                         spacecraft and science) -> 0.2035
+ *                                                         m/unit; 3 m at its widest (SP-4212)
+ *
+ * MER is JPL's 24883_MER_static (science.nasa.gov, "Spirit and Opportunity Rover, 3D
+ * Model"); the Viking lander NASA 3D Resources' "Viking Lander", its feet 0.207 units above
+ * its origin in NASA's file, lowered onto it here, as a craft on the ground stands on its
+ * origin. Every triangle of both is kept.
+ */
+const MER_MODEL: SiteModel = {
+  shape: {
+    model: 'mer.glb',
+    metresPerUnit: 1,
+    boxM: null,
+    pointsAt: 'zenith',
+    pointingPart: 'deck',
+    pointingAxis: [0, 1, 0],
+    rollAxis: [0, 0, 1],
+  },
+  spanM: 2.3,
+};
+
+const VIKING_MODEL: SiteModel = {
+  shape: {
+    model: 'viking-lander.glb',
+    metresPerUnit: 2.21 / 10.86,
+    boxM: null,
+    pointsAt: 'zenith',
+    pointingPart: 'deck',
+    pointingAxis: [0, 1, 0],
+    rollAxis: [0, 0, 1],
+  },
+  spanM: 3,
+};
+
+const SITE_MODELS: Readonly<Record<string, SiteModel>> = {
+  'site-viking-1': VIKING_MODEL,
+  'site-viking-2': VIKING_MODEL,
+  'site-spirit': MER_MODEL,
+  'site-opportunity': MER_MODEL,
+};
+
+/** The model drawn at a site, or null for one that stays a mark. */
+export function siteModel(id: BodyId): SiteModel | null {
+  return SITE_MODELS[id] ?? null;
+}
 
 export interface LandingSite {
   readonly id: BodyId;
@@ -446,9 +514,12 @@ export function ensureLandingSites(store: EphemerisStore, currentJd: () => numbe
   );
   if (missing.length === 0) return;
   for (const site of missing) registerRegion(landingSiteRegion(site));
+  for (const site of missing) {
+    if (siteModel(site.id) !== null) store.addSurfaceTrack(siteTrack(site));
+  }
   store.addPropagatedBodies(
     missing.map((site) => ({
-      body: regionDefinition(regionOf(site.id)!),
+      body: siteDefinition(site),
       elements: null,
       state: (jd: number): StateVector => landingSiteState(store, site, jd),
       options: {
@@ -458,6 +529,51 @@ export function ensureLandingSites(store: EphemerisStore, currentJd: () => numbe
       },
     })),
   );
+}
+
+/**
+ * A site as a body: a region, and where a model stands there, a craft on the ground as well --
+ * its mission carrying the shape and a fixed site, its radius half its span.
+ */
+export function siteDefinition(site: LandingSite): BodyDefinition {
+  const region = regionDefinition(regionOf(site.id) ?? landingSiteRegion(site));
+  const model = siteModel(site.id);
+  if (model === null) return region;
+  const radiusKm = model.spanM / 2 / 1000;
+  return {
+    ...region,
+    radiusEquatorialKm: radiusKm,
+    radiusPolarKm: radiusKm,
+    mission: {
+      launchUtc: site.landedUtc,
+      operator: site.operator,
+      endUtc: null,
+      windowMonths: null,
+      site: {
+        kind: 'fixed',
+        host: site.host,
+        landingUtc: site.landedUtc,
+        latitudeDeg: site.latitudeDeg,
+        longitudeDeg: site.longitudeDeg,
+        headingDeg: null,
+      },
+      shape: model.shape,
+    },
+  };
+}
+
+/** A site's one stop, from its landing on: what a craft on the ground is placed by. */
+function siteTrack(site: LandingSite) {
+  return {
+    id: site.id,
+    host: site.host,
+    count: 1,
+    t: [landingJd(site)],
+    latitudeDeg: [site.latitudeDeg],
+    longitudeDeg: [site.longitudeDeg],
+    headingDeg: [null],
+    sol: [0],
+  };
 }
 
 /**

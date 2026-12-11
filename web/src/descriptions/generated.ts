@@ -259,7 +259,12 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
           ? 'Where NASA’s mission map (MMGIS) puts the end of each of its drives — latitude, longitude and heading, ' +
             'planetocentric — held from the sol of that drive until the next: never in between, since the file says ' +
             'where it stopped, not the way it went. Not JPL Horizons, whose files do not follow the rover’s drives.'
-          : `At its published coordinates, ${Math.abs(site.latitudeDeg)}° ${site.latitudeDeg < 0 ? 'S' : 'N'}, ` +
+          : site.kind === 'flights'
+            ? 'Where NASA’s mission map (MMGIS) puts the end of each of its flights, planetocentric, held from the sol of ' +
+              'that flight until the next: it is never drawn in the air. Before its first flight it stands where it took ' +
+              `off from, from sol ${site.deployedSol}, when it was set down. Its last flight broke its rotors, and it has stood ` +
+              'where that flight ended ever since.'
+            : `At its published coordinates, ${Math.abs(site.latitudeDeg)}° ${site.latitudeDeg < 0 ? 'S' : 'N'}, ` +
             `${site.longitudeDeg}° E, planetocentric; it has not moved since it landed.`) +
         ' It is placed on its planet’s reference ellipsoid and turned every frame by the same IAU rotation the planet is ' +
         `drawn with, so it cannot drift off its ground. It is there from its landing on ${dateInWords(Date.parse(site.landingUtc) / 86_400_000 + 2440587.5)}.`,
@@ -353,7 +358,7 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
         'Deck to the zenith, perpendicular to the ellipsoid, not tilted with the real slope it stands on; ' +
         (site.kind === 'traverse'
           ? 'its front along the heading NASA’s traverse gives for each stop, which is measured.'
-          : site.headingDeg === null
+          : site.kind === 'flights' || site.headingDeg === null
             ? 'its heading is not published, so it is drawn facing north.'
             : `its front at ${site.headingDeg}° from north, as published.`),
     });
@@ -367,7 +372,14 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
   }
 
   if (site !== null) {
-    if (site.kind === 'traverse') {
+    if (site.kind === 'flights') {
+      points.push({
+        title: 'Its tracks',
+        text:
+          'In the Trails layer: a white line through every place it has landed so far, draped on the ellipsoid. It joins ' +
+          'where the flights ended; it flew its own way between them.',
+      });
+    } else if (site.kind === 'traverse') {
       points.push({
         title: 'Its tracks',
         text:

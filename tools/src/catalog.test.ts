@@ -304,7 +304,7 @@ describe('the spacecraft', () => {
   it('never list one craft twice, by name or by Horizons id', () => {
     expect(new Set(craft.map((body) => body.id)).size).toBe(craft.length);
     expect(new Set(craft.map((body) => body.horizonsId)).size).toBe(craft.length);
-    expect(craft.length).toBe(61);
+    expect(craft.length).toBe(62);
   });
 
   it('say so where no size is published, and draw nothing for it', () => {

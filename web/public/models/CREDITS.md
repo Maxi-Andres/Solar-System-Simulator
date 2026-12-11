@@ -148,6 +148,9 @@ citations; the other ESA models come from Sci-Fleet, not SPICE.
 | `hayabusa2.glb` | Hayabusa2 | **NASA/JPL-Caltech, from Eyes on the Solar System; not yet covered by the written permission** (see Licence). https://eyes.nasa.gov/assets/static/models/sc_hayabusa_2/hayabusa_2.gltf — NASA's model of JAXA's craft; Draco decoded, KTX2 transcoded |
 | `danuri.glb` | Danuri | **NASA/JPL-Caltech, from Eyes on the Solar System; not yet covered by the written permission** (see Licence). https://eyes.nasa.gov/assets/static/models/sc_danuri/danuri.gltf — NASA's model of KARI's craft; Draco decoded, KTX2 transcoded |
 | `insight.glb` | InSight | https://science.nasa.gov/resource/insight-lander-3d-model/ — `24880_InSight_deployed.glb`, credit NASA/JPL-Caltech; lifted here, see below |
+| `ingenuity.glb` | Ingenuity | https://science.nasa.gov/3d-resources/ingenuity-mars-helicopter/ — `Ingenuity Mars Helicopter.glb`, NASA/JPL-Caltech; every one of its 9,124 triangles kept |
+| `mer.glb` | Spirit and Opportunity, at their landing sites | https://science.nasa.gov/resource/spirit-and-opportunity-rover-3d-model/ — `24883_MER_static.glb`, credit NASA/JPL-Caltech; every one of its 31,450 triangles kept |
+| `viking-lander.glb` | Viking 1 and 2 landers, at their landing sites | https://science.nasa.gov/3d-resources/viking-lander/ — `Viking Lander.glb`, NASA; lowered 0.207 units onto its origin, its feet, and scaled to its footpads' published 2.21 m; every one of its 99,526 triangles kept |
 
 ### Earth satellites
 
