@@ -251,7 +251,7 @@ const ALGOL: MultipleStar = {
 const ALNITAK: MultipleStar = {
   id: 'alnitak',
   name: 'Alnitak',
-  record: [18.9172802, 203.214111, -96.4460144, -4.25613356, 1.70503807, 2.75774312, -5.02798128, -0.199, 31, 2],
+  record: [32.4317169, 348.389526, -165.346695, -7.29669952, 2.92311096, 4.72786474, -6.19853735, -0.199, 31, 4],
   paperDistancePc: 387,
   // Ab carries 0.117 of the pair's light (2.2 magnitudes fainter, Hummel et al.).
   recordFollows: { part: '', secondaryLight: 0.117 },
