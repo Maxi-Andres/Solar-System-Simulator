@@ -5,6 +5,7 @@ import { angularRadiusPixels } from '../scene/scale.ts';
 import type { EphemerisStore } from './ephemerisStore.ts';
 import { registerRegion, regionDefinition, regionOf, type Region } from './regions.ts';
 import { surfaceFrame, surfaceState } from './surface.ts';
+import { terrainSiteAt } from './terrain.ts';
 import { distance, dot, length, subtract, type StateVector, type Vec3 } from './vec3.ts';
 
 /**
@@ -23,8 +24,9 @@ import { distance, dot, length, subtract, type StateVector, type Vec3 } from './
  * checks.
  *
  * **Placed** exactly as the rovers are (surface.ts): on the body's reference ellipsoid at that
- * latitude and longitude, turned by the same IAU rotation the body is drawn with, every frame.
- * Nothing models terrain, so a site in a crater is drawn on the ellipsoid above its floor. A
+ * latitude and longitude, turned by the same IAU rotation the body is drawn with, every frame --
+ * or, where the ground about it is drawn as it is (terrain.ts), on that ground. Elsewhere nothing
+ * models terrain, so a site in a crater is drawn on the ellipsoid above its floor. A
  * site exists from its landing on, as a craft does from its launch.
  *
  * **What is not here.** Curiosity, Perseverance, Ingenuity and InSight are craft in the
@@ -104,6 +106,15 @@ const SITE_MODELS: Readonly<Record<string, SiteModel>> = {
 /** The model drawn at a site, or null for one that stays a mark. */
 export function siteModel(id: BodyId): SiteModel | null {
   return SITE_MODELS[id] ?? null;
+}
+
+/**
+ * Whether a site stands on ground of its own: a model's, or the ground as it is about it (the
+ * Apollo sites and others the LRO camera team modelled, terrain.ts) -- drawn under it as under a
+ * rover, model or none.
+ */
+export function siteOnGround(site: LandingSite): boolean {
+  return siteModel(site.id) !== null || terrainSiteAt(site.host, site.latitudeDeg, site.longitudeDeg) !== null;
 }
 
 export interface LandingSite {
@@ -515,7 +526,7 @@ export function ensureLandingSites(store: EphemerisStore, currentJd: () => numbe
   if (missing.length === 0) return;
   for (const site of missing) registerRegion(landingSiteRegion(site));
   for (const site of missing) {
-    if (siteModel(site.id) !== null) store.addSurfaceTrack(siteTrack(site));
+    if (siteOnGround(site)) store.addSurfaceTrack(siteTrack(site));
   }
   store.addPropagatedBodies(
     missing.map((site) => ({
@@ -532,18 +543,18 @@ export function ensureLandingSites(store: EphemerisStore, currentJd: () => numbe
 }
 
 /**
- * A site as a body: a region, and where a model stands there, a craft on the ground as well --
- * its mission carrying the shape and a fixed site, its radius half its span.
+ * A site as a body: a region, and where it stands on ground of its own (siteOnGround), a craft
+ * on the ground as well -- its mission carrying a fixed site, and where a model stands there its
+ * shape, its radius half its span.
  */
 export function siteDefinition(site: LandingSite): BodyDefinition {
   const region = regionDefinition(regionOf(site.id) ?? landingSiteRegion(site));
+  if (!siteOnGround(site)) return region;
   const model = siteModel(site.id);
-  if (model === null) return region;
-  const radiusKm = model.spanM / 2 / 1000;
+  const radiusKm = model === null ? null : model.spanM / 2 / 1000;
   return {
     ...region,
-    radiusEquatorialKm: radiusKm,
-    radiusPolarKm: radiusKm,
+    ...(radiusKm === null ? {} : { radiusEquatorialKm: radiusKm, radiusPolarKm: radiusKm }),
     mission: {
       launchUtc: site.landedUtc,
       operator: site.operator,
@@ -557,7 +568,7 @@ export function siteDefinition(site: LandingSite): BodyDefinition {
         longitudeDeg: site.longitudeDeg,
         headingDeg: null,
       },
-      shape: model.shape,
+      shape: model?.shape ?? null,
     },
   };
 }

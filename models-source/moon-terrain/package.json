@@ -1,0 +1,10 @@
+{
+  "name": "moon-terrain-build",
+  "private": true,
+  "description": "Builds web/public/terrain/<site>/ for the Moon's landing sites: the ground about each from the LRO camera team's NAC terrain models and LOLA. node build.mjs <site|all> <out dir>",
+  "type": "module",
+  "dependencies": {
+    "geotiff": "^2.1.3",
+    "sharp": "^0.34.1"
+  }
+}

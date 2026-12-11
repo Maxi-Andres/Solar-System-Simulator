@@ -83,12 +83,29 @@ describe('the ground as it is', () => {
   });
 
   it('knows its sites before fetching them, and which holds each rover', () => {
-    expect(TERRAIN_SITES.map((site) => site.id)).toEqual(['gale', 'jezero']);
+    expect(TERRAIN_SITES.map((site) => site.id)).toEqual([
+      'gale',
+      'jezero',
+      'apollo-11',
+      'apollo-12',
+      'apollo-14',
+      'apollo-15',
+      'apollo-16',
+      'apollo-17',
+      'lunokhod-2',
+      'change-3',
+      'change-4',
+      'change-6',
+    ]);
     // Curiosity's landing, Bradbury, and Perseverance's, Octavia E. Butler.
     expect(terrainSiteAt('mars', -4.5895, 137.4417)?.id).toBe('gale');
     expect(terrainSiteAt('mars', 18.4446, 77.4509)?.id).toBe('jezero');
     expect(terrainSiteAt('mars', 4.5, 135.6)).toBeNull(); // InSight
     expect(terrainSiteAt('moon', -4.7, 137.4)).toBeNull();
+    // Tranquility Base, Chang'e 4 on the far side; Chang'e 5 has no terrain model.
+    expect(terrainSiteAt('moon', 0.67416, 23.47314)?.id).toBe('apollo-11');
+    expect(terrainSiteAt('moon', -45.4561, 177.5885)?.id).toBe('change-4');
+    expect(terrainSiteAt('moon', 43.0576, 308.0839)).toBeNull();
   });
 
   it('refuses heights that are not its grid', () => {

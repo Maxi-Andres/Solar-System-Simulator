@@ -32,6 +32,28 @@ export const TERRAIN_SITES: readonly TerrainSite[] = [
   { id: 'gale', host: 'mars', latMinDeg: -4.875, latMaxDeg: -4.556, lonMinDeg: 137.327, lonMaxDeg: 137.478 },
   // Perseverance and Ingenuity, in and west of Jezero crater.
   { id: 'jezero', host: 'mars', latMinDeg: 18.395, latMaxDeg: 18.53, lonMinDeg: 77.19, lonMaxDeg: 77.49 },
+  // The Moon's landing sites the LRO camera team modelled, 2.5 km about each every way, cut to
+  // the model (models-source/moon-terrain). Longitudes 0-360 east, as the sites'.
+  // Apollo 11.
+  { id: 'apollo-11', host: 'moon', latMinDeg: 0.59172, latMaxDeg: 0.7566, lonMinDeg: 23.39069, lonMaxDeg: 23.5115 },
+  // Apollo 12.
+  { id: 'apollo-12', host: 'moon', latMinDeg: -3.05233, latMaxDeg: -2.96224, lonMinDeg: 336.49554, lonMaxDeg: 336.61506 },
+  // Apollo 14.
+  { id: 'apollo-14', host: 'moon', latMinDeg: -3.72833, latMaxDeg: -3.56345, lonMinDeg: 342.47165, lonMaxDeg: 342.61067 },
+  // Apollo 15.
+  { id: 'apollo-15', host: 'moon', latMinDeg: 26.04995, latMaxDeg: 26.21483, lonMinDeg: 3.54147, lonMaxDeg: 3.69009 },
+  // Apollo 16.
+  { id: 'apollo-16', host: 'moon', latMinDeg: -9.05584, latMaxDeg: -8.89096, lonMinDeg: 15.41763, lonMaxDeg: 15.58457 },
+  // Apollo 17.
+  { id: 'apollo-17', host: 'moon', latMinDeg: 20.10866, latMaxDeg: 20.27354, lonMinDeg: 30.68446, lonMaxDeg: 30.86014 },
+  // Lunokhod 2.
+  { id: 'lunokhod-2', host: 'moon', latMinDeg: 25.74986, latMaxDeg: 25.91474, lonMinDeg: 30.8306, lonMaxDeg: 31.0138 },
+  // Chang'e 3.
+  { id: 'change-3', host: 'moon', latMinDeg: 44.03896, latMaxDeg: 44.20384, lonMinDeg: 340.37345, lonMaxDeg: 340.60315 },
+  // Chang'e 4.
+  { id: 'change-4', host: 'moon', latMinDeg: -45.53854, latMaxDeg: -45.37366, lonMinDeg: 177.47097, lonMaxDeg: 177.70603 },
+  // Chang'e 6.
+  { id: 'change-6', host: 'moon', latMinDeg: -41.72094, latMaxDeg: -41.55606, lonMinDeg: 205.90448, lonMaxDeg: 206.12512 },
 ];
 
 /** Over how much of the box's edge its fine heights are blended into the coarse ones, metres. */

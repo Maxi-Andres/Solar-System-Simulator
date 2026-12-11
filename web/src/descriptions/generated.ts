@@ -7,7 +7,7 @@ import { namedSatelliteBodyId } from '../core/satelliteBodies.ts';
 import { PARSEC_KM } from '../core/stars3d.ts';
 import { structureOf } from '../core/structures.ts';
 import { remnantOf, remnantRadiusKm, type SupernovaRemnant } from '../core/supernovaRemnants.ts';
-import { BLEND_M, FLAT_AT_DEG, FLAT_FROM_DEG } from '../core/terrain.ts';
+import { BLEND_M, FLAT_AT_DEG, FLAT_FROM_DEG, TERRAIN_SITES } from '../core/terrain.ts';
 import { NAMED_WINDOW_DAYS } from '../core/satellites.ts';
 import { ESA_MODEL_CREDIT, MODEL_REQUEST_PX } from '../scene/craftModels.ts';
 import { drawnTexture } from '../scene/drawnTexture.ts';
@@ -251,6 +251,9 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
         'follows that as it happens.',
     });
   } else if (site !== null) {
+    // What it stands on: the Moon, for a site there, or the planet.
+    const onMoon = body.parent === 'moon';
+    const world = onMoon ? 'the Moon’s' : 'its planet’s';
     // A craft on another body's ground (catalog SURFACE_CRAFT, core/surface.ts): no ephemeris,
     // a place on the ground turned with its host.
     points.push({
@@ -268,13 +271,13 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
             : `At its published coordinates, ${Math.abs(site.latitudeDeg)}° ${site.latitudeDeg < 0 ? 'S' : 'N'}, ` +
             `${site.longitudeDeg}° E, planetocentric; it has not moved since it landed.`) +
         (GROUND_AS_IT_IS[body.id] === undefined
-          ? ' It is placed on its planet’s reference ellipsoid'
-          : ' It is placed on the ground as it is, below, raised off its planet’s reference ellipsoid,') +
-        ' and turned every frame by the same IAU rotation the planet is ' +
+          ? ` It is placed on ${world} reference ellipsoid`
+          : ` It is placed on the ground as it is, below, raised off ${world} reference ellipsoid,`) +
+        ` and turned every frame by the same IAU rotation ${onMoon ? 'the Moon' : 'the planet'} is ` +
         `drawn with, so it cannot drift off its ground. It is there from its landing on ${dateInWords(Date.parse(site.landingUtc) / 86_400_000 + 2440587.5)}.`,
     });
     const patch =
-      'The planet is drawn as a sphere of flat faces that sag kilometres inside the ellipsoid, so within ' +
+      `${onMoon ? 'The Moon' : 'The planet'} is drawn as a sphere of flat faces that sag kilometres inside the ellipsoid, so within ` +
       `${PATCH_SHOWN_KM} km of the craft a patch of the true ellipsoid ${PATCH_HALF_WIDTH_DEG * 2}° across is drawn under it, ` +
       'with the same map and the same light.';
     const asItIs = GROUND_AS_IT_IS[body.id];
@@ -283,9 +286,9 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
       text:
         asItIs === undefined
           ? `The ellipsoid itself, with no terrain: real ground is above or below it. ${patch}`
-          : `${asItIs} The craft stands on it. About the box the ground is drawn from the global blend of MOLA's and ` +
-            "HRSC's elevation models, every 600 m, and the box's own heights are blended into it over their last " +
-            `${BLEND_M} m. The planet is drawn as a smooth ellipsoid, so all of it is drawn relative to the box's mean ` +
+          : `${asItIs} The craft stands on it. About the box the ground is drawn from ${groundAbout(body).about}, ` +
+            "and the box's own heights are blended into it over their last " +
+            `${BLEND_M} m. ${groundAbout(body).host} is drawn as a smooth ellipsoid, so all of it is drawn relative to the box's mean ` +
             `height, which is put on the ellipsoid, and brought down to the ellipsoid between ${FLAT_FROM_DEG}° and ` +
             `${FLAT_AT_DEG}° from the box's middle. ${patch} ` +
             'The ground is loaded when the camera comes within that distance.',
@@ -429,11 +432,55 @@ const JEZERO_GROUND =
   'heights every 20 m, from the elevation model USGS made of HiRISE’s images for Perseverance’s landing, and west of ' +
   'where that ends, past the crater’s rim, from the CTX one made with it; over them HiRISE’s mosaic, about 4 m a ' +
   'pixel, and CTX’s west of it. HiRISE’s is its red band alone, coloured with the planet’s own map there.';
+/**
+ * The Moon's sites, from the LRO camera team's NAC terrain models (models-source/moon-terrain/
+ * SOURCE.md): the model's product and the orthophoto's, and its pixel.
+ */
+const MOON_GROUND: Readonly<Record<string, readonly [string, string, number]>> = {
+  'apollo-11': ['NAC_DTM_APOLLO11_E008N0234', 'M150361817', 2],
+  'apollo-12': ['NAC_DTM_APOLLO12_E030S3365', 'M120005333', 2],
+  'apollo-14': ['NAC_DTM_APOLLO14_E034S3425', 'M150633128', 2],
+  'apollo-15': ['NAC_DTM_APOLLO15_E261N0036', 'M111571816', 2],
+  'apollo-16': ['NAC_DTM_APOLLO16_E091S0155', 'a mosaic of NAC images', 2],
+  'apollo-17': ['NAC_DTM_APOLLO17_E203N0308', 'a mosaic of NAC images', 1.2],
+  'lunokhod-2': ['NAC_DTM_LUNOKHOD2_E258N0307', 'a mosaic of NAC images', 1.5],
+  'change-3': ['NAC_DTM_CHANGE3_E444N3406', 'M1144922100', 1.6],
+  'change-4': ['NAC_DTM_CHANGE4_E458S1775', 'M1303619844', 1.4],
+  'change-6': ['NAC_DTM_CHANGE6_E421S2060', 'M1487691414', 1.1],
+};
+
+function moonGround(id: string): string {
+  const site = TERRAIN_SITES.find((candidate) => candidate.id === id)!;
+  const [model, image, pixelM] = MOON_GROUND[id]!;
+  const ns = (lat: number): string => `${Math.abs(lat).toFixed(3)}° ${lat < 0 ? 'S' : 'N'}`;
+  const ew = (lon: number): string => (lon > 180 ? `${(360 - lon).toFixed(3)}° W` : `${lon.toFixed(3)}° E`);
+  const kmPerDeg = (1737.4 * Math.PI) / 180;
+  const heightKm = (site.latMaxDeg - site.latMinDeg) * kmPerDeg;
+  const widthKm =
+    (site.lonMaxDeg - site.lonMinDeg) * kmPerDeg * Math.cos((((site.latMinDeg + site.latMaxDeg) / 2) * Math.PI) / 180);
+  return (
+    `Within the box from ${ns(site.latMinDeg)} to ${ns(site.latMaxDeg)} and ${ew(site.lonMinDeg)} to ${ew(site.lonMaxDeg)}, ` +
+    `${widthKm.toFixed(1)} by ${heightKm.toFixed(1)} km, the ground is drawn as it is: its heights every 10 m, from the ` +
+    `LRO camera team's terrain model ${model}, made from pairs of its narrow-angle images, 2 m apart; over them the ` +
+    `orthophoto made with it from ${image === 'a mosaic of NAC images' ? image : `NAC image ${image}`}, about ` +
+    `${pixelM} m a pixel, in which what landed can be made out. The camera's brightness alone, coloured with the Moon's ` +
+    'own map there. Where the model\'s strip ends inside the box, LOLA\'s heights and the Moon\'s map stand in.'
+  );
+}
+
 const GROUND_AS_IT_IS: Partial<Record<string, string>> = {
   curiosity: GALE_GROUND,
   perseverance: JEZERO_GROUND,
   ingenuity: JEZERO_GROUND,
+  ...Object.fromEntries(Object.keys(MOON_GROUND).map((id) => [`site-${id}`, moonGround(id)])),
 };
+
+/** The ground about a site's box, and the body it is on, in words. */
+function groundAbout(body: BodyDefinition): { readonly about: string; readonly host: string } {
+  return body.parent === 'moon'
+    ? { about: "LOLA's global elevation model, every 300 m", host: 'The Moon' }
+    : { about: "the global blend of MOLA's and HRSC's elevation models, every 600 m", host: 'The planet' };
+}
 
 /** What a craft's tracks lie on. */
 function drapedOn(body: BodyDefinition): string {

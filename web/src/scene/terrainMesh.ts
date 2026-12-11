@@ -264,7 +264,10 @@ export function terrainMaterial(terrain: Terrain): THREE.MeshStandardMaterial {
         [
           '#include <map_fragment>',
           'vec2 fromEdge = min(vBoxUv, 1.0 - vBoxUv) / uFade;',
-          'float own = smoothstep(0.0, 1.0, min(fromEdge.x, fromEdge.y));',
+          // Where the photo has nothing -- transparent, at the edges of a camera's strip -- the
+          // planet's own map, as at the box's edge.
+          'float own = smoothstep(0.0, 1.0, min(fromEdge.x, fromEdge.y)) * diffuseColor.a;',
+          'diffuseColor.a = 1.0;',
           'diffuseColor.rgb = mix(texture2D(uPlanetMap, vPlanetUv).rgb * uPlanetColor, diffuseColor.rgb, own);',
         ].join('\n'),
       );

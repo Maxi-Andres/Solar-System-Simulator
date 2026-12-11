@@ -1,0 +1,23 @@
+{
+  "site": "change-6",
+  "latMinDeg": -41.72094,
+  "latMaxDeg": -41.55606,
+  "lonMinDeg": 205.90448,
+  "lonMaxDeg": 206.12512,
+  "rows": 501,
+  "columns": 501,
+  "heightMinM": -5291,
+  "heightStepM": 0.1,
+  "orthoWidth": 4096,
+  "orthoHeight": 4096,
+  "orthoColour": false,
+  "contextLatMaxDeg": -40.3885,
+  "contextLonMinDeg": 204.7648,
+  "contextStepDeg": 0.01,
+  "contextSide": 251,
+  "sources": {
+    "heights": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE6/NAC_DTM_CHANGE6_E421S2060.IMG",
+    "ortho": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/CHANGE6/NAC_DTM_CHANGE6_M1487691414_110CM.IMG",
+    "context": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif"
+  }
+}

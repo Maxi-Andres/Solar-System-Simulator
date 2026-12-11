@@ -410,19 +410,12 @@ if (site.colour) {
   if (site.orthoFill !== undefined) {
     grey = combine(grey, await sampleGrid(site.orthoFill, width, height, pixelLon, pixelLat, orthoPixelM, validGrey), true);
   }
-  // HiRISE's red band alone: given the colour of the planet's own map there (web/public/textures/
-  // mars.jpg, Solar System Scope's, its left edge at 180 W), the mean of the box made that colour.
+  // HiRISE's red band alone: given the colour of the planet's own map (web/public/textures/
+  // mars.jpg, Solar System Scope's), the mean of the box made that colour -- the whole map's mean.
+  // The map's own pixels over Jezero's box, its dark crater floor, made the photo a deep red
+  // against the tan ground about it; the whole map's mean meets that ground.
   const map = sharp(new URL('../../web/public/textures/mars.jpg', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1'));
-  const { width: mapWidth, height: mapHeight } = await map.metadata();
-  const mapPixel = (lonDeg, latDeg) => ({
-    left: Math.floor((((lonDeg + 180) % 360) / 360) * mapWidth),
-    top: Math.floor(((90 - latDeg) / 180) * mapHeight),
-  });
-  const nw = mapPixel(site.lonMinDeg, site.latMaxDeg);
-  const se = mapPixel(site.lonMaxDeg, site.latMinDeg);
-  const { channels } = await map
-    .extract({ left: nw.left, top: nw.top, width: Math.max(1, se.left - nw.left + 1), height: Math.max(1, se.top - nw.top + 1) })
-    .stats();
+  const { channels } = await map.stats();
   const tint = channels.slice(0, 3).map((channel) => channel.mean);
   let greySum = 0;
   let greyCount = 0;

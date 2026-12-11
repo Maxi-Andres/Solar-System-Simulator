@@ -1,0 +1,23 @@
+{
+  "site": "apollo-15",
+  "latMinDeg": 26.04995,
+  "latMaxDeg": 26.21483,
+  "lonMinDeg": 3.54147,
+  "lonMaxDeg": 3.69009,
+  "rows": 501,
+  "columns": 406,
+  "heightMinM": -2242,
+  "heightStepM": 0.1,
+  "orthoWidth": 2023,
+  "orthoHeight": 2500,
+  "orthoColour": false,
+  "contextLatMaxDeg": 27.38239,
+  "contextLonMinDeg": 2.36578,
+  "contextStepDeg": 0.01,
+  "contextSide": 251,
+  "sources": {
+    "heights": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15_E261N0036.IMG",
+    "ortho": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO15/NAC_DTM_APOLLO15_M111571816_2M.IMG",
+    "context": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif"
+  }
+}

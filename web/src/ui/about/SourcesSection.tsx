@@ -155,6 +155,12 @@ export const sourcesSection: AboutSection = {
             NASA/GSFC. How each was cut is in models-source/mars-terrain/SOURCE.md.
           </Item>
           <Item>
+            The ground about ten landing sites on the Moon from the <Strong>Lunar Reconnaissance Orbiter
+            Camera</Strong>’s NAC elevation models and orthophotos (Henriksen et al., 2017), NASA/GSFC/Arizona
+            State University, read from the PDS; about them, the LOLA global elevation model (118 m), NASA/GSFC,
+            from USGS Astrogeology. How each was cut is in models-source/moon-terrain/SOURCE.md.
+          </Item>
+          <Item>
             Aurora forecast: <Strong>NOAA Space Weather Prediction Center</Strong>, OVATION Prime, public domain
             (a work of the U.S. Government), https://www.swpc.noaa.gov/products/aurora-30-minute-forecast.
           </Item>

@@ -91,6 +91,11 @@ Where things come from:
 - [ ] Kordylewski cloud (Earth-Moon L5): as above. Solar System.
 - [x] LRO: body, in lunar orbit.
 - [x] Chandrayaan-2: body, in lunar orbit.
+- [x] The ground about ten landing sites drawn as it is: Apollo 11, 12, 14, 15, 16 and 17, Lunokhod 2
+  and Chang'e 3, 4 and 6, each a box of about 5 km cut from LROC's NAC elevation model and
+  orthophoto (heights every 10 m, a photo of 1 to 2 m a pixel), the global LOLA model about it
+  (`models-source/moon-terrain`). Not yet: Surveyor 1, Lunokhod 1, Chang'e 5, Chandrayaan-3, SLIM
+  and Blue Ghost 1, which have no NAC elevation model published; they stay marks.
 - [x] 2015 TB145: belt.
 - [x] 433 Eros: belt.
 - [ ] Queqiao: not in JPL Horizons (checked 2026-11-16), so no trajectory to draw. Solar System.

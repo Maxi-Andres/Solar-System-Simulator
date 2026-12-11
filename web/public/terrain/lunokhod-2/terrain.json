@@ -1,0 +1,23 @@
+{
+  "site": "lunokhod-2",
+  "latMinDeg": 25.74986,
+  "latMaxDeg": 25.91474,
+  "lonMinDeg": 30.8306,
+  "lonMaxDeg": 31.0138,
+  "rows": 501,
+  "columns": 501,
+  "heightMinM": -2821,
+  "heightStepM": 0.1,
+  "orthoWidth": 3333,
+  "orthoHeight": 3333,
+  "orthoColour": false,
+  "contextLatMaxDeg": 27.0823,
+  "contextLonMinDeg": 29.6722,
+  "contextStepDeg": 0.01,
+  "contextSide": 251,
+  "sources": {
+    "heights": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/LUNOKHOD2/NAC_DTM_LUNOKHOD2_E258N0307.IMG",
+    "ortho": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/LUNOKHOD2/NAC_DTM_LUNOKHOD2_MOSAIC_150CM.IMG",
+    "context": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Lunar_LRO_LOLA_Global_LDEM_118m_Mar2014.tif"
+  }
+}
