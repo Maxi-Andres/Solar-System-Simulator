@@ -11,7 +11,9 @@
  *    and in live mode as often as the scene says something on it moves (`clockMoved`);
  *  - the camera, on input and for as long as it is still easing (CameraRig.tsx);
  *  - data and maps arriving, any change to the view store or the scene's props, and a
- *    resized canvas (RenderOnDemand.tsx).
+ *    resized canvas (RenderOnDemand.tsx);
+ *  - anything drawn that changes with the clock by itself, faster than the scene's estimate of
+ *    what moves can know (`animating`): Gargantua's disc turning, the Hail Mary's centrifuge.
  *
  * **Every request buys a tail of frames, not one.** Several things in the scene settle
  * over a few frames after whatever moved them stops: a label shown for the first time is
@@ -81,6 +83,14 @@ export const LIVE_STEP_PX = 0.25;
  */
 export const LIVE_FRAME_MAX_MS = 100;
 
+/**
+ * How long after the last `animating` call live mode keeps drawing every vsync, milliseconds:
+ * a few frames, so one frame that skipped the call -- the object just off screen, say -- does not
+ * drop the next to the estimate's pace, while a thing gone from view stops asking within a tenth
+ * of a second.
+ */
+export const ANIMATING_HOLD_MS = 100;
+
 /** One frame at 60 Hz, milliseconds. */
 const VSYNC_MS = 1000 / 60;
 
@@ -128,6 +138,8 @@ export class RenderDemand {
   #motion = Infinity;
   /** What the floor is for, bounded as a whole, pixels per simulated second; see `setMotion`. */
   #floorMotion = Infinity;
+  /** When something drawn last said it changes by itself, performance.now() ms; see `animating`. */
+  #animatedAtMs = -Infinity;
 
   /**
    * How many requests there have been. Whatever asks for a frame -- data landing, the view
@@ -192,6 +204,12 @@ export class RenderDemand {
     if (this.#remaining > 0) {
       return;
     }
+    if (nowMs - this.#animatedAtMs < ANIMATING_HOLD_MS) {
+      // Something on screen turns with the clock: every vsync, as when the camera moves.
+      this.#remaining = 1;
+      this.#wake?.();
+      return;
+    }
     // The frame asked for now is drawn on the next vsync, not this one: ask one early.
     const due =
       liveFrameIntervalMs(this.#motion * Math.abs(rate), this.#floorMotion * Math.abs(rate)) - VSYNC_MS - LIVE_SLACK_MS;
@@ -213,6 +231,20 @@ export class RenderDemand {
   setMotion(pixelsPerSimSecond: number, floorPixelsPerSimSecond = Infinity): void {
     this.#motion = pixelsPerSimSecond;
     this.#floorMotion = floorPixelsPerSimSecond;
+  }
+
+  /**
+   * Something being drawn changes with the clock by itself, faster than the motion the scene
+   * reports (`setMotion`) can say -- a disc of gas going round, a centrifuge spinning -- and was
+   * on screen this frame. Call it every frame it is drawn and moving.
+   *
+   * The optimisation is kept for everything else: it only holds live mode at every vsync for as
+   * long as such a thing keeps saying so (ANIMATING_HOLD_MS), and asks for nothing itself, so a
+   * paused clock, under which nothing turns, still draws nothing. Under warp every frame is drawn
+   * anyway.
+   */
+  animating(nowMs: number = performance.now()): void {
+    this.#animatedAtMs = nowMs;
   }
 
   /** Called once for every frame drawn. True while frames are still owed after it. */

@@ -1481,6 +1481,8 @@ export function SolarSystem({
             model.object.quaternion.setFromUnitVectors(SHIP_AXIS, scratchBow);
           }
           model.setMode?.(pose.centrifuge ? 'centrifuge' : 'cruise', pose.spinPhase);
+          // Spinning, a turn every few seconds: more than the motion estimate knows of.
+          if (pose.centrifuge) renderDemand.animating();
           // Lit by the nearer of the Sun and the star it is bound for.
           const ship = fictionShipOf(handle.definition.id);
           const bound = ship === null ? undefined : (shipWorld(ship) ?? undefined);

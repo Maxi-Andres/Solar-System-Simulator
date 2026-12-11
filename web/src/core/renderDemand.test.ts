@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  ANIMATING_HOLD_MS,
   IDLE_FRAME_MS,
   LIVE_FRAME_MAX_MS,
   LIVE_STEP_PX,
@@ -149,6 +150,30 @@ describe('the live clock', () => {
       demand.clockMoved(true, 1, 1);
       expect(wakes()).toBe(1);
     }
+  });
+
+  it('draws every vsync while something on screen turns by itself, and the estimate again once it stops', () => {
+    // Nothing the estimate knows of moves: it would wait the whole second.
+    const { demand, wakes } = settled(0);
+    demand.setMotion(0, 0);
+    demand.animating(0);
+    demand.clockMoved(true, 1, 1);
+    expect(wakes()).toBe(1);
+    demand.frameDrawn(1);
+    demand.animating(17);
+    demand.clockMoved(true, 1, 17);
+    expect(wakes()).toBe(2);
+    demand.frameDrawn(17);
+    // Gone from view: it stops saying so, and within the hold the frames stop.
+    demand.clockMoved(true, 1, 17 + ANIMATING_HOLD_MS);
+    expect(wakes()).toBe(2);
+  });
+
+  it('draws nothing for something that turns while the clock is paused, since nothing turns', () => {
+    const { demand, wakes } = settled(0);
+    demand.animating(0);
+    // clockMoved is never called with the clock still: no wake.
+    expect(wakes()).toBe(0);
   });
 
   it('runs every frame, with a tail, under warp', () => {

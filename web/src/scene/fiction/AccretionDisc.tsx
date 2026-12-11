@@ -6,6 +6,7 @@ import type { BodyId } from '@sss/tools/types';
 
 import type { EphemerisStore } from '../../core/ephemerisStore.ts';
 import { valueOf } from '../../core/fiction.ts';
+import { renderDemand } from '../../core/renderDemand.ts';
 import { blackHoleDiscPole, fictionBlackHoleIds, fictionBlackHoleOf } from '../../core/fictionBodies.ts';
 import type { SimClock } from '../../core/time.ts';
 import { useFrame } from '../lazyLayer.tsx';
@@ -550,6 +551,7 @@ export function AccretionDiscs({
     lensState.extraHoles.clear();
     const jd = clock.tdbJulianDay;
     const turn = turning.current;
+    const clockMoved = turn.lastJd !== null && jd !== turn.lastJd;
     if (turn.lastJd !== null) {
       const step = (jd - turn.lastJd) * TURN_SPEEDUP;
       turn.days = (turn.days + Math.max(-TURN_DAYS_PER_FRAME, Math.min(TURN_DAYS_PER_FRAME, step))) % 1000;
@@ -632,6 +634,10 @@ export function AccretionDiscs({
 
     mesh.visible = true;
     lensState.drawnByLens.add(best.id);
+    // The disc turns with the clock, a motion the scene's estimate of what moves on screen
+    // (renderDemand.ts) does not know of: left to it, a still camera got the live floor's few
+    // frames a second and the gas went round in jumps.
+    if (clockMoved) renderDemand.animating();
   }, -0.4);
 
   return <primitive object={mesh} />;
