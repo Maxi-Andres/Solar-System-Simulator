@@ -1,7 +1,7 @@
 import type { BodyDefinition, BodyId, CraftShape } from '@sss/tools/types';
 
 import type { FramingRequest } from '../state/store.ts';
-import { angularRadiusPixels } from '../scene/scale.ts';
+import { angularRadiusPixels, BODY_FRAMING_RADII } from '../scene/scale.ts';
 import type { EphemerisStore } from './ephemerisStore.ts';
 import { registerRegion, regionDefinition, regionOf, type Region } from './regions.ts';
 import { surfaceFrame, surfaceState } from './surface.ts';
@@ -602,6 +602,52 @@ export function landingSiteFraming(id: BodyId): FramingRequest | null {
     view: {
       direction: [frame.up.x, frame.up.y, frame.up.z],
       up: [frame.north.x, frame.north.y, frame.north.z],
+    },
+  };
+}
+
+/** How high above a craft's horizon it is seen from when focused, degrees. */
+export const SURFACE_CRAFT_VIEW_ELEVATION_DEG = 40;
+
+/**
+ * A craft on another body's ground -- Curiosity, Perseverance, InSight -- seen from above its
+ * horizon, from the south, north up the screen, at the distance any body is framed from.
+ *
+ * Focused, a body keeps the direction the camera looked from, and for a craft on the ground
+ * that was as likely as not from under it: the camera inside the planet, the craft against a
+ * black sky. Null for anything else, and for a craft whose stops have not arrived.
+ */
+export function surfaceCraftFraming(id: BodyId): FramingRequest | null {
+  if (now === null || framingStore === null || !framingStore.tree.has(id)) {
+    return null;
+  }
+  const body = framingStore.body(id);
+  if (body.mission?.site == null) {
+    return null;
+  }
+  const jd = now();
+  const stop = framingStore.surfaceStopAt(id, jd);
+  if (stop === null) {
+    return null;
+  }
+  const { track, index } = stop;
+  const frame = surfaceFrame(framingStore.body(track.host), track.latitudeDeg[index]!, track.longitudeDeg[index]!, jd);
+  const e = (SURFACE_CRAFT_VIEW_ELEVATION_DEG * Math.PI) / 180;
+  const { up, north } = frame;
+  return {
+    km: BODY_FRAMING_RADII * body.radiusEquatorialKm,
+    view: {
+      // From the craft to the camera: up the sky, and back toward the south.
+      direction: [
+        Math.sin(e) * up.x - Math.cos(e) * north.x,
+        Math.sin(e) * up.y - Math.cos(e) * north.y,
+        Math.sin(e) * up.z - Math.cos(e) * north.z,
+      ],
+      up: [
+        Math.cos(e) * up.x + Math.sin(e) * north.x,
+        Math.cos(e) * up.y + Math.sin(e) * north.y,
+        Math.cos(e) * up.z + Math.sin(e) * north.z,
+      ],
     },
   };
 }

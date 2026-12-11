@@ -1,0 +1,23 @@
+{
+  "site": "spirit",
+  "latMinDeg": -14.64978,
+  "latMaxDeg": -14.56542,
+  "lonMinDeg": 175.48541,
+  "lonMaxDeg": 175.55479,
+  "rows": 501,
+  "columns": 399,
+  "heightMinM": -1962,
+  "heightStepM": 0.1,
+  "orthoWidth": 3260,
+  "orthoHeight": 4096,
+  "orthoColour": false,
+  "contextLatMaxDeg": -13.3576,
+  "contextLonMinDeg": 174.2701,
+  "contextStepDeg": 0.01,
+  "contextSide": 251,
+  "sources": {
+    "heights": "https://hirise.lpl.arizona.edu/PDS/DTM/PSP/ORB_001500_001599/PSP_001513_1655_PSP_001777_1650/DTEEC_001513_1655_001777_1650_U01.IMG",
+    "ortho": "https://hirise.lpl.arizona.edu/PDS/DTM/PSP/ORB_001500_001599/PSP_001513_1655_PSP_001777_1650/PSP_001513_1655_RED_C_01_ORTHO.JP2",
+    "context": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/HRSC_MOLA_Blend/Mars_HRSC_MOLA_BlendDEM_Global_200mp_v2.tif"
+  }
+}

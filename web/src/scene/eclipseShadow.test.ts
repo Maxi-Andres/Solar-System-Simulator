@@ -16,9 +16,11 @@ import {
   EARTH_OCCULTING_LAYER_KM,
   ECLIPSE_GLSL,
   ECLIPSE_MAX_OCCLUDERS,
+  eclipseCraftShape,
   EclipseSelector,
   mayShadow,
   occludingRadiusKm,
+  releaseCraftEclipse,
   SUN_DISC_LIGHT,
   sunlightFraction,
   type Sphere,
@@ -219,6 +221,59 @@ describe('EclipseSelector', () => {
     expect(occluder.x).toBeCloseTo(-1000 / 6378, 6);
     expect(occluder.y).toBeCloseTo(400_000 / 6378, 4);
     expect(occluder.w).toBeCloseTo(1737.4 / 6378, 6);
+  });
+});
+
+describe('eclipseCraftShape', () => {
+  /** Two copies of one model, as craftModels.ts hands them out: materials shared. */
+  function twoCopies(): [THREE.Object3D, THREE.Object3D, THREE.MeshStandardMaterial, THREE.MeshBasicMaterial] {
+    const lit = new THREE.MeshStandardMaterial({ map: new THREE.Texture() });
+    const unlit = new THREE.MeshBasicMaterial();
+    const scene = new THREE.Group();
+    scene.add(new THREE.Mesh(new THREE.BoxGeometry(), lit));
+    scene.add(new THREE.Mesh(new THREE.BoxGeometry(), [lit, unlit]));
+    return [scene.clone(true), scene.clone(true), lit, unlit];
+  }
+  const materialsOf = (root: THREE.Object3D): THREE.Material[] =>
+    root.children.flatMap((child) => {
+      const material = (child as THREE.Mesh).material;
+      return Array.isArray(material) ? material : [material];
+    });
+
+  it('gives each copy of a model its own lit materials, each with its craft’s shadow', () => {
+    const [first, second, lit, unlit] = twoCopies();
+    const a = new EclipseSelector();
+    const b = new EclipseSelector();
+    eclipseCraftShape(first, a.uniforms, true);
+    eclipseCraftShape(second, b.uniforms, true);
+    const [firstLit, firstAgain, firstUnlit] = materialsOf(first);
+    const [secondLit] = materialsOf(second);
+    // Cloned once per copy, the same clone wherever the copy used the material.
+    expect(firstLit).not.toBe(lit);
+    expect(firstAgain).toBe(firstLit);
+    expect(secondLit).not.toBe(firstLit);
+    // Its textures still the model's; an unlit material, which no light reaches, left alone.
+    expect((firstLit as THREE.MeshStandardMaterial).map).toBe(lit.map);
+    expect(firstUnlit).toBe(unlit);
+    expect(lit.customProgramCacheKey()).not.toContain('eclipse');
+    expect(firstLit!.customProgramCacheKey()).toContain('eclipse');
+  });
+
+  it('patches a box, the craft’s own, as it is, and frees only the clones', () => {
+    const material = new THREE.MeshStandardMaterial();
+    const box = new THREE.Mesh(new THREE.BoxGeometry(), material);
+    eclipseCraftShape(box, new EclipseSelector().uniforms, false);
+    expect(box.material).toBe(material);
+    expect(material.customProgramCacheKey()).toContain('eclipse');
+
+    const [copy] = twoCopies();
+    eclipseCraftShape(copy, new EclipseSelector().uniforms, true);
+    const disposed: THREE.Material[] = [];
+    for (const clone of new Set(materialsOf(copy))) {
+      clone.addEventListener('dispose', () => disposed.push(clone));
+    }
+    releaseCraftEclipse(copy);
+    expect(disposed).toHaveLength(1);
   });
 });
 

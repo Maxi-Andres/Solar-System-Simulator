@@ -86,6 +86,9 @@ describe('the ground as it is', () => {
     expect(TERRAIN_SITES.map((site) => site.id)).toEqual([
       'gale',
       'jezero',
+      'spirit',
+      'opportunity',
+      'insight',
       'apollo-11',
       'apollo-12',
       'apollo-14',
@@ -100,7 +103,11 @@ describe('the ground as it is', () => {
     // Curiosity's landing, Bradbury, and Perseverance's, Octavia E. Butler.
     expect(terrainSiteAt('mars', -4.5895, 137.4417)?.id).toBe('gale');
     expect(terrainSiteAt('mars', 18.4446, 77.4509)?.id).toBe('jezero');
-    expect(terrainSiteAt('mars', 4.5, 135.6)).toBeNull(); // InSight
+    // Spirit at Troy, Opportunity's last stop, InSight; Phoenix has no terrain model.
+    expect(terrainSiteAt('mars', -14.6076, 175.529)?.id).toBe('spirit');
+    expect(terrainSiteAt('mars', -2.3344, 354.651)?.id).toBe('opportunity');
+    expect(terrainSiteAt('mars', 4.502384, 135.623447)?.id).toBe('insight');
+    expect(terrainSiteAt('mars', 68.2188, 234.2508)).toBeNull();
     expect(terrainSiteAt('moon', -4.7, 137.4)).toBeNull();
     // Tranquility Base, Chang'e 4 on the far side; Chang'e 5 has no terrain model.
     expect(terrainSiteAt('moon', 0.67416, 23.47314)?.id).toBe('apollo-11');

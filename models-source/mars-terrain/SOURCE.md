@@ -38,3 +38,32 @@ https://astrogeology.usgs.gov/search/map/mars_mgs_mola_mex_hrsc_blended_dem_glob
   https://astrogeology.usgs.gov/search/map/Mars/Mars2020/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first
 
 HiRISE: NASA/JPL-Caltech/University of Arizona. CTX: NASA/JPL-Caltech/MSSS.
+
+## Spirit, Opportunity and InSight
+
+`hirise.mjs` cuts a box 2.5 km every way about each -- inside the terrain model's strip, so
+Spirit's is narrower to the east -- as `../moon-terrain/build.mjs` does on the Moon: heights
+every 10 m, each the mean of the model's 1 m points about it, and the orthophoto at 1.22 m a
+pixel. Where the strip ends inside the box, the global blend's heights stand in, brought to the
+model's level by their mean difference, and the photo fades into the planet's map over 150 m.
+The ground about each box is the same global blend, each point the mean of its 200 m pixels.
+
+The terrain models are read from the HiRISE archive 32 MB at a time. Their orthophotos are JPEG
+2000, which Node cannot read: download each `<name>.JP2` and `<name>.LBL` into a folder of their
+own, decode each with `python -I jp2raw.py <name>.JP2 <name>.raw` (Pillow, with OpenJPEG), then
+`node hirise.mjs all <that folder> <out>`.
+
+All from the HiRISE team (McEwen et al. 2007; Kirk et al. 2008), NASA/JPL-Caltech/University of
+Arizona, https://hirise.lpl.arizona.edu/PDS/DTM/ -- the orthophoto is the `RED_C` one, the
+image's red band at the model's 1 m, made the colour of the map the app draws Mars with
+(`mars-photometric.jpg`) about the box, its 5 x 5 pixels there, so it meets the map it fades
+into:
+
+- Spirit, at Troy beside Home Plate in the Columbia Hills: `DTEEC_001513_1655_001777_1650_U01`,
+  orthophoto `PSP_001513_1655_RED_C_01_ORTHO` (2006).
+- Opportunity, in Perseverance Valley on Endeavour crater's western rim:
+  `DTEEC_018701_1775_018846_1775_U01`, orthophoto `ESP_018701_1775_RED_C_01_ORTHO` (2010).
+- InSight, on Elysium Planitia: `DTEEC_037262_1845_036761_1845_U01`, orthophoto
+  `ESP_037262_1845_RED_C_01_ORTHO` (2014, taken to choose its landing site, so the lander is not
+  in it). A gap between two of the camera's detectors runs north-south east of the lander; the
+  planet's map shows there.

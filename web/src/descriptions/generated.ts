@@ -468,10 +468,39 @@ function moonGround(id: string): string {
   );
 }
 
+/**
+ * Spirit's, Opportunity's and InSight's, from the HiRISE team's terrain models
+ * (models-source/mars-terrain/hirise.mjs): the model's product and the orthophoto's image.
+ */
+const HIRISE_GROUND: Readonly<Record<string, readonly [string, string, string]>> = {
+  spirit: ['DTEEC_001513_1655_001777_1650_U01', 'PSP_001513_1655', 'site-spirit'],
+  opportunity: ['DTEEC_018701_1775_018846_1775_U01', 'ESP_018701_1775', 'site-opportunity'],
+  insight: ['DTEEC_037262_1845_036761_1845_U01', 'ESP_037262_1845', 'insight'],
+};
+
+function hiriseGround(id: string): string {
+  const site = TERRAIN_SITES.find((candidate) => candidate.id === id)!;
+  const [model, image] = HIRISE_GROUND[id]!;
+  const ns = (lat: number): string => `${Math.abs(lat).toFixed(3)}° ${lat < 0 ? 'S' : 'N'}`;
+  const ew = (lon: number): string => (lon > 180 ? `${(360 - lon).toFixed(3)}° W` : `${lon.toFixed(3)}° E`);
+  const kmPerDeg = (3396.19 * Math.PI) / 180;
+  const heightKm = (site.latMaxDeg - site.latMinDeg) * kmPerDeg;
+  const widthKm =
+    (site.lonMaxDeg - site.lonMinDeg) * kmPerDeg * Math.cos((((site.latMinDeg + site.latMaxDeg) / 2) * Math.PI) / 180);
+  return (
+    `Within the box from ${ns(site.latMinDeg)} to ${ns(site.latMaxDeg)} and ${ew(site.lonMinDeg)} to ${ew(site.lonMaxDeg)}, ` +
+    `${widthKm.toFixed(1)} by ${heightKm.toFixed(1)} km, the ground is drawn as it is: its heights every 10 m, from the ` +
+    `HiRISE team's terrain model ${model}, made from a stereo pair of its images, 1 m apart; over them the ` +
+    `orthophoto made with it from HiRISE image ${image}, about 1.2 m a pixel. Its red band alone, coloured with the ` +
+    "planet's own map. Where the model's strip ends inside the box, the global heights and the planet's map stand in."
+  );
+}
+
 const GROUND_AS_IT_IS: Partial<Record<string, string>> = {
   curiosity: GALE_GROUND,
   perseverance: JEZERO_GROUND,
   ingenuity: JEZERO_GROUND,
+  ...Object.fromEntries(Object.entries(HIRISE_GROUND).map(([id, [, , body]]) => [body, hiriseGround(id)])),
   ...Object.fromEntries(Object.keys(MOON_GROUND).map((id) => [`site-${id}`, moonGround(id)])),
 };
 

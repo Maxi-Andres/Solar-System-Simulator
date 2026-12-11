@@ -46,9 +46,11 @@ import { ringFlatRadianceFactor, ringShadowSettings, ringStripTexture } from './
 import { applyRingShadow, type RingShadowUniforms } from './ringShadow.ts';
 import {
   applyEclipseShadow,
+  eclipseCraftShape,
   EclipseSelector,
   mayShadow,
   occludingRadiusKm,
+  releaseCraftEclipse,
   type EclipseUniforms,
 } from './eclipseShadow.ts';
 import { LIGHTING } from './shading.ts';
@@ -388,6 +390,11 @@ interface BodyHandles {
   craftShape: THREE.Object3D | null;
   craftShapeRequested: boolean;
   /**
+   * The shadow its planet throws on the craft's model or box -- a rover at night, a satellite
+   * behind its planet -- once it has one. See eclipseCraftShape.
+   */
+  craftEclipse: EclipseSelector | null;
+  /**
    * The on-screen radius above which the shape is drawn, from its triangles, worked out
    * once as it arrives. See shapeShownPx.
    */
@@ -436,8 +443,10 @@ function requestCraftShape(handle: BodyHandles, shape: CraftShape, pixelRadius: 
   handle.craftShapeRequested = true;
 
   // The size it is drawn from is settled here, once: the frame loop compares a number.
-  const attach = (object: THREE.Object3D, triangles: number): void => {
+  const attach = (object: THREE.Object3D, triangles: number, shared: boolean): void => {
     object.visible = false;
+    handle.craftEclipse ??= new EclipseSelector();
+    eclipseCraftShape(object, handle.craftEclipse.uniforms, shared);
     handle.group.add(object);
     handle.craftShape = object;
     handle.craftShapeShownPx = shapeShownPx(triangles);
@@ -446,7 +455,7 @@ function requestCraftShape(handle: BodyHandles, shape: CraftShape, pixelRadius: 
   if (shape.model === null) {
     if (shape.boxM !== null) {
       const box = craftBox(shape.boxM);
-      attach(box, countTriangles(box));
+      attach(box, countTriangles(box), false);
     }
     return;
   }
@@ -458,7 +467,7 @@ function requestCraftShape(handle: BodyHandles, shape: CraftShape, pixelRadius: 
         releaseCraftModel(model);
         return;
       }
-      attach(object, craftModelTriangles(model));
+      attach(object, craftModelTriangles(model), true);
     })
     .catch((error: unknown) => {
       handle.craftShapeRequested = false;
@@ -509,6 +518,7 @@ function releaseUnusedDetail(handle: BodyHandles, nowMs: number): void {
 
   if (handle.craftShape !== null && detailExpired(handle.craftShapeWantedAt, nowMs)) {
     handle.group.remove(handle.craftShape);
+    releaseCraftEclipse(handle.craftShape);
     const model = (handle.definition.mission?.shape as CraftShape | undefined)?.model ?? null;
     if (model === null) {
       // A box is this craft's alone.
@@ -1095,6 +1105,7 @@ export function SolarSystem({
         ringRequested: false,
         craftShape: null,
         craftShapeRequested: false,
+        craftEclipse: null,
         craftShapeShownPx: SHAPE_SHOWN_PX,
         craftShapeWantedAt: -Infinity,
         texturesWantedAt: -Infinity,
@@ -1800,6 +1811,51 @@ export function SolarSystem({
                 );
               }
             }
+          }
+        }
+      }
+
+      // A craft's model in its planet's shadow: a rover at night, a satellite behind Earth.
+      // Its planet, and that planet's own planet for a craft about a moon, are offered as
+      // occluders, from the craft's place. On the ground it is a hair inside the occluding
+      // sphere, which then covers half its sky: the Sun is hidden as it sets. See
+      // eclipseCraftShape.
+      const craftEclipse = handle.craftEclipse;
+      if (craftEclipse !== null && handle.craftShape !== null) {
+        craftEclipse.uniforms.uEclipseCount.value = 0;
+        if (handle.craftShape.visible && sun !== undefined) {
+          const here = rebased.positionKm;
+          const frameVx = focusInRoot?.velocity.x ?? 0;
+          const frameVy = focusInRoot?.velocity.y ?? 0;
+          const frameVz = focusInRoot?.velocity.z ?? 0;
+          craftEclipse.begin(
+            0,
+            sun.positionKm.x - here.x,
+            sun.positionKm.y - here.y,
+            sun.positionKm.z - here.z,
+            sun.velocityKmS.x + frameVx,
+            sun.velocityKmS.y + frameVy,
+            sun.velocityKmS.z + frameVz,
+            sunRadiusKm,
+            KM_PER_UNIT,
+          );
+          craftEclipse.uniforms.uEclipseCentre.value.copy(handle.group.position);
+          let occluderId = handle.definition.parent;
+          for (let step = 0; step < 2 && occluderId !== null && occluderId !== 'sun'; step += 1) {
+            const there = snapshot.bodies.get(occluderId);
+            const occluder = store.body(occluderId);
+            if (there !== undefined && occluder.kind !== 'star') {
+              craftEclipse.offer(
+                there.positionKm.x - here.x,
+                there.positionKm.y - here.y,
+                there.positionKm.z - here.z,
+                there.velocityKmS.x + frameVx,
+                there.velocityKmS.y + frameVy,
+                there.velocityKmS.z + frameVz,
+                occludingRadiusKm(occluder),
+              );
+            }
+            occluderId = occluder.parent;
           }
         }
       }

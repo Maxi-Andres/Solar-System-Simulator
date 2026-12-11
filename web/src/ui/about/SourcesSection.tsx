@@ -155,6 +155,13 @@ export const sourcesSection: AboutSection = {
             NASA/GSFC. How each was cut is in models-source/mars-terrain/SOURCE.md.
           </Item>
           <Item>
+            The ground about Spirit, Opportunity and InSight from the <Strong>HiRISE</Strong> team’s terrain
+            models and orthophotos, made from stereo pairs of its images (DTEEC_001513_1655_001777_1650,
+            DTEEC_018701_1775_018846_1775, DTEEC_037262_1845_036761_1845), NASA/JPL-Caltech/University of
+            Arizona, read from the PDS; about them, the same MOLA-HRSC blend. How each was cut is in
+            models-source/mars-terrain/SOURCE.md.
+          </Item>
+          <Item>
             The ground about ten landing sites on the Moon from the <Strong>Lunar Reconnaissance Orbiter
             Camera</Strong>’s NAC elevation models and orthophotos (Henriksen et al., 2017), NASA/GSFC/Arizona
             State University, read from the PDS; about them, the LOLA global elevation model (118 m), NASA/GSFC,

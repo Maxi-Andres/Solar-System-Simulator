@@ -2,7 +2,7 @@ import type { BodyId } from '@sss/tools/types';
 
 /**
  * The ground about the rovers on Mars, as it is: heights and an orthophoto from HiRISE over a
- * box about each rover, and coarser heights about the box from the global MOLA-HRSC blend --
+ * box about each rover and InSight, and coarser heights about the box from the global MOLA-HRSC blend --
  * built by models-source/mars-terrain/build.mjs into web/public/terrain/<site>/.
  *
  * The planet is drawn as a smooth ellipsoid; Gale's floor is 4.5 km below it and Mount Sharp
@@ -32,6 +32,14 @@ export const TERRAIN_SITES: readonly TerrainSite[] = [
   { id: 'gale', host: 'mars', latMinDeg: -4.875, latMaxDeg: -4.556, lonMinDeg: 137.327, lonMaxDeg: 137.478 },
   // Perseverance and Ingenuity, in and west of Jezero crater.
   { id: 'jezero', host: 'mars', latMinDeg: 18.395, latMaxDeg: 18.53, lonMinDeg: 77.19, lonMaxDeg: 77.49 },
+  // Spirit, Opportunity and InSight, 2.5 km about each every way, cut to the HiRISE team's
+  // terrain model there (models-source/mars-terrain/hirise.mjs). Longitudes 0-360 east.
+  // Spirit, at Troy beside Home Plate.
+  { id: 'spirit', host: 'mars', latMinDeg: -14.64978, latMaxDeg: -14.56542, lonMinDeg: 175.48541, lonMaxDeg: 175.55479 },
+  // Opportunity, in Perseverance Valley on Endeavour crater's western rim.
+  { id: 'opportunity', host: 'mars', latMinDeg: -2.37658, latMaxDeg: -2.29222, lonMinDeg: 354.60879, lonMaxDeg: 354.6887 },
+  // InSight, on Elysium Planitia.
+  { id: 'insight', host: 'mars', latMinDeg: 4.46021, latMaxDeg: 4.54456, lonMinDeg: 135.58114, lonMaxDeg: 135.66575 },
   // The Moon's landing sites the LRO camera team modelled, 2.5 km about each every way, cut to
   // the model (models-source/moon-terrain). Longitudes 0-360 east, as the sites'.
   // Apollo 11.

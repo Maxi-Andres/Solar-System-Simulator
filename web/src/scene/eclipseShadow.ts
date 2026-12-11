@@ -601,3 +601,59 @@ export function applyEclipseShadow(
   material.customProgramCacheKey = () => `${previousKey}|eclipse`;
   material.needsUpdate = true;
 }
+
+/** Whether a material is lit by the scene's lights through the point light hook. */
+function litByPointLight(material: THREE.Material): material is THREE.MeshStandardMaterial {
+  const flags = material as Partial<
+    Record<'isMeshStandardMaterial' | 'isMeshPhongMaterial' | 'isMeshLambertMaterial', boolean>
+  >;
+  return flags.isMeshStandardMaterial === true || flags.isMeshPhongMaterial === true || flags.isMeshLambertMaterial === true;
+}
+
+/**
+ * Teaches a craft's model or box to be eclipsed: a rover at night, the planet between it and
+ * the Sun, or a satellite in its planet's shadow, lit by nothing.
+ *
+ * The scene's one light is a point at the Sun, and nothing in three.js stands in its way: a
+ * craft's model was lit as in full sunlight on the night side of its planet. So its lit
+ * materials take the same per-fragment shadow as the bodies, with uniforms of the craft's own,
+ * the craft's planet the occluder.
+ *
+ * A model's copies share their materials (craftModels.ts) and each craft needs its own
+ * uniforms, so with `ownMaterials` each lit material is cloned for this copy -- its textures
+ * still shared -- and the clones are kept to be freed by `releaseCraftEclipse`. A box is the
+ * craft's alone, and is patched as it is.
+ */
+export function eclipseCraftShape(root: THREE.Object3D, uniforms: EclipseUniforms, ownMaterials: boolean): void {
+  // One clone for each material, however many meshes of the copy wear it.
+  const made = new Map<THREE.Material, THREE.Material>();
+  const own = (material: THREE.Material): THREE.Material => {
+    if (!litByPointLight(material)) {
+      return material;
+    }
+    let lit = made.get(material);
+    if (lit === undefined) {
+      lit = ownMaterials ? material.clone() : material;
+      applyEclipseShadow(lit as THREE.MeshStandardMaterial, uniforms);
+      made.set(material, lit);
+    }
+    return lit;
+  };
+  root.traverse((node) => {
+    const drawn = node as THREE.Mesh;
+    if (drawn.material === undefined) {
+      return;
+    }
+    drawn.material = Array.isArray(drawn.material) ? drawn.material.map(own) : own(drawn.material);
+  });
+  root.userData['eclipseMaterials'] = ownMaterials ? [...made.values()] : [];
+}
+
+/** Frees the materials `eclipseCraftShape` cloned for a copy; its textures stay with the model. */
+export function releaseCraftEclipse(root: THREE.Object3D): void {
+  const clones = root.userData['eclipseMaterials'] as THREE.Material[] | undefined;
+  for (const material of clones ?? []) {
+    material.dispose();
+  }
+  root.userData['eclipseMaterials'] = [];
+}
