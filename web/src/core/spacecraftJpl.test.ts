@@ -56,11 +56,13 @@ const CAPTURES: readonly Capture[] = [
     position: [1.491404711189913e8, 1.228975739150172e7, 1.248517280818336e4],
   },
   {
+    // Recaptured 2026-12-11: the flyby flown, its trajectory reconstructed, passed 9,603 km from
+    // the centre a minute earlier than the 9,619 km predicted in September.
     id: 'europa-clipper',
-    note: 'Earth flyby, closest approach 9,619 km from the centre',
+    note: 'Earth flyby, closest approach 9,603 km from the centre',
     from: 'ssb',
-    jd: 2461378.3447338,
-    position: [4.715401553006688e7, 1.389449977706659e8, 3.046517252914608e3],
+    jd: 2461378.3439965,
+    position: [4.715604367321502e7, 1.389434869499766e8, 2.914175963141024e3],
   },
   {
     id: 'parker-solar-probe',
