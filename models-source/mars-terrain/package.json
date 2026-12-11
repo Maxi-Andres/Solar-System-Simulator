@@ -1,0 +1,10 @@
+{
+  "name": "mars-terrain-build",
+  "private": true,
+  "description": "Builds web/public/terrain/<site>/: the ground about Curiosity and Perseverance from USGS's HiRISE elevation models and orthophoto mosaics. node build.mjs <site> <out dir>",
+  "type": "module",
+  "dependencies": {
+    "geotiff": "^2.1.3",
+    "sharp": "^0.34.1"
+  }
+}

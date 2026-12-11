@@ -7,6 +7,7 @@ import { namedSatelliteBodyId } from '../core/satelliteBodies.ts';
 import { PARSEC_KM } from '../core/stars3d.ts';
 import { structureOf } from '../core/structures.ts';
 import { remnantOf, remnantRadiusKm, type SupernovaRemnant } from '../core/supernovaRemnants.ts';
+import { BLEND_M, FLAT_AT_DEG, FLAT_FROM_DEG } from '../core/terrain.ts';
 import { NAMED_WINDOW_DAYS } from '../core/satellites.ts';
 import { ESA_MODEL_CREDIT, MODEL_REQUEST_PX } from '../scene/craftModels.ts';
 import { drawnTexture } from '../scene/drawnTexture.ts';
@@ -266,16 +267,28 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
               'where that flight ended ever since.'
             : `At its published coordinates, ${Math.abs(site.latitudeDeg)}° ${site.latitudeDeg < 0 ? 'S' : 'N'}, ` +
             `${site.longitudeDeg}° E, planetocentric; it has not moved since it landed.`) +
-        ' It is placed on its planet’s reference ellipsoid and turned every frame by the same IAU rotation the planet is ' +
+        (GROUND_AS_IT_IS[body.id] === undefined
+          ? ' It is placed on its planet’s reference ellipsoid'
+          : ' It is placed on the ground as it is, below, raised off its planet’s reference ellipsoid,') +
+        ' and turned every frame by the same IAU rotation the planet is ' +
         `drawn with, so it cannot drift off its ground. It is there from its landing on ${dateInWords(Date.parse(site.landingUtc) / 86_400_000 + 2440587.5)}.`,
     });
+    const patch =
+      'The planet is drawn as a sphere of flat faces that sag kilometres inside the ellipsoid, so within ' +
+      `${PATCH_SHOWN_KM} km of the craft a patch of the true ellipsoid ${PATCH_HALF_WIDTH_DEG * 2}° across is drawn under it, ` +
+      'with the same map and the same light.';
+    const asItIs = GROUND_AS_IT_IS[body.id];
     points.push({
       title: 'The ground under it',
       text:
-        'The ellipsoid itself, with no terrain: real ground is above or below it. The planet is drawn as a sphere of flat ' +
-        'faces that sag kilometres inside the ellipsoid, so within ' +
-        `${PATCH_SHOWN_KM} km of the craft a patch of the true ellipsoid ${PATCH_HALF_WIDTH_DEG * 2}° across is drawn under it, ` +
-        'with the same map and the same light.',
+        asItIs === undefined
+          ? `The ellipsoid itself, with no terrain: real ground is above or below it. ${patch}`
+          : `${asItIs} The craft stands on it. About the box the ground is drawn from the global blend of MOLA's and ` +
+            "HRSC's elevation models, every 600 m, and the box's own heights are blended into it over their last " +
+            `${BLEND_M} m. The planet is drawn as a smooth ellipsoid, so all of it is drawn relative to the box's mean ` +
+            `height, which is put on the ellipsoid, and brought down to the ellipsoid between ${FLAT_FROM_DEG}° and ` +
+            `${FLAT_AT_DEG}° from the box's middle. ${patch} ` +
+            'The ground is loaded when the camera comes within that distance.',
     });
   } else if (body.horizonsId !== '') {
     const about =
@@ -376,14 +389,14 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
       points.push({
         title: 'Its tracks',
         text:
-          'In the Trails layer: a white line through every place it has landed so far, draped on the ellipsoid. It joins ' +
+          `In the Trails layer: a white line through every place it has landed so far, draped on ${drapedOn(body)}. It joins ` +
           'where the flights ended; it flew its own way between them.',
       });
     } else if (site.kind === 'traverse') {
       points.push({
         title: 'Its tracks',
         text:
-          'In the Trails layer: a white line through every stop so far, draped on the ellipsoid. It joins where the drives ended; the drives ' +
+          `In the Trails layer: a white line through every stop so far, draped on ${drapedOn(body)}. It joins where the drives ended; the drives ` +
           'themselves went their own way between them.',
       });
     }
@@ -401,6 +414,30 @@ function craftFromData(body: BodyDefinition, coverage: Coverage | null): Descrip
   }
 
   return points;
+}
+
+/**
+ * The rovers whose ground is drawn as it is (core/terrain.ts), and where it comes from: see
+ * models-source/mars-terrain/SOURCE.md.
+ */
+const GALE_GROUND =
+  'Within the box from 4.556° to 4.875° S and 137.327° to 137.478° E, 18.9 by 8.9 km about its drives, the ground is ' +
+  'drawn as it is: its heights every 20 m, from USGS’s merged elevation model of Gale crater (HiRISE, CTX and HRSC, ' +
+  'tied to MOLA; Calef and Parker, 2016), and over them the colour mosaic of HiRISE’s images, about 5 m a pixel.';
+const JEZERO_GROUND =
+  'Within the box from 18.395° to 18.530° N and 77.19° to 77.49° E, 16.9 by 8 km, the ground is drawn as it is: its ' +
+  'heights every 20 m, from the elevation model USGS made of HiRISE’s images for Perseverance’s landing, and west of ' +
+  'where that ends, past the crater’s rim, from the CTX one made with it; over them HiRISE’s mosaic, about 4 m a ' +
+  'pixel, and CTX’s west of it. HiRISE’s is its red band alone, coloured with the planet’s own map there.';
+const GROUND_AS_IT_IS: Partial<Record<string, string>> = {
+  curiosity: GALE_GROUND,
+  perseverance: JEZERO_GROUND,
+  ingenuity: JEZERO_GROUND,
+};
+
+/** What a craft's tracks lie on. */
+function drapedOn(body: BodyDefinition): string {
+  return GROUND_AS_IT_IS[body.id] === undefined ? 'the ellipsoid' : 'the ground as it is, within its box';
 }
 
 // ---------------------------------------------------------------------------------------

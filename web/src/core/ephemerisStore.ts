@@ -25,6 +25,7 @@ import { interpolateState } from './hermite.ts';
 import { propagate } from './kepler.ts';
 import { joinPathPieces, pieceIndexAt } from './pathPieces.ts';
 import { stopIndexAt, surfaceState } from './surface.ts';
+import { terrainLiftM, type Terrain } from './terrain.ts';
 import { ZERO, type StateVector, type Vec3 } from './vec3.ts';
 
 /**
@@ -264,6 +265,8 @@ export class EphemerisStore {
   readonly #surfaces = new Map<BodyId, SurfaceTrack>();
   readonly #surfacesPending = new Map<BodyId, Promise<void>>();
   readonly #surfacesFailedAt = new Map<BodyId, number>();
+  /** The ground about the rovers, once each site's has arrived: see terrain.ts. */
+  readonly #terrains: Terrain[] = [];
   /**
    * Goes up whenever an answer of localState may have changed for the same instant: a
    * chunk, a path or a surface track arriving, bodies added or taken away. Chunks land
@@ -676,12 +679,39 @@ export class EphemerisStore {
       return null;
     }
     const { track, index } = stop;
+    const latitudeDeg = track.latitudeDeg[index]!;
+    const longitudeDeg = track.longitudeDeg[index]!;
     return surfaceState(
       this.body(track.host),
-      track.latitudeDeg[index]!,
-      track.longitudeDeg[index]!,
+      latitudeDeg,
+      longitudeDeg,
       jd,
+      this.groundLiftKm(track.host, latitudeDeg, longitudeDeg),
     );
+  }
+
+  /** A site's ground, arrived: the craft on it stand on it from now. */
+  addTerrain(terrain: Terrain): void {
+    if (!this.#terrains.includes(terrain)) {
+      this.#terrains.push(terrain);
+      this.#bump();
+    }
+  }
+
+  /** The ground arrived about a place, or null. */
+  terrainAt(host: BodyId, latitudeDeg: number, longitudeDeg: number): Terrain | null {
+    for (const terrain of this.#terrains) {
+      if (terrain.host === host && terrainLiftM(terrain, latitudeDeg, longitudeDeg) !== null) {
+        return terrain;
+      }
+    }
+    return null;
+  }
+
+  /** How far above its ellipsoid the ground is drawn at a place, km: 0 where none has arrived. */
+  groundLiftKm(host: BodyId, latitudeDeg: number, longitudeDeg: number): number {
+    const terrain = this.terrainAt(host, latitudeDeg, longitudeDeg);
+    return terrain === null ? 0 : terrainLiftM(terrain, latitudeDeg, longitudeDeg)! / 1000;
   }
 
   /** How a spacecraft's trajectory was cut, and where it jumps; null for anything else. */

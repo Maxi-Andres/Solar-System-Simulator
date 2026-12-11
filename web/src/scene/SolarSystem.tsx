@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { SPHERE_SEGMENTS } from '../core/drawnSphere.ts';
 import type { EphemerisStore } from '../core/ephemerisStore.ts';
 import type { LightingMode } from '../state/store.ts';
+import { terrainSiteAt } from '../core/terrain.ts';
 import type { SimClock } from '../core/time.ts';
 import { stateToOsculatingElements } from '../core/kepler.ts';
 import {
@@ -117,6 +118,7 @@ import { useStoreVersion } from '../core/useStoreVersion.ts';
 import { labelsShown } from './labelBoard.ts';
 import { headingDirection, surfaceFrame } from '../core/surface.ts';
 import { PATCH_SHOWN_KM, SurfaceGround } from './surfaceGround.ts';
+import { requestTerrain } from './terrainMesh.ts';
 import {
   angularRadiusPixels,
   focusOrbitOpacity,
@@ -1603,6 +1605,17 @@ export function SolarSystem({
             );
             handle.group.add(handle.surfaceGround.object);
           }
+          // The ground as it is, where there is some (terrain.ts): asked for once the patch
+          // is drawn, and stood on from when it arrives.
+          const lat = stop.track.latitudeDeg[stop.index]!;
+          const lon = stop.track.longitudeDeg[stop.index]!;
+          const terrain = store.terrainAt(site.host, lat, lon);
+          if (terrain === null && distanceKm < PATCH_SHOWN_KM) {
+            const terrainSite = terrainSiteAt(site.host, lat, lon);
+            if (terrainSite !== null) {
+              requestTerrain(terrainSite, host.definition, store);
+            }
+          }
           handle.surfaceGround.object.quaternion.copy(host.mesh.quaternion);
           handle.surfaceGround.update(
             stop.index,
@@ -1610,6 +1623,7 @@ export function SolarSystem({
             distanceKm < PATCH_SHOWN_KM,
             showTrails && satellite > 0.005,
             satellite,
+            terrain,
           );
         }
       }

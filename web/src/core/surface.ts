@@ -93,15 +93,18 @@ export function surfaceFrame(
 
 /**
  * The craft's state relative to its host's centre: where the ground is, and how fast
- * the planet's spin carries it -- 239 m/s at Curiosity's latitude.
+ * the planet's spin carries it -- 239 m/s at Curiosity's latitude. `liftKm` raises it above
+ * the ellipsoid, onto the ground drawn there (terrain.ts).
  */
 export function surfaceState(
   host: BodyDefinition,
   latitudeDeg: number,
   longitudeDeg: number,
   jd: number,
+  liftKm = 0,
 ): StateVector {
-  const { positionKm } = surfaceFrame(host, latitudeDeg, longitudeDeg, jd);
+  const frame = surfaceFrame(host, latitudeDeg, longitudeDeg, jd);
+  const positionKm = liftKm === 0 ? frame.positionKm : add(frame.positionKm, scale(frame.up, liftKm));
   const rateRadPerSecond = ((host.rotation?.rotationRateDegPerDay ?? 0) * DEG) / SECONDS_PER_DAY;
   const omega = scale(poleDirection(jd, host), rateRadPerSecond);
   return { position: positionKm, velocity: cross(omega, positionKm) };

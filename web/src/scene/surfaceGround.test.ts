@@ -137,7 +137,8 @@ describe('SurfaceGround', () => {
       sol: [0, 1],
     };
     const ground = new SurfaceGround(mars, track, new THREE.MeshBasicMaterial());
-    const patch = ground.object.children[0] as THREE.Mesh;
+    // The patch hangs from the group of what is relative to the ellipsoid below the craft.
+    const patch = ground.object.children[0]!.children[0] as THREE.Mesh;
     ground.update(0, 180, true, true, 1);
     const first = patch.geometry;
     ground.update(0, 180, false, true, 0.5);

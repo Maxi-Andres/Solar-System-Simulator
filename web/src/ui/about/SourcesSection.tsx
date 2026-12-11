@@ -147,6 +147,14 @@ export const sourcesSection: AboutSection = {
             MER Analyst’s Notebook, PDS Geosciences Node, Washington University in St. Louis.
           </Item>
           <Item>
+            The ground about Curiosity and Perseverance from <Strong>USGS Astrogeology</Strong>’s mosaics: in Gale,
+            the MSL Gale merged elevation model and HiRISE colour orthophoto (Calef and Parker, 2016); at Jezero,
+            the Mars 2020 Terrain Relative Navigation HiRISE and CTX elevation models and orthophotos (Fergason
+            et al., CC0); about both, the Mars HRSC MOLA Blended DEM (Fergason, Hare and Laura, 2018). HiRISE:
+            NASA/JPL-Caltech/University of Arizona; CTX: NASA/JPL-Caltech/MSSS; HRSC: ESA/DLR/FU Berlin; MOLA:
+            NASA/GSFC. How each was cut is in models-source/mars-terrain/SOURCE.md.
+          </Item>
+          <Item>
             Aurora forecast: <Strong>NOAA Space Weather Prediction Center</Strong>, OVATION Prime, public domain
             (a work of the U.S. Government), https://www.swpc.noaa.gov/products/aurora-30-minute-forecast.
           </Item>

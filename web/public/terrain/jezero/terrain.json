@@ -1,0 +1,25 @@
+{
+  "site": "jezero",
+  "latMinDeg": 18.395,
+  "latMaxDeg": 18.53,
+  "lonMinDeg": 77.19,
+  "lonMaxDeg": 77.49,
+  "rows": 401,
+  "columns": 844,
+  "heightMinM": -2638,
+  "heightStepM": 0.1,
+  "orthoWidth": 4096,
+  "orthoHeight": 1943,
+  "orthoColour": false,
+  "sources": {
+    "heights": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_DTM_MOLAtopography_DeltaGeoid_1m_Eqc_latTs0_lon0_blend40.tif",
+    "heightsFill": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/CTX/JEZ_ctx_B_soc_008_DTM_MOLAtopography_DeltaGeoid_20m_Eqc_latTs0_lon0.tif",
+    "ortho": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/HiRISE/JEZ_hirise_soc_006_orthoMosaic_25cm_Eqc_latTs0_lon0_first.tif",
+    "orthoFill": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/CTX/JEZ_ctx_B_soc_008_orthoMosaic_6m_Eqc_latTs0_lon0.tif",
+    "context": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/HRSC_MOLA_Blend/Mars_HRSC_MOLA_BlendDEM_Global_200mp_v2.tif"
+  },
+  "contextLatMaxDeg": 19.7125,
+  "contextLonMinDeg": 76.09,
+  "contextStepDeg": 0.01,
+  "contextSide": 251
+}

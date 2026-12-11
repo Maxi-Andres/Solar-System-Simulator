@@ -1,0 +1,23 @@
+{
+  "site": "gale",
+  "latMinDeg": -4.875,
+  "latMaxDeg": -4.556,
+  "lonMinDeg": 137.327,
+  "lonMaxDeg": 137.478,
+  "rows": 946,
+  "columns": 447,
+  "heightMinM": -4530,
+  "heightStepM": 0.1,
+  "orthoWidth": 1932,
+  "orthoHeight": 4096,
+  "orthoColour": true,
+  "sources": {
+    "heights": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_DEM_Mosaic_1m_v3.tif",
+    "ortho": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/MSL/MSL_Gale_HiRISE-LRGB_78quads_sharp_cog.tif",
+    "context": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars/HRSC_MOLA_Blend/Mars_HRSC_MOLA_BlendDEM_Global_200mp_v2.tif"
+  },
+  "contextLatMaxDeg": -3.4655000000000005,
+  "contextLonMinDeg": 136.1525,
+  "contextStepDeg": 0.01,
+  "contextSide": 251
+}
