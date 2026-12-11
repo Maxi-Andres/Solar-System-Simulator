@@ -258,6 +258,11 @@ export interface FictionStarRecord extends FictionBase {
   readonly temperatureK: FictionValue;
   readonly radiusSun: FictionValue;
   readonly massSun: FictionValue;
+  /**
+   * Where in its square, light years east and north of its middle: for a system that shares its
+   * square with another (Hoth and Bespin), so the two are not one point.
+   */
+  readonly withinSquare?: { readonly eastLy: FictionValue; readonly northLy: FictionValue };
   /** A companion: held this far from the star it is with, its own slow orbit not drawn. */
   readonly companionOf?: { readonly id: string; readonly separationAu: FictionValue };
   /**
@@ -692,6 +697,8 @@ export const PALETTE_ALBEDO: Readonly<Record<WorldPalette, number>> = {
   crystal: 0.5,
   barren: 0.12,
   icy: 0.6,
+  // A city's dark roofs under some cloud.
+  ecumenopolis: 0.15,
 };
 
 /** A world's albedo where no fiction is drawn over it: a rocky planet with some air, Earth's. */
@@ -1217,6 +1224,7 @@ export function valuesOfEntry(entry: FictionEntry): FictionValue<unknown>[] {
       entry.radiusSun,
       entry.massSun,
       ...(entry.mapSquare === undefined ? [] : [entry.mapSquare]),
+      ...(entry.withinSquare === undefined ? [] : [entry.withinSquare.eastLy, entry.withinSquare.northLy]),
       ...(entry.near === undefined ? [] : [entry.near.distanceLy]),
       ...(entry.companionOf === undefined ? [] : [entry.companionOf.separationAu]),
       ...(entry.blackHole === undefined ? [] : [entry.blackHole.discInnerRs, entry.blackHole.discOuterRs]),

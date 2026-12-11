@@ -9,6 +9,7 @@ import { idSeed } from './seeded.ts';
 import {
   galaxyMapFrame,
   LY_KM,
+  MAP_SQUARE_LY,
   mapSquareLy,
   mapSquarePositionKm,
   PC_KM,
@@ -134,7 +135,39 @@ describe('Star Wars’ bodies', () => {
     }
   });
 
-  it('give the canon’s diameters: 160 km and 200 km', () => {
-    expect(STAR_WARS_STATIONS.map((station) => valueOf(station.lengthM))).toEqual([160_000, 200_000]);
+  it('give the canon’s sizes: the Death Stars 160 km and 200 km across, the Falcon 34.52 m long', () => {
+    expect(STAR_WARS_STATIONS.map((station) => valueOf(station.lengthM))).toEqual([160_000, 200_000, 34.52]);
+  });
+
+  it('put each system at its square of the canon’s map, Hoth and Bespin apart in the one they share', () => {
+    const square = (id: string): string | null => {
+      const star = FICTION_STARS.find((s) => s.id === id);
+      return star?.mapSquare === undefined ? null : valueOf(star.mapSquare);
+    };
+    expect(['tatoo-i', 'alderaan-sun', 'hoth-star', 'darlo', 'coruscant-prime', 'naboo-star', 'priate', 'kashyyyk-star'].map(square)).toEqual([
+      'R-16',
+      'M-10',
+      'K-18',
+      'M-19',
+      'L-9',
+      'O-17',
+      'L-19',
+      'P-9',
+    ]);
+    const hoth = fictionStarPositionKm(FICTION_STARS.find((s) => s.id === 'hoth-star')!)!;
+    const bespin = fictionStarPositionKm(FICTION_STARS.find((s) => s.id === 'bespin-sun')!)!;
+    const apartLy = Math.hypot(hoth.x - bespin.x, hoth.y - bespin.y, hoth.z - bespin.z) / LY_KM;
+    expect(apartLy).toBeGreaterThan(100);
+    expect(apartLy).toBeLessThan(MAP_SQUARE_LY * Math.SQRT2);
+  });
+
+  it('draw Coruscant on the canon’s own orbit, 207 to 251 million km, its star’s mass from its year', () => {
+    const coruscant = STAR_WARS_WORLDS.find((w) => w.id === 'coruscant')!;
+    const a = valueOf(coruscant.orbit.semiMajorAxisKm)!;
+    const e = valueOf(coruscant.orbit.eccentricity)!;
+    expect(a * (1 - e)).toBeCloseTo(207e6, -3);
+    expect(a * (1 + e)).toBeCloseTo(251e6, -3);
+    const mass = valueOf(FICTION_STARS.find((s) => s.id === 'coruscant-prime')!.massSun)!;
+    expect(mass).toBeCloseTo(3.59, 2);
   });
 });

@@ -823,6 +823,223 @@ const LV_223: FictionAbout = {
   ],
 };
 
+/** An image from starwars.com, its size as converted (640 wide at most). */
+function starWarsStill(
+  name: string,
+  size: readonly [number, number],
+  where: 'databank' | 'site',
+  title: string,
+  caption: string,
+  sourceUrl: string,
+): FictionPhoto {
+  const site = where === 'databank' ? STARWARS_DATABANK : { studio: '© Lucasfilm Ltd.', name: 'starwars.com' };
+  return officialStill(name, { ...site, width: size[0], height: size[1] }, title, caption, sourceUrl);
+}
+
+/** What every one of the films' other worlds has invented about it, besides its own line. */
+const SW_WORLDS_INVENTED =
+  'Its star’s kind where the canon gives none, its distance from it — worked out from the canon’s year about that star’s mass — and its orbit’s plane, by a seed; its mass from the gravity the Legends books give, or 1 g where none is given. Its moons are not drawn. The look is this app’s own drawing.';
+
+const TATOOINE_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-tatooine-droids', [640, 480], 'databank', 'Tatooine, as Star Wars (1977) shows it', 'C-3PO and R2-D2 alone in the dunes of the Jundland Wastes.', 'https://www.starwars.com/databank/tatooine'),
+    starWarsStill('sw-tatooine-canyon', [640, 267], 'databank', 'A canyon on Tatooine', 'A robed figure sitting at the mouth of a sandstone canyon, the desert pale beyond.', 'https://www.starwars.com/databank/tatooine'),
+    starWarsStill('sw-tatooine-sandstorm', [640, 480], 'databank', 'Mos Espa in a sandstorm', 'The domes and towers of Mos Espa half lost in blowing sand.', 'https://www.starwars.com/databank/tatooine'),
+  ],
+  story: [
+    'Tatooine is the desert world under two suns where Luke Skywalker grows up and Star Wars (1977) begins; Anakin Skywalker is a slave there in The Phantom Menace (1999). Moisture farmers, Jawas, Tusken Raiders and the Hutts’ gangsters live on it.',
+  ],
+  canon: [
+    'It is 10,465 km across, its year 304 days and its day 23 hours, with three moons and 1% of its surface water; it is the first planet from its two suns, Tatoo I and Tatoo II — the official reference books, as Wookieepedia cites them. On the canon’s map it is in square R-16, the Arkanis sector of the Outer Rim.',
+  ],
+  invented: [
+    GALAXY_PARAGRAPH,
+    'Its suns’ kinds, G1 and G2, the Legends books’; Tatoo II held 0.1 AU from Tatoo I so the two stand some 6° apart in its sky, and Tatooine drawn about Tatoo I alone, not about both, at the distance its year gives. ' + SW_WORLDS_INVENTED,
+  ],
+  reality: [
+    'Planets round two suns are real: Kepler-16b, found in 2011, was nicknamed Tatooine — a cold giant, though. A rocky one has not been found yet; one is thought possible.',
+  ],
+};
+
+const ALDERAAN_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-alderaan-death-star', [640, 290], 'databank', 'Alderaan and the Death Star, as Star Wars (1977) shows them', 'The first Death Star closing on Alderaan, the blue and white planet small beside it.', 'https://www.starwars.com/databank/alderaan'),
+    starWarsStill('sw-alderaan-globe', [640, 360], 'databank', 'Alderaan from space', 'Alderaan’s seas and swirls of cloud, a long, slender starship passing in front of it.', 'https://www.starwars.com/databank/alderaan'),
+    starWarsStill('sw-alderaan-city', [640, 360], 'databank', 'A city on Alderaan', 'White towers by a lake under snow-capped mountains.', 'https://www.starwars.com/databank/alderaan'),
+  ],
+  story: [
+    'Alderaan is Princess Leia’s home world, peaceful and green, a power in the Senate. In Star Wars (1977) Grand Moff Tarkin destroys it with the first Death Star to make an example of it.',
+  ],
+  canon: [
+    'It is 12,500 km across and its year 364 days (Super Graphic, as cited); its day 18 hours by one reference book, 24 by the Legends ones; forests, mountains and plains. On the canon’s map it is in square M-10, the Core Worlds.',
+  ],
+  invented: [
+    GALAXY_PARAGRAPH,
+    'Shown whole, as it was before the film destroys it. Its star, which the canon does not name: “Alderaan’s sun”, like the Sun. ' + SW_WORLDS_INVENTED,
+  ],
+  reality: [
+    'To blow a planet of Earth’s size apart takes as much energy as the Sun gives out in a week, all at once; nothing known comes close.',
+  ],
+};
+
+const HOTH_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-hoth-tauntaun', [640, 360], 'databank', 'Hoth, as The Empire Strikes Back shows it', 'A Rebel on a tauntaun on a ridge of snow.', 'https://www.starwars.com/databank/hoth'),
+    starWarsStill('sw-hoth-walkers', [640, 421], 'site', 'The battle of Hoth, as The Empire Strikes Back shows it', 'Imperial walkers advancing through blowing snow on the Rebels’ trenches.', 'https://www.starwars.com/news/the-meaning-of-weather-in-star-wars'),
+    starWarsStill('sw-hoth-rebel', [640, 480], 'databank', 'On Hoth’s ice', 'A Rebel in cold-weather gear and goggles in the snow.', 'https://www.starwars.com/databank/hoth'),
+  ],
+  story: [
+    'Hoth is the ice world where the Rebels hide in Echo Base at the start of The Empire Strikes Back (1980), until the Empire finds them and its walkers break the base.',
+  ],
+  canon: [
+    'It is “the sixth planet of the Hoth system” (the film); 7,200 km across, its day 23 hours, its year 549 of its own days, 526 standard ones, with three moons; its star pale and blue-white — the official reference books and the junior novelisation, as cited. On the canon’s map it is in square K-18, the Anoat sector, which Bespin shares.',
+  ],
+  invented: [
+    GALAXY_PARAGRAPH,
+    'Its star’s kind: the coolest that is blue-white, 10,000 K and 2.5 suns. Where in K-18 it is, and Bespin: the canon gives only the square, so each is at a spot in it seeded from its name. ' + SW_WORLDS_INVENTED,
+  ],
+  reality: [
+    'Ice worlds are real — Europa, Enceladus. But at a 526-day year about a blue-white star Hoth would get some ten times Earth’s sunlight: its ice could not last.',
+  ],
+};
+
+const DAGOBAH_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-dagobah-swamp', [640, 427], 'databank', 'Dagobah, as The Empire Strikes Back shows it', 'A misty swamp, gnarled trees rising from the water.', 'https://www.starwars.com/databank/dagobah'),
+    starWarsStill('sw-dagobah-x-wing', [640, 360], 'databank', 'Luke’s X-wing in Dagobah’s swamp', 'Luke and R2-D2 beside the X-wing he has crashed in the fog.', 'https://www.starwars.com/databank/dagobah'),
+    starWarsStill('sw-dagobah-yoda', [640, 360], 'databank', 'Yoda on Dagobah', 'Yoda reaching out with the Force, the swamp blue and grey behind him.', 'https://www.starwars.com/databank/dagobah'),
+  ],
+  story: [
+    'Dagobah is the swamp world where Yoda hides after the Jedi fall, and where Luke goes to learn from him in The Empire Strikes Back (1980) and comes back to see him die in Return of the Jedi (1983).',
+  ],
+  canon: [
+    'It is 14,410 km across (Complete Locations, 2016; the Legends books gave 8,900 km), its day 23 hours, its year 341 days, with one moon; the second planet of a dim white star, Darlo — the official reference books, as cited. On the canon’s map it is in square M-19, the Sluis sector.',
+  ],
+  invented: [GALAXY_PARAGRAPH, 'Darlo’s kind: a star a little whiter than the Sun. ' + SW_WORLDS_INVENTED],
+  reality: ['Steaming swamps and forests over much of a planet are what Earth had in the Carboniferous, 300 million years ago.'],
+};
+
+const BESPIN_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-bespin-cloud-city', [640, 360], 'databank', 'Cloud City over Bespin, as The Empire Strikes Back shows it', 'The disc of Cloud City on its stalk above banks of cloud.', 'https://www.starwars.com/databank/cloud-city'),
+    starWarsStill('sw-bespin-cloud-car', [640, 360], 'databank', 'A cloud car over Bespin', 'A twin-pod cloud car flying over the clouds, Cloud City beyond.', 'https://www.starwars.com/databank/bespin'),
+    starWarsStill('sw-bespin-sky', [629, 354], 'databank', 'Bespin’s sky', 'Boba Fett on a landing platform, Bespin’s clouds pink and violet behind him.', 'https://www.starwars.com/databank/bespin'),
+  ],
+  story: [
+    'Bespin is the gas giant where Lando Calrissian runs Cloud City, a mining colony floating in its air; in The Empire Strikes Back (1980) Vader waits there for Han and Leia, freezes Han in carbonite, and fights Luke.',
+  ],
+  canon: [
+    'It is 118,000 km across, its day 12 hours, its year 14 standard years, with two moons; Cloud City is some 16 km across and 59,000 km above its core (Complete Locations, 2016, as cited — that line’s footnote is unclear, so it is shown uncertain). On the canon’s map it is in square K-18, the Anoat sector, which Hoth shares.',
+  ],
+  invented: [
+    GALAXY_PARAGRAPH,
+    'Its star, which the canon does not name: “Bespin’s sun”, like the Sun, about 5.8 AU off. Its mass, 0.6 Jupiters. Where in K-18 it is, a seeded spot. Cloud City is not drawn. ' + SW_WORLDS_INVENTED,
+  ],
+  reality: [
+    'Floating cities have been studied for real for Venus, where some 50 km up the air is near Earth’s pressure and not far off its warmth.',
+  ],
+};
+
+const CORUSCANT_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-coruscant-globe', [640, 640], 'site', 'Coruscant from space', 'Coruscant whole, its night side covered in the lights of one city.', 'https://www.starwars.com/news/star-wars-inside-intel-coruscant'),
+    starWarsStill('sw-coruscant-night', [640, 480], 'databank', 'Coruscant’s night side', 'The planet’s limb against space, its dark face pricked with city lights.', 'https://www.starwars.com/databank/coruscant'),
+    starWarsStill('sw-coruscant-city', [640, 268], 'databank', 'Coruscant’s city', 'Towers and the Jedi Temple to the horizon under a hazy sky.', 'https://www.starwars.com/databank/coruscant'),
+  ],
+  story: [
+    'Coruscant is the capital of the Republic and then of the Empire, one city over the whole planet, seat of the Senate and of the Jedi Temple — at the centre of the prequel films (1999–2005).',
+  ],
+  canon: [
+    'It is 12,240 km across, 207 to 251 million km from its star, its year 365 days, its day 24 hours, with four moons; its star, Coruscant Prime, a blue-white B main-sequence star — the official reference books, as cited. On the canon’s map it is in square L-9, the Core Worlds.',
+  ],
+  invented: [
+    GALAXY_PARAGRAPH,
+    'Here its orbit is the canon’s own; what is worked out is its star’s mass, 3.59 suns, from that orbit and its year by Kepler’s third law — a B star’s, as the canon says — and the star’s temperature and size for that mass. Its plane by a seed, its mass from the Legends books’ 1 g. Its moons are not drawn. Its surface is not this app’s: it is Mateusz Woliński’s (SpatialNeglect) “Coruscant” on Sketchfab, drawn after the films — its city by day, its lights by night and its clouds, the lights given here their amber and a scatter of smaller ones about the great rings.',
+  ],
+  reality: [
+    'A planet built over pole to pole would have to shed its machines’ heat: a trillion people using power as rich countries do now would give off a tenth of the sunlight Earth takes in.',
+  ],
+};
+
+const NABOO_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-naboo-royal-starship', [640, 360], 'databank', 'Naboo from space, as The Phantom Menace shows it', 'The Naboo royal starship, chrome-bright, above the planet’s blue and green limb.', 'https://www.starwars.com/databank/naboo'),
+    starWarsStill('sw-naboo-starfighter', [640, 360], 'databank', 'A Naboo starfighter over Naboo', 'A yellow N-1 starfighter in orbit, the planet below.', 'https://www.starwars.com/databank/naboo'),
+    starWarsStill('sw-naboo-theed', [640, 360], 'databank', 'Theed, Naboo’s capital', 'Theed’s domed palaces and green gardens.', 'https://www.starwars.com/databank/naboo'),
+  ],
+  story: [
+    'Naboo is Padmé Amidala’s green, peaceful home world, and Palpatine’s; the Trade Federation invades it in The Phantom Menace (1999). The Gungans live in its seas.',
+  ],
+  canon: [
+    'It is 12,120 km across, its day 26 hours, its year 312 days; the third planet of a yellow main-sequence star — the official reference books, as cited. On the canon’s map it is in square O-17, the Chommell sector of the Mid Rim.',
+  ],
+  invented: [GALAXY_PARAGRAPH, 'Its star’s kind: like the Sun, as yellow. ' + SW_WORLDS_INVENTED],
+  reality: ['The most Earth-like of them. Rocky worlds Earth’s size in the warm zone of a Sun-like star are thought common; none is known yet.'],
+};
+
+const MUSTAFAR_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-mustafar-globe', [640, 640], 'site', 'Mustafar from space', 'Mustafar whole, dark rock veined with red lava.', 'https://www.starwars.com/news/star-wars-inside-intel-mustafar'),
+    starWarsStill('sw-mustafar-globe-2', [640, 499], 'site', 'Mustafar from space', 'The planet glowing red against black space.', 'https://www.starwars.com/news/5-things-you-might-not-know-about-mustafar'),
+    starWarsStill('sw-mustafar-lava', [640, 360], 'databank', 'Mustafar’s lava, as Revenge of the Sith shows it', 'Rivers of lava between black crags.', 'https://www.starwars.com/databank/mustafar'),
+  ],
+  story: [
+    'Mustafar is the volcanic world where Anakin Skywalker falls to Obi-Wan in Revenge of the Sith (2005) and becomes Darth Vader; Vader later builds his castle there.',
+  ],
+  canon: [
+    'It is 4,200 km across, its day 36 hours, its year 412 of them, with standard gravity and lava over 35% of it; the third planet of its star, Priate, kneaded between the gas giants Jestefad and Lefrani — the official reference books, as cited. On the canon’s map it is in square L-19, the Atravis sector.',
+  ],
+  invented: [GALAXY_PARAGRAPH, 'Priate’s kind, an orange dwarf. The two gas giants are not drawn. ' + SW_WORLDS_INVENTED],
+  reality: [
+    'Lava worlds are real: Io, kneaded by Jupiter, is the most volcanic body known. But standard gravity on a world 4,200 km across would need it three times as dense as Earth.',
+  ],
+};
+
+const KASHYYYK_PAGE: FictionAbout = {
+  kind: 'Star system',
+  photos: [
+    starWarsStill('sw-kashyyyk-canopy', [640, 271], 'databank', 'Kashyyyk’s forests', 'Forest-covered mountains to the horizon under a pale sky.', 'https://www.starwars.com/databank/kashyyyk'),
+    starWarsStill('sw-kashyyyk-beach', [640, 360], 'databank', 'Kachirho on Kashyyyk, as Revenge of the Sith shows it', 'The Wookiee city’s great trees over a beach where its army gathers.', 'https://www.starwars.com/databank/kashyyyk'),
+    starWarsStill('sw-kashyyyk-battle', [640, 273], 'databank', 'The battle of Kashyyyk, as Revenge of the Sith shows it', 'Droid tanks and gunships across the beach, from above.', 'https://www.starwars.com/databank/kashyyyk'),
+  ],
+  story: ['Kashyyyk is the forest world of the Wookiees, Chewbacca’s home; the Clone Wars reach it in Revenge of the Sith (2005), where Yoda fights beside the Wookiees.'],
+  canon: [
+    'It is 12,765 km across, its day 26 hours, its year 381 days, with three moons; its star is named Kashyyyk too — the official reference books, as cited. On the canon’s map it is in square P-9, the Mytaranor sector of the Mid Rim.',
+  ],
+  invented: [GALAXY_PARAGRAPH, 'Its star’s kind, like the Sun. ' + SW_WORLDS_INVENTED],
+  reality: ['Trees kilometres tall cannot be: water cannot be drawn up much more than 130 m, about what Earth’s tallest redwoods reach.'],
+};
+
+const MILLENNIUM_FALCON_PAGE: FictionAbout = {
+  kind: 'Starship',
+  photos: [
+    starWarsStill('sw-falcon-star-destroyers', [640, 355], 'databank', 'The Falcon, as The Empire Strikes Back shows it', 'The Falcon running from Star Destroyers.', 'https://www.starwars.com/databank/millennium-falcon'),
+    starWarsStill('sw-falcon-asteroids', [640, 274], 'site', 'The Falcon in the asteroid field, as The Empire Strikes Back shows it', 'The Falcon weaving among tumbling asteroids.', 'https://www.starwars.com/news/millennium-falcon-essay-jason-fry'),
+    starWarsStill('sw-falcon-hyperspace', [640, 360], 'databank', 'The Falcon into hyperspace, as The Last Jedi shows it', 'The Falcon jumping to lightspeed, the stars streaked into lines about it.', 'https://www.starwars.com/databank/millennium-falcon'),
+    starWarsStill('sw-falcon-death-star-ii', [640, 274], 'databank', 'The Falcon in the second Death Star, as Return of the Jedi shows it', 'The Falcon racing out of the second Death Star’s tunnels ahead of the blast.', 'https://www.starwars.com/databank/millennium-falcon'),
+  ],
+  story: [
+    'The Millennium Falcon is Han Solo’s ship, a battered freighter he won from Lando Calrissian, flown with Chewbacca. In Star Wars (1977) it carries Luke, Obi-Wan and the droids off Tatooine, and at the Battle of Yavin comes back to clear Luke’s run on the Death Star.',
+  ],
+  canon: [
+    'It is 34.52 m long (The Force Awakens: Incredible Cross-Sections, 2015, as Wookieepedia cites it) and 25.61 m wide; Han boasts it made the Kessel Run in less than twelve parsecs (the film).',
+  ],
+  invented: [
+    'Where it is: at Yavin, on the first Death Star’s circle about the giant, 150 km ahead of the station — 70 km clear of its surface — its bow turned toward Yavin 4, the Rebel base. Its shape: NintendObi-Wan’s “Millennium Falcon” on Sketchfab (CC BY 4.0), a remix of Stym’s (CC BY-SA 4.0) with its landing gear taken up — a fan’s model, not Lucasfilm’s.',
+  ],
+  reality: [
+    'A ship of its size could be built; what none can do is cross a galaxy in hours. Light takes some 100,000 years.',
+  ],
+};
+
 const NOSTROMO: FictionAbout = {
   kind: 'Starship',
   photos: [
@@ -2049,6 +2266,16 @@ export const FICTION_ABOUTS: Readonly<Record<FictionAboutKey, FictionAbout>> = {
   'death-star': DEATH_STAR,
   'death-star-ii': DEATH_STAR_II,
   yavin: YAVIN,
+  tatooine: TATOOINE_PAGE,
+  alderaan: ALDERAAN_PAGE,
+  hoth: HOTH_PAGE,
+  dagobah: DAGOBAH_PAGE,
+  bespin: BESPIN_PAGE,
+  coruscant: CORUSCANT_PAGE,
+  naboo: NABOO_PAGE,
+  mustafar: MUSTAFAR_PAGE,
+  kashyyyk: KASHYYYK_PAGE,
+  'millennium-falcon': MILLENNIUM_FALCON_PAGE,
   endor: ENDOR,
   'lv-426': LV_426,
   'lv-223': LV_223,

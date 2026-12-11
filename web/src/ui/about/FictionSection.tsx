@@ -98,10 +98,14 @@ export const fictionSection: AboutSection = {
       </Items>
       <Prose>
         The worlds are drawn here, procedurally, from what each story describes: no studio’s model, texture or
-        artwork is used. Nine ships are models given to the project: the Hail Mary, a fan-made model of the
+        artwork is used. Coruscant alone is a modeller’s: Mateusz Woliński’s (SpatialNeglect) “Coruscant”
+        (Sketchfab, CC BY-NC 4.0), its maps of the city, its lights and its clouds re-encoded, the lights coloured
+        here. Ships drawn from models given to the project: the Hail Mary, a fan-made model of the
         film’s ship; the Death Star, SebastianSosnowski’s “Death Star - Star Wars” (Sketchfab, CC BY-NC-ND 4.0),
         used unchanged; the second Death Star, N8’s “Death Star II” (Sketchfab, CC BY 4.0), adapted — its
-        darkest materials lightened, its textures re-encoded; the Nostromo, doclusifer2’s “Crucero Remolcador
+        darkest materials lightened, its textures re-encoded; the Millennium Falcon, NintendObi-Wan’s
+        “Millennium Falcon” (Sketchfab, CC BY 4.0), a remix of Stym’s “Millennium Falcon” (CC BY-SA 4.0) with
+        its landing gear taken up, its textures re-encoded and its geometry compressed, nothing removed; the Nostromo, doclusifer2’s “Crucero Remolcador
         Nostromo” (Sketchfab, CC BY 4.0); and the Enterprise, LoganRolphh’s “Star trek online | U.S.S. Enterprise
         (Kelvin)” (Sketchfab, CC BY 4.0); Interstellar’s Endurance, devPilot’s “Interstellar | Endurance [High
         Fidelity]”, its Ranger, ReiSakisaka’s “Interstellar Ranger”, and its Lander, Crusty Bread’s “Lander

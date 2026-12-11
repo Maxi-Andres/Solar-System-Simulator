@@ -11,6 +11,7 @@ import { createGate, createHaloRing, createMonolith, createPyramid, createRama, 
 import { createABaoaQu, createSolomon } from './looks/gundam.ts';
 import { DENSE_HAZE, DENSE_HAZE_AIR } from './looks/denseHaze.ts';
 import { DESERT, DESERT_AIR } from './looks/desert.ts';
+import { ECUMENOPOLIS, ECUMENOPOLIS_AIR } from './looks/ecumenopolis.ts';
 import { SCORCHED, SCORCHED_AIR } from './looks/scorched.ts';
 import { INDUSTRIAL, INDUSTRIAL_AIR, OCEAN, TEMPERATE, TEMPERATE_AIR } from './looks/temperate.ts';
 import { createHailMary, type Planetshine, type ShipMode } from './looks/hailMary.ts';
@@ -22,7 +23,8 @@ import { worldMaterial, type Haze, type SurfaceLook, type WorldLook } from './lo
 
 /**
  * The fictional objects' looks (core/fictionLook.ts): the worlds' surfaces our own, procedural,
- * made from what each canon describes -- never a franchise's texture or artwork. The Hail Mary
+ * made from what each canon describes -- never a franchise's texture or artwork; Coruscant's alone
+ * a modeller's maps (looks/ecumenopolis.ts). The Hail Mary
  * is a fan-made model of the ship, given to the project (looks/hailMary.ts).
  *
  * A world's palette is a surface look (looks/), drawn by the shared world shader
@@ -54,6 +56,8 @@ const PALETTE_LOOKS: Partial<Record<WorldPalette, PaletteLook>> = {
   temperate: { surface: TEMPERATE, haze: TEMPERATE_AIR, tintWeight: 0.4 },
   industrial: { surface: INDUSTRIAL, haze: INDUSTRIAL_AIR, tintWeight: 0.4 },
   ocean: { surface: OCEAN, haze: TEMPERATE_AIR, tintWeight: 0.4 },
+  // Coruscant: its maps are a modeller's, not procedural (looks/ecumenopolis.ts).
+  ecumenopolis: { surface: ECUMENOPOLIS, haze: ECUMENOPOLIS_AIR, tintWeight: 0 },
 };
 
 /** A stand-in colour for the palettes without a look yet. */
@@ -72,6 +76,7 @@ const STUB_COLOUR: Record<WorldPalette, string> = {
   barren: '#7a756c',
   icy: '#d0d8e0',
   'ammonia-haze': '#c8b48c',
+  ecumenopolis: '#3a2e30',
 };
 
 /**

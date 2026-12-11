@@ -451,7 +451,23 @@ describe('invented positions', () => {
     // Only Star Wars', whose galaxy the canon never places, and Halo's Soell, which it places only
     // near ε Eridani: every one of them.
     const invented = FICTION.filter((r) => r.position === 'invented');
-    expect(invented.map((r) => r.id).sort()).toEqual(['basis', 'endor', 'forest-moon-of-endor', 'threshold', 'yavin-4', 'yavin-prime']);
+    expect(invented.map((r) => r.id).sort()).toEqual([
+      'alderaan',
+      'basis',
+      'bespin',
+      'coruscant',
+      'dagobah',
+      'endor',
+      'forest-moon-of-endor',
+      'hoth',
+      'kashyyyk',
+      'mustafar',
+      'naboo',
+      'tatooine',
+      'threshold',
+      'yavin-4',
+      'yavin-prime',
+    ]);
     expect(invented.every((r) => r.work.title === 'Star Wars' || r.work.title === 'Halo: Combat Evolved')).toBe(true);
   });
 });

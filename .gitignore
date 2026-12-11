@@ -31,3 +31,5 @@ models-source/the-expanse/rocinante/
 models-source/the-expanse/sources/
 # Over GitHub's 100 MB per-file limit: kept locally only (models-source/doom/SOURCE.md).
 models-source/doom/bfg_10000_doom_eternalcustom_mesh.glb
+# Over 100 MB (100.9 MB): kept locally only (models-source/millennium-falcon/SOURCE.md).
+models-source/millennium-falcon/millennium-falcon.zip

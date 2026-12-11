@@ -26,6 +26,16 @@ export type FictionAboutKey =
   | 'death-star-ii'
   | 'yavin'
   | 'endor'
+  | 'tatooine'
+  | 'alderaan'
+  | 'hoth'
+  | 'dagobah'
+  | 'bespin'
+  | 'coruscant'
+  | 'naboo'
+  | 'mustafar'
+  | 'kashyyyk'
+  | 'millennium-falcon'
   | 'lv-426'
   | 'lv-223'
   | 'nostromo'
@@ -68,6 +78,16 @@ const OWN_PAGES: ReadonlySet<string> = new Set([
   'vulcan',
   'death-star',
   'death-star-ii',
+  'tatooine',
+  'alderaan',
+  'hoth',
+  'dagobah',
+  'bespin',
+  'coruscant',
+  'naboo',
+  'mustafar',
+  'kashyyyk',
+  'millennium-falcon',
   'lv-426',
   'lv-223',
   'nostromo',
@@ -107,6 +127,16 @@ const SYSTEM_PAGES: Readonly<Record<string, FictionAboutKey>> = {
   'endor-ii': 'endor',
   endor: 'endor',
   'forest-moon-of-endor': 'endor',
+  'tatoo-i': 'tatooine',
+  'tatoo-ii': 'tatooine',
+  'alderaan-sun': 'alderaan',
+  'hoth-star': 'hoth',
+  'bespin-sun': 'bespin',
+  darlo: 'dagobah',
+  'coruscant-prime': 'coruscant',
+  'naboo-star': 'naboo',
+  priate: 'mustafar',
+  'kashyyyk-star': 'kashyyyk',
   calpamos: 'lv-426',
   'arrakis-first-moon': 'arrakis',
   'arrakis-second-moon': 'arrakis',
@@ -149,6 +179,16 @@ export const FICTION_ABOUT_NAMES: Readonly<Record<FictionAboutKey, string>> = {
   'death-star-ii': 'Death Star II',
   yavin: 'Yavin system',
   endor: 'Endor system',
+  tatooine: 'Tatooine',
+  alderaan: 'Alderaan',
+  hoth: 'Hoth',
+  dagobah: 'Dagobah',
+  bespin: 'Bespin',
+  coruscant: 'Coruscant',
+  naboo: 'Naboo',
+  mustafar: 'Mustafar',
+  kashyyyk: 'Kashyyyk',
+  'millennium-falcon': 'the Millennium Falcon',
   'lv-426': 'LV-426',
   'lv-223': 'LV-223',
   nostromo: 'Nostromo',

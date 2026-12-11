@@ -235,7 +235,11 @@ export function fictionStarPositionKm(star: FictionStarRecord, store?: Ephemeris
   }
   const square = star.mapSquare === undefined ? null : valueOf(star.mapSquare);
   if (square === null) return null;
-  const at = mapSquarePositionKm(square);
+  const within = star.withinSquare;
+  const at = mapSquarePositionKm(
+    square,
+    within === undefined ? undefined : { east: valueOf(within.eastLy) ?? 0, north: valueOf(within.northLy) ?? 0 },
+  );
   if (star.companionOf === undefined) return at;
   const host = FICTION_STARS.find((other) => other.id === star.companionOf!.id);
   const hostAt = host === undefined ? null : fictionStarPositionKm(host);

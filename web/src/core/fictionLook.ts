@@ -36,7 +36,9 @@ export type WorldPalette =
   /** Airless ice, bright, cracked: an icy moon (Polyphemus' other moons). */
   | 'icy'
   /** Under a crushing, hot ammonia atmosphere, the ground dim beneath it (Erid). */
-  | 'ammonia-haze';
+  | 'ammonia-haze'
+  /** One city over all of it, lit at night (Coruscant): a modeller's maps, not procedural. */
+  | 'ecumenopolis';
 
 export type FictionLook =
   | {
@@ -85,6 +87,7 @@ export type FictionLook =
         | 'blip-a'
         | 'death-star'
         | 'death-star-ii'
+        | 'millennium-falcon'
         | 'nostromo'
         | 'enterprise-kelvin'
         | 'endurance'

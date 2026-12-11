@@ -390,6 +390,16 @@ export class Station {
       const d = normalize(add(add(scale(flank, 0.8), scale(bow, 0.45)), scale(pole, 0.3)));
       return { km: 3 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [pole.x, pole.y, pole.z] } };
     }
+    if (this.mode === 'orbit' && design === 'millennium-falcon') {
+      // A flat ship, its disc in its orbit's plane: from above it at a front three-quarter, on the
+      // side of the plane its star lights -- edge-on it is a line.
+      const bow = normalize(this.offset(this.#lastJd).velocity);
+      const lit = dot(sun, pole) >= 0 ? pole : scale(pole, -1);
+      const across = subtract(sun, scale(pole, dot(sun, pole)));
+      const flank = length(across) > 1e-6 ? normalize(across) : normalize(cross(pole, bow));
+      const d = normalize(add(add(scale(lit, 0.75), scale(bow, 0.5)), scale(flank, 0.45)));
+      return { km: 4 * radiusKm, view: { direction: [d.x, d.y, d.z], up: [lit.x, lit.y, lit.z] } };
+    }
     const side = normalize(cross(pole, sun));
     const turn = ((this.mode === 'hold' ? 70 : 35) * Math.PI) / 180;
     const d = add(scale(sun, Math.cos(turn)), scale(side, Math.sin(turn)));

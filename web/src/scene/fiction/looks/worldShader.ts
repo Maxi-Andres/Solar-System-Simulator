@@ -254,6 +254,12 @@ function fragmentShader(look: SurfaceLook): string {
     return normalize(direction + amount * 1.3 * TEXEL * (w.x * east + w.y * north));
   }
 
+  /**
+   * What the ground gives off of its own, as a share of the star's irradiance: a city's lights
+   * (ecumenopolis.ts). A look's surface() sets it; every other look leaves it black.
+   */
+  vec3 gEmission = vec3(0.0);
+
   ${look.glsl}
 
   /** GGX's distribution and Schlick's Fresnel: the sun's glint on open water. */
@@ -322,6 +328,8 @@ function fragmentShader(look: SurfaceLook): string {
       * (1.0 - exp(-depth * (chapman(mu) + chapman(mu0))))
       * smoothstep(-0.08, 0.04, mu0);
     radiance = radiance * outward + inScattered;
+    // Lights shine through the haze, not from it; a cloud over them hides most of them.
+    radiance += gEmission * uIrradiance / PI * outward * (1.0 - 0.85 * s.cloud);
 
     gl_FragColor = vec4(radiance, 1.0);
 

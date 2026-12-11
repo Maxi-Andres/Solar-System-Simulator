@@ -27,6 +27,16 @@ Kept up to date with each fiction step: what each page has, and what it still la
 | Death Star II | 3 | the whole half-built station from space (only a 5.4:1 banner and a CG Databank render found, not used). Its frame over Endor is shared with Endor's page |
 | Yavin system | 3 | Yavin itself, whole, from space |
 | Endor system | 4 | the gas giant Endor in the moon's sky |
+| Tatooine | 3 | Tatooine from space, and the twin suns: starwars.com has neither; Wookieepedia's copies refuse automated downloads |
+| Alderaan | 3 | — |
+| Hoth | 3 | Hoth from space: only on Wookieepedia, which refuses automated downloads |
+| Dagobah | 3 | Dagobah from space: only on Wookieepedia, as for Hoth |
+| Bespin | 3 | Bespin whole from space: only on Wookieepedia, as for Hoth |
+| Coruscant | 3 | — |
+| Naboo | 3 | Naboo whole: only on Wookieepedia, as for Hoth |
+| Mustafar | 3 | — |
+| Kashyyyk | 3 | Kashyyyk from space: only on Wookieepedia, as for Hoth |
+| The Millennium Falcon | 4 | — |
 | LV-426 | 3 | the surface in the storm, or the derelict from outside — American Cinematographer refuses scripted downloads. The Nostromo over the planetoid is a publicity still from Propstore's blog (a memorabilia house) |
 | Nostromo | 3 | the Nostromo towing the refinery |
 | LV-223 | 5 | LV-223 itself from orbit; fxguide's ringed planet does not say which world it is |

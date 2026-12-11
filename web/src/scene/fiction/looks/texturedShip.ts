@@ -45,6 +45,7 @@ import type { Planetshine } from './shipMaterial.ts';
 export type TexturedDesign =
   | 'death-star'
   | 'death-star-ii'
+  | 'millennium-falcon'
   | 'nostromo'
   | 'enterprise-kelvin'
   | 'endurance'
@@ -151,6 +152,20 @@ const FRAMES: Readonly<Record<TexturedDesign, ModelFrame>> = {
     emissiveGain: 0.6,
     // CC BY: adapted, and said so. The finished hull stays the lightest, the skeleton darker.
     baseFloor: 0.3,
+  },
+  // NintendObi-Wan's Millennium Falcon (CC BY 4.0, a remix of Stym's, CC BY-SA 4.0): it comes
+  // banked, rolled 24 degrees and yawed 5.5, so its axes are the hull's principal ones -- its thinnest
+  // the hull's up, its longest its length, 21.04 from the mandibles' tips (+z) to the stern, 15.50
+  // wide and 4.77 high (34.52 m by 25.43 m by 7.8 m: the canon's 25.61 m wide and 7.8 m high). The
+  // cockpit on the starboard side. Measured from the file (models-source/millennium-falcon/SOURCE.md).
+  'millennium-falcon': {
+    file: 'fiction/millennium-falcon.glb',
+    centre: new THREE.Vector3(-0.179, 0.311, 2.299),
+    size: 21.04,
+    forward: new THREE.Vector3(-0.0951, 0.0485, 0.9943),
+    up: new THREE.Vector3(0.4072, 0.9133, -0.0057),
+    emissiveGain: 0.6,
+    baseFloor: 0,
   },
   // Bounds (-329.8, 414.6, -647.1) to (327.6, 716.4, 161.1): 808 long along z. Which end is the
   // bow is read from the file in the app (forward). Measured from the file.

@@ -11,6 +11,19 @@
         }
       ]
     },
+    "alderaan": {
+      "id": "alderaan",
+      "key": "a31af99f7b4af023",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        },
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "arrakis": {
       "id": "arrakis",
       "key": "7ea818fcf9458688",
@@ -51,6 +64,16 @@
         }
       ]
     },
+    "bespin": {
+      "id": "bespin",
+      "key": "c21197c17d6fbd95",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "caladan": {
       "id": "caladan",
       "key": "6af7304e4aaa50ca",
@@ -74,6 +97,16 @@
         }
       ]
     },
+    "coruscant": {
+      "id": "coruscant",
+      "key": "18b813e0cafe2994",
+      "faceSize": 4,
+      "layers": [
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "csodaszarvas": {
       "id": "csodaszarvas",
       "key": "3c568334c668c138",
@@ -81,6 +114,19 @@
       "layers": [
         {
           "alpha": "byte"
+        }
+      ]
+    },
+    "dagobah": {
+      "id": "dagobah",
+      "key": "ca91061e40df1b52",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        },
+        {
+          "alpha": "none"
         }
       ]
     },
@@ -140,6 +186,29 @@
         }
       ]
     },
+    "hoth": {
+      "id": "hoth",
+      "key": "5067cdc901484a5d",
+      "faceSize": 256,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "kashyyyk": {
+      "id": "kashyyyk",
+      "key": "5214a5f54993a5d1",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
+        },
+        {
+          "alpha": "none"
+        }
+      ]
+    },
     "lv-223": {
       "id": "lv-223",
       "key": "6adbc08a2810b1d6",
@@ -177,6 +246,29 @@
       "layers": [
         {
           "alpha": "none"
+        },
+        {
+          "alpha": "none"
+        }
+      ]
+    },
+    "mustafar": {
+      "id": "mustafar",
+      "key": "300283a3aa7ba1a7",
+      "faceSize": 512,
+      "layers": [
+        {
+          "alpha": "word"
+        }
+      ]
+    },
+    "naboo": {
+      "id": "naboo",
+      "key": "3fbd51b4beea91e8",
+      "faceSize": 1024,
+      "layers": [
+        {
+          "alpha": "byte"
         },
         {
           "alpha": "none"
@@ -366,6 +458,16 @@
         },
         {
           "alpha": "none"
+        }
+      ]
+    },
+    "tatooine": {
+      "id": "tatooine",
+      "key": "8c9e0c8a4902fe2e",
+      "faceSize": 512,
+      "layers": [
+        {
+          "alpha": "word"
         }
       ]
     },
